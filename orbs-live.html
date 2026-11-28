@@ -243,7 +243,7 @@ body.live #mmenu,body.live #gmenu{z-index:12}
 body.live.clean #lv{display:none}
 #lv{--top:36px;--stat:24px;--brw:208px;--mix:248px;--det:248px;--l:rgba(255,255,255,.14);--l2:rgba(255,255,255,.26);--dim:.5;--row:24px;
   position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;pointer-events:none;color:#fff;
-  font:11px/1.3 ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:.01em;user-select:none;-webkit-user-select:none}
+  font:var(--f1)/1.3 ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:.01em;user-select:none;-webkit-user-select:none}
 #lv,#lv *{box-sizing:border-box}
 #lv>*{pointer-events:auto;background:#000;min-width:0;min-height:0}
 #lv .dim{opacity:var(--dim)}
@@ -305,7 +305,7 @@ body.live.clean #lv{display:none}
 #lv .st .fd .vu{width:3px;background:rgba(255,255,255,.08);position:relative} #lv .st .fd .vu i{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.6);height:0}
 #lv .st .db{height:16px;opacity:.7}
 #lv .st .ms{display:flex;gap:4px;height:22px;align-items:center}
-#lv .sq{width:16px;height:16px;border:1px solid rgba(255,255,255,.4);display:inline-flex;align-items:center;justify-content:center;opacity:.8;cursor:pointer;font-size:11px}
+#lv .sq{width:16px;height:16px;border:1px solid rgba(255,255,255,.4);display:inline-flex;align-items:center;justify-content:center;opacity:.8;cursor:pointer;font-size:var(--f1)}
 #lv .sq.on{background:#fff;color:#000;opacity:1}
 #lv .st .mc{height:16px;opacity:.5}
 #lv .room{border-top:1px solid var(--l);flex-shrink:0}
@@ -348,36 +348,36 @@ body.noD #det{display:none!important} body.noD #detBar{display:flex}
 #lstat .h{opacity:.62;flex:1;overflow:hidden;text-overflow:ellipsis}
 #lstat .r{display:flex;gap:12px;align-items:center}
 #lstat a{color:#fff;opacity:.62;text-decoration:none} #lstat a:hover{opacity:1}
-#lghost{position:fixed;z-index:20;pointer-events:none;display:none;font:11px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#fff;white-space:nowrap;padding-left:16px}
+#lghost{position:fixed;z-index:20;pointer-events:none;display:none;font:var(--f1)/1.35 ui-monospace,Menlo,Consolas,monospace;color:#fff;white-space:nowrap;padding-left:16px}
 #lghost:before{content:"";position:absolute;left:-7px;top:-1px;width:14px;height:14px;border:1px dashed rgba(255,255,255,.75);border-radius:50%}
-#lghost small{display:block;opacity:.5;font-size:11px}
+#lghost small{display:block;opacity:.5;font-size:var(--f1)}
 /* docked 3x3 pad (pad9) */
 #padc .orbs-pad9{position:static!important;width:auto!important;border:0!important;background:transparent!important;display:block}
 #padc .orbs-pad9 .p9-x{display:none}
 #padc .orbs-pad9 .p9-head{cursor:default;padding:6px 8px 4px}
 #padc .orbs-pad9 .p9-head{min-height:22px;padding:2px 8px;border-bottom:0}
-#padc .orbs-pad9 .p9-ttl{opacity:.6;letter-spacing:.08em} #padc .orbs-pad9 .p9-hint{opacity:.55;font-size:11px}
+#padc .orbs-pad9 .p9-ttl{opacity:.6;letter-spacing:.08em} #padc .orbs-pad9 .p9-hint{opacity:.55;font-size:var(--f1)}
 #padc .orbs-pad9 .p9-grid{grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(3,30px)!important;padding:0 8px 4px;gap:4px}
 #padc .orbs-pad9 .p9-cell{width:auto!important;height:30px!important;min-height:0;min-width:0;padding:2px 4px;border-color:rgba(255,255,255,.26)}
-#padc .orbs-pad9 .p9-key{top:2px;left:4px;opacity:.55;font-size:11px} #padc .orbs-pad9 .p9-name{text-align:right;opacity:.8;font-size:11px}
+#padc .orbs-pad9 .p9-key{top:2px;left:4px;opacity:.55;font-size:var(--f1)} #padc .orbs-pad9 .p9-name{text-align:right;opacity:.8;font-size:var(--f1)}
 #padc .orbs-pad9 .p9-sec{padding:2px 8px 2px} #padc .orbs-pad9 .p9-row{min-height:20px;grid-template-columns:40px 1fr 30px;gap:6px}
 #padc .orbs-pad9 .p9-chips{min-height:22px} #padc .orbs-pad9 .p9-chips b{min-width:40px;margin-right:2px} #padc .orbs-pad9 .p9-chips span,#padc .orbs-pad9 .p9-acts span{padding:1px 4px;opacity:.6}
 #padc .orbs-pad9 .p9-chips span.on,#padc .orbs-pad9 .p9-acts span.on{opacity:1}
-#padc .orbs-pad9 .p9-status{padding:0 8px 4px;opacity:.55;font-size:11px;min-height:0}
+#padc .orbs-pad9 .p9-status{padding:0 8px 4px;opacity:.55;font-size:var(--f1);min-height:0}
 #padc .pwait{padding:10px 8px;opacity:.55}
 /* live menus reuse #mmenu (more) and #gmenu (genre) as the only floating things */
-body.live #mmenu.lmenu{position:fixed;top:35px;width:240px;min-width:0;right:auto;bottom:auto;max-height:calc(100vh - 70px);border:1px solid rgba(255,255,255,.36);background:#000;padding:4px 0;font:11px/1.3 ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.01em}
-body.live #mmenu.lmenu .lab{height:22px;display:flex;align-items:flex-end;padding:0 12px 4px;opacity:.5;letter-spacing:.08em;font-size:11px;text-transform:none}
-body.live #mmenu.lmenu .mi{min-height:24px;height:auto;display:flex;align-items:center;padding:0 12px;gap:8px;opacity:.85;cursor:pointer;font-size:11px}
+body.live #mmenu.lmenu{position:fixed;top:35px;width:240px;min-width:0;right:auto;bottom:auto;max-height:calc(100vh - 70px);border:1px solid rgba(255,255,255,.36);background:#000;padding:4px 0;font:var(--f1)/1.3 ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.01em}
+body.live #mmenu.lmenu .lab{height:22px;display:flex;align-items:flex-end;padding:0 12px 4px;opacity:.5;letter-spacing:.08em;font-size:var(--f1);text-transform:none}
+body.live #mmenu.lmenu .mi{min-height:24px;height:auto;display:flex;align-items:center;padding:0 12px;gap:8px;opacity:.85;cursor:pointer;font-size:var(--f1)}
 body.live #mmenu.lmenu .mi:hover{background:rgba(255,255,255,.06);opacity:1}
 body.live #mmenu.lmenu .mi b{font-weight:400}
 body.live #mmenu.lmenu .mi .k{opacity:.5}
 body.live #mmenu.lmenu .ms{height:1px;background:rgba(255,255,255,.14);margin:4px 0}
-body.live #mmenu.lmenu .mn{padding:4px 12px 6px;opacity:.55;line-height:1.45;font-size:11px}
+body.live #mmenu.lmenu .mn{padding:4px 12px 6px;opacity:.55;line-height:1.45;font-size:var(--f1)}
 body.live #mmenu.lmenu .ch{cursor:pointer;opacity:.62;padding:0 2px} body.live #mmenu.lmenu .ch.on{opacity:1;border-bottom:1px solid #fff}
 body.live #mmenu.lmenu select{background:#000;color:#fff;border:1px solid rgba(255,255,255,.3);font:inherit;max-width:150px}
 body.live #mmenu.lmenu a{color:#fff}
-body.live #gmenu{font:11px/1.3 ui-monospace,Menlo,Consolas,monospace;top:calc(var(--lvtop,36px) - 1px)!important}
+body.live #gmenu{font:var(--f1)/1.3 ui-monospace,Menlo,Consolas,monospace;top:calc(var(--lvtop,36px) - 1px)!important}
 
 /* ===== batch G: minimal · the system fills the screen, 4 edge boxes open the panels (all closed on open) ===== */
 body.noT #ltop{display:none!important}
@@ -388,7 +388,7 @@ body.live.noT #picker{top:0!important}
 #ltop{animation:lvInT .14s ease-out} #brw{animation:lvInL .14s ease-out} #mix{animation:lvInR .14s ease-out} #det{animation:lvInB .14s ease-out}
 @keyframes lvInT{from{transform:translateY(-100%)}} @keyframes lvInL{from{transform:translateX(-100%)}} @keyframes lvInR{from{transform:translateX(100%)}} @keyframes lvInB{from{transform:translateY(100%)}}
 #lv>.lbx{position:fixed;z-index:6;background:#000;border:1px solid #fff;color:#fff;opacity:.28;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;
-  padding:0 7px;height:16px;font-size:10px;letter-spacing:.06em;white-space:nowrap;transition:opacity .15s;pointer-events:auto;min-width:0}
+  padding:0 7px;height:16px;font-size:var(--f1);letter-spacing:.06em;white-space:nowrap;transition:opacity .15s;pointer-events:auto;min-width:0}
 #lv>.lbx:hover,#lv>.lbx.on:hover{opacity:1} #lv>.lbx.on{opacity:.6}
 #lv>.lbx.v{height:auto;width:16px;padding:7px 0;writing-mode:vertical-rl}
 #lv>#bxL .lb{transform:rotate(180deg)}
@@ -396,19 +396,19 @@ body.live.noT #picker{top:0!important}
 #lv>.lbx .pl:hover{opacity:1}
 #lv>.lbx .sd{display:none;width:5px;height:5px;border-radius:50%;background:#fff} #lv>.lbx.sel .sd{display:inline-block}
 #lv>#lstat{position:fixed;z-index:6;left:50%;transform:translateX(-50%);border:0;background:transparent!important;height:auto;padding:0;pointer-events:none;opacity:0;transition:opacity .3s;max-width:min(720px,90vw);text-align:center;display:block;white-space:normal}
-#lv>#lstat.show{opacity:1} #lstat .r{display:none!important} #lstat .h{opacity:.55;font-size:10px;line-height:1.4;display:block}
+#lv>#lstat.show{opacity:1} #lstat .r{display:none!important} #lstat .h{opacity:.55;font-size:var(--f1);line-height:1.4;display:block}
 #lv .strips{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin} #lv .st{min-width:42px;flex-shrink:0;flex-basis:0;flex-grow:1}
 #lv .st.master{position:sticky;right:0;z-index:1;background:#000;border-left:1px solid var(--l)}
 /* ===== batch H: phones (portrait + landscape) · safe areas · 100dvh · sheets · 40px touch targets ===== */
 :root{--lv-sat:env(safe-area-inset-top,0px);--lv-sar:env(safe-area-inset-right,0px);--lv-sab:env(safe-area-inset-bottom,0px);--lv-sal:env(safe-area-inset-left,0px)}
 #lv{height:100vh;height:100dvh;bottom:auto}
-body.live #picker:not(.open){visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+body.live #picker:not(.open){visibility:hidden;transition:transform var(--dur) var(--ease),visibility 0s var(--dur)}
 body.live #picker{top:var(--lvtop,0px)!important;bottom:0!important}
 body.live #start{pointer-events:none;background:transparent;justify-content:flex-end;padding-bottom:calc(64px + var(--lv-sab))}
-body.live #start b{font-size:10px;opacity:.5} body.live #start b::before{display:none} body.live #start small{font-size:9px;opacity:.3}
+body.live #start b{font-size:var(--f1);opacity:.5} body.live #start b::before{display:none} body.live #start small{font-size:var(--f1);opacity:.3}
 body.lvPhone #lsys{margin:var(--lv-sat) var(--lv-sar) var(--lv-sab) var(--lv-sal)}
 body.lvPhone #lv>.lbx::after{content:"";position:absolute;inset:-14px}
-body.lvPhone #lv>.lbx{font-size:11px;height:20px;opacity:.4} body.lvPhone #lv>.lbx.v{width:20px;height:auto}
+body.lvPhone #lv>.lbx{font-size:var(--f1);height:20px;opacity:.4} body.lvPhone #lv>.lbx.v{width:20px;height:auto}
 body.lvPhone.lvAny #lv>.lbx:not(.on){display:none}
 body.lvPhone #ltop,body.lvPhone #brw,body.lvPhone #mix,body.lvPhone #det{position:fixed;z-index:5;background:rgba(0,0,0,.96)!important}
 body.lvPhone #ltop{left:0;right:0;top:0;height:auto;display:flex;flex-wrap:wrap;gap:0 4px;padding:var(--lv-sat) calc(8px + var(--lv-sar)) 4px calc(8px + var(--lv-sal));border-bottom:1px solid var(--l2)}
@@ -462,10 +462,10 @@ body.lvPhone #padc .orbs-pad9>.p9-sec:not(.p9-acts):not(:has(.p9-acts)) .p9-chip
 body.live #mmenu.lmenu{border-color:rgba(255,255,255,.22)}
 /* 2 · panels slide both ways on one curve (no display:none jump); the system eases with them (js) */
 #lmid,#work,#lmain{position:relative}
-#ltop,#brw,#mix,#det{animation:none!important;transition:transform .2s cubic-bezier(.2,.7,.2,1),visibility 0s 0s}
+#ltop,#brw,#mix,#det{animation:none!important;transition:transform var(--dur) var(--ease),visibility 0s 0s}
 body.noT #ltop{display:grid!important} body.lvPhone.noT #ltop{display:flex!important}
 body.noB #brw,body.noM #mix,body.noD #det{display:flex!important}
-body.noT #ltop,body.noB #brw,body.noM #mix,body.noD #det{visibility:hidden;pointer-events:none!important;transition:transform .2s cubic-bezier(.2,.7,.2,1),visibility 0s .2s}
+body.noT #ltop,body.noB #brw,body.noM #mix,body.noD #det{visibility:hidden;pointer-events:none!important;transition:transform var(--dur) var(--ease),visibility 0s var(--dur)}
 body.noT #ltop{transform:translateY(-100%)} body.noB #brw{transform:translateX(-100%)} body.noM #mix{transform:translateX(100%)} body.noD #det{transform:translateY(100%)}
 body:not(.lvPhone).noT #ltop{position:absolute;left:0;right:0;top:0}
 body:not(.lvPhone).noB #brw{position:absolute;left:0;top:0;bottom:0}
@@ -476,14 +476,14 @@ body:not(.lvPhone).noD #det{position:absolute;left:0;right:0;bottom:0}
 #lv .hd .x,#ltop .x{opacity:var(--t2);cursor:pointer} #ltop .x{width:16px;justify-content:center}
 body:not(.lvPhone) #lv>.lbx.on{opacity:0!important;pointer-events:none;transition:opacity .12s}
 /* 7 · edge boxes: one size, 11 px, softer border, both side labels read top-down */
-#lv>.lbx{height:18px;padding:0 8px;font-size:11px;letter-spacing:.04em;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.55);opacity:1;transition:opacity .12s,border-color .15s,color .15s}
+#lv>.lbx{height:18px;padding:0 8px;font-size:var(--f1);letter-spacing:.04em;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.55);opacity:1;transition:opacity .12s,border-color .15s,color .15s}
 #lv>.lbx:hover{border-color:rgba(255,255,255,.6);color:#fff;opacity:1}
 #lv>.lbx.v{width:18px;height:auto;padding:8px 0}
 #lv>#bxL .lb{transform:none}
 #lv>.lbx .pl svg path{fill:rgba(255,255,255,.55)} #lv>.lbx:hover .pl svg path{fill:#fff} #lv>.lbx .pl.on svg path{fill:none;stroke:#fff}
-body.lvPhone #lv>.lbx{height:22px;font-size:11px;opacity:1} body.lvPhone #lv>.lbx.v{width:22px;height:auto}
+body.lvPhone #lv>.lbx{height:22px;font-size:var(--f1);opacity:1} body.lvPhone #lv>.lbx.v{width:22px;height:auto}
 /* 8 · one type size */
-#lv>.lbx,#lstat .h,body.live #start b,body.live #start small,#padc .orbs-pad9 .p9-hint,#padc .orbs-pad9 .p9-status{font-size:11px}
+#lv>.lbx,#lstat .h,body.live #start b,body.live #start small,#padc .orbs-pad9 .p9-hint,#padc .orbs-pad9 .p9-status{font-size:var(--f1)}
 body.live #start b{opacity:.55} body.live #start small{opacity:.35}
 /* 4 · desktop devices: titles fit (8 px grid widths in js), knob columns fit their values */
 #lv .k{min-width:28px}
@@ -548,8 +548,8 @@ body:not(.lvPhone) #lv .chain>.dev,body:not(.lvPhone) #lv .chain>.rack,body:not(
 #lv .crow.sprow select{max-width:96px}
 body.sp-draw #c{cursor:crosshair}
 #lAuto.on{color:#000;background:#fff} #lAuto.on .dim{opacity:.6} #lAutoS:not(:empty){margin-left:5px}
-#mmenu .beta{border:1px solid rgba(255,255,255,.4);padding:0 4px;font-size:9px;letter-spacing:.1em;margin-left:4px}
-#mmenu .duocode{width:100%;background:#000;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.3);font:inherit;font-size:10px;padding:3px 0}
+#mmenu .beta{border:1px solid rgba(255,255,255,.4);padding:0 4px;font-size:var(--f1);letter-spacing:.1em;margin-left:4px}
+#mmenu .duocode{width:100%;background:#000;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.3);font:inherit;font-size:var(--f1);padding:3px 0}
 #mmenu textarea.duocode{height:54px;resize:none;word-break:break-all}
 #mmenu .srow select{background:#000;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.25);font:inherit;max-width:64px}
 #mmenu .srow.on{background:rgba(255,255,255,.08)}
@@ -562,11 +562,11 @@ body:not(.lvPhone) #ltop .zone.r{gap:8px}
 #lv>#bubDim{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.58)!important;display:none;pointer-events:auto}
 #lv>#bubDim.on{display:block}
 #bubTeth{position:absolute;left:0;top:0;pointer-events:none;overflow:visible} #bubTeth path{stroke:#fff;stroke-opacity:.45;stroke-width:1;fill:none}
-#bub .bub{position:absolute;border-radius:50%;background:rgba(0,0,0,.9);pointer-events:auto;transition:transform .25s ease,opacity .25s ease,left .25s ease,top .25s ease,width .25s ease,height .25s ease;font:11px/1.25 ui-monospace,"SF Mono",Menlo,Consolas,monospace;text-transform:lowercase}
+#bub .bub{position:absolute;border-radius:50%;background:rgba(0,0,0,.9);pointer-events:auto;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease),left var(--dur) var(--ease),top var(--dur) var(--ease),width var(--dur) var(--ease),height var(--dur) var(--ease);font:var(--f1)/1.25 ui-monospace,"SF Mono",Menlo,Consolas,monospace;text-transform:lowercase}
 #bub .bub.anc{filter:brightness(.42);cursor:pointer} #bub .bub.anc:hover{filter:brightness(.62)} #bub .bub.anc .bx{display:none} #bub .bub.anc *{pointer-events:none}
 #bub .bfr{position:absolute;left:0;top:0;pointer-events:none} #bub .bfr circle{fill:none;stroke:#fff;stroke-opacity:.7;stroke-width:1} #bub .bfr circle.in{stroke-opacity:.1;stroke-dasharray:2 4}
 #bub .btl{position:absolute;left:22%;right:22%;text-align:center;pointer-events:none} #bub .btl .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #bub .btl .sb{display:block;opacity:.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bub .bx{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.6;font-size:13px} #bub .bx:hover{opacity:1}
+#bub .bx{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.6;font-size:var(--f2)} #bub .bx:hover{opacity:1}
 #bub .bi{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap}
 #bub .bi.bo{min-width:40px;height:26px;padding:0 6px;border:1px solid rgba(255,255,255,.32);border-radius:13px;opacity:.85} #bub .bi.bo::after{content:" ›";opacity:.5;white-space:pre}
 #bub .bi.bo.on{border-color:rgba(255,255,255,.75)} #bub .bi.bo.open{border-color:#fff;background:rgba(255,255,255,.12);opacity:1} #bub .bi.bo:hover{opacity:1}
@@ -575,15 +575,144 @@ body:not(.lvPhone) #ltop .zone.r{gap:8px}
 #bub .bc{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
 #bub .bpads{display:grid;grid-template-columns:repeat(2,52px);gap:6px} #bub .bpads .bpd{height:34px;border:1px solid rgba(255,255,255,.32);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.8} #bub .bpd.on{border-color:#fff;background:rgba(255,255,255,.12);opacity:1} #bub .bpd.hit{background:rgba(255,255,255,.4)}
 #bub .bmore{cursor:pointer;opacity:.5;padding:4px 6px} #bub .bmore:hover{opacity:1}
-#bub .bbig{font-size:22px;opacity:.9} #bub .bnote{opacity:.45;max-width:120px;text-align:center}
+#bub .bbig{font-size:var(--f3);opacity:.9} #bub .bnote{opacity:.45;max-width:120px;text-align:center}
 #bub .bgrid{width:150px;height:48px;border:1px solid rgba(255,255,255,.14);cursor:pointer}
 #bub select{background:#000;color:#fff;border:1px solid rgba(255,255,255,.3);font:inherit;padding:2px 4px;max-width:130px}
 #bub .bub.dot{border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:.55;background:rgba(0,0,0,.85);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset}
-#bub .bub.dot .dl{font-size:10px;max-width:46px;overflow:hidden;text-overflow:clip;white-space:nowrap}
+#bub .bub.dot .dl{font-size:var(--f1);max-width:46px;overflow:hidden;text-overflow:clip;white-space:nowrap}
 body.lvPhone #bub .bi.bo,body.lvPhone #bub .bi.bb{min-width:44px;height:44px;border-radius:22px} body.lvPhone #bub .bi.bk .k{min-width:44px;min-height:44px} body.lvPhone #bub .bi.bk .k::after{inset:-2px}
 body.lvPhone #bub .bx{width:44px;height:44px;top:0} body.lvPhone #bub .bpads{grid-template-columns:repeat(2,56px)} body.lvPhone #bub .bpads .bpd{height:44px} body.lvPhone #bub .bmore{min-height:44px;display:flex;align-items:center}
 body.lvPhone #bub select{min-height:44px} body.lvPhone #bub .bgrid{width:170px;height:56px}
 body.lvPhone #lv #bub .bi{position:absolute} body.lvPhone #lv #bub .bi[data-ldev]::after{content:none}
+
+/* ===== batch O: one system, one language ===== */
+:root{--acc:#ffc46b;--f1:11px;--f2:13px;--f3:16px;--dur:.22s;--ease:cubic-bezier(.2,.8,.2,1);--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+body.lvPhone{--f1:12px;--f2:14px;--f3:18px}
+body.live,body.live .ui,body.live #start,body.live #mmenu,body.live #gmenu,body.live .ovs,body.live #lv{font-family:var(--mono)!important;letter-spacing:.04em}
+body.live #gmenu,body.live #mmenu,body.live .ui,body.live #start b,body.live #start small{font-size:var(--f1)}
+body.live #start b{font-size:var(--f2)}
+/* one pill */
+#lv .ch,#lv .sq,#det .hd .act,#lv .pill,#bub .bpl,body.live #mmenu.lmenu .ch,body.live .ovs select,body.live .ovs button{border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:#fff;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+#lv .ch{padding:1px 7px;margin:0 1px;line-height:14px;display:inline-flex;align-items:center;justify-content:center}
+#lv .ch.on,#lv .sq.on,#lv .pill.on,#bub .bpl.on,#bub .bi.bb.on,#bub .bi.bo.open,#bub .bpads .bpd.on,body.live #mmenu.lmenu .ch.on,body.live .ovs button.on,#padc .orbs-pad9 .p9-cell.on{background:var(--acc)!important;border-color:var(--acc)!important;color:#000!important;opacity:1!important}
+body.live #mmenu.lmenu .ch.on,#lv .ch.on{border-bottom-color:var(--acc)}
+#lv .sq{width:20px;height:20px;border-radius:999px}
+body.lvPhone #lv .sq{width:28px;height:28px}
+#lv .pill{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 10px;cursor:pointer;white-space:nowrap;font-size:var(--f1)}
+#lv .pill:hover,#bub .bpl:hover{border-color:rgba(255,255,255,.6)}
+#bub .bpl{display:inline-flex;align-items:center;justify-content:center;height:24px;min-width:24px;padding:0 9px;cursor:pointer;white-space:nowrap}
+body.lvPhone #bub .bpl{height:36px;min-width:36px;padding:0 12px}
+/* pads: the same line and on-state, round corners */
+#bub .bpads .bpd{border-radius:10px} #padc .orbs-pad9 .p9-cell{border-radius:10px}
+#bub .bi.bb{border-color:rgba(255,255,255,.22)!important}
+#bub .bi.bo{border-color:rgba(255,255,255,.32)}
+#bub .bi.bo.on:not(.open){border-color:var(--acc)}
+/* × top-right, ‹ back top-left, everywhere in the bubbles */
+#bub .bx,#bub .bbk{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:999px;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.8;font-size:var(--f2)}
+#bub .bx:hover,#bub .bbk:hover{opacity:1;border-color:rgba(255,255,255,.6)}
+body.lvPhone #bub .bx,body.lvPhone #bub .bbk{width:44px;height:44px}
+#bub .bub.anc .bbk{display:none}
+/* the turning ring */
+#bub .brot{display:flex;align-items:center;gap:6px;margin-top:2px} #bub .brot .bpos{opacity:.5;min-width:64px;text-align:center}
+#bub .btabs{display:grid;grid-template-columns:repeat(2,auto);gap:5px;justify-content:center}
+@keyframes bspinR{from{opacity:0;margin-left:14px}to{opacity:1;margin-left:0}} @keyframes bspinL{from{opacity:0;margin-left:-14px}to{opacity:1;margin-left:0}}
+#bub .bub.spinR .bi{animation:bspinR var(--dur) var(--ease)} #bub .bub.spinL .bi{animation:bspinL var(--dur) var(--ease)}
+#bub .bmore{border:1px solid rgba(255,255,255,.22);border-radius:999px;opacity:.8;margin-top:2px}
+/* knobs: a glowing value arc, one control spec everywhere */
+#lv .k .ktr{fill:none;stroke:#fff;stroke-opacity:.16;stroke-width:1.4}
+#lv .k .karc{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 2px var(--acc))}
+#lv .k .kdot{fill:#fff}
+#lv .k .kl{opacity:.55;font-size:var(--f1)} #lv .k .kv{opacity:.95;font-size:var(--f1)}
+#kpop{position:fixed;z-index:80;transform:translate(-50%,-100%);pointer-events:none;background:rgba(0,0,0,.92);border:1px solid var(--acc);border-radius:999px;padding:6px 14px;display:flex;gap:10px;align-items:baseline;opacity:0;transition:opacity var(--dur) var(--ease)}
+#kpop.on{opacity:1} #kpop.below{transform:translate(-50%,0)} #kpop .kpl{opacity:.55;font-size:var(--f1)} #kpop .kpv{font-size:var(--f3);color:var(--acc)}
+/* faders + mixer match: accent cap */
+#lv .fd .tr b{background:var(--acc)!important}
+/* edge tabs: horizontal, icon + word */
+#lv>.lbx{border-radius:999px;height:24px;padding:0 10px;gap:6px;writing-mode:horizontal-tb!important;font-size:var(--f1)}
+#lv>.lbx .ic{display:inline-flex;opacity:.8} #lv>.lbx .ic svg{display:block}
+body.lvPhone #lv>.lbx{height:30px;padding:0 10px}
+body.lvPhone #lv>#bxL,body.lvPhone #lv>#bxR{flex-direction:column;height:auto;padding:6px 6px;gap:3px;border-radius:14px}
+body.lvPhone #lv>#bxL .lb,body.lvPhone #lv>#bxR .lb{font-size:var(--f1)}
+/* top pills */
+#lpills .pill{position:fixed;z-index:6;background:#000;color:rgba(255,255,255,.75)} #lpills .pill b{font-weight:400;color:#fff}
+#lpills.off{display:none} body.clean #lpills{display:none}
+body.lvPhone #lpills .pill{height:30px}
+#pSteps{position:fixed;z-index:9;display:flex;gap:4px} #pSteps .pill{background:#000}
+body.live #gmenu .glab{padding:8px 16px 3px;opacity:.35;font-size:var(--f1);letter-spacing:.1em}
+body.live #gmenu .gi.on{color:var(--acc)} body.live #gmenu .gi.on::before{background:var(--acc)}
+body.live #gmenu{border-radius:14px;animation:lvIn var(--dur) var(--ease)} body.live #mmenu.open{animation:lvIn var(--dur) var(--ease)}
+/* one motion */
+@keyframes lvIn{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes lvUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+body.live .ovs:not([hidden]){animation:lvUp var(--dur) var(--ease)}
+@media (prefers-reduced-motion:reduce){body.live #gmenu,body.live #mmenu.open,body.live .ovs:not([hidden]),#bub .bub.spinR .bi,#bub .bub.spinL .bi{animation:none!important}}
+/* the synth sheet chrome speaks the same language */
+body.live .ovs select,body.live .ovs button{border-radius:999px;font-size:var(--f1)}
+body.live .ovs select{padding-left:10px}
+/* pads box: no device chain any more */
+#det .dnow{display:flex;align-items:center;gap:10px;padding:8px 10px;min-height:40px}
+#det .dnow .dim{flex:1}
+#det .chain{min-height:0!important;height:auto!important}
+/* hints: coach steps */
+#lstat.coach .h{color:#fff} #lstat .cst{color:var(--acc);margin-right:6px}
+/* accent touches */
+#lv .dot.on{background:var(--acc);border-color:var(--acc)}
+/* ===== batch O+: the user's fixes ===== */
+/* bigger edge tabs (desktop 30 px, phone 44 px) */
+#lv>.lbx{height:30px;padding:0 14px;min-width:30px}
+body.lvPhone #lv>.lbx{height:44px;padding:0 14px}
+body.lvPhone #lv>#bxL,body.lvPhone #lv>#bxR{padding:10px 8px;min-width:44px;gap:4px}
+/* the transport strip */
+#lpills .pgrp{position:fixed;z-index:6;display:flex;gap:6px;align-items:center}
+#lpills .pgrp .pill{position:static!important}
+#lpills .pill svg{display:block}
+#lpills #pRec.live{border-color:var(--acc);color:var(--acc);animation:recP 1s ease-in-out infinite}
+@keyframes recP{50%{opacity:.45}}
+#lpills .adot{display:inline-block;width:6px;height:6px;border-radius:50%;border:1px solid currentColor}
+#lpills .adot.on{background:var(--acc);border-color:var(--acc)}
+#lpills #pAud.warn{border-color:rgba(255,255,255,.7);color:#fff}
+#lpills #pHelp{padding:0;width:22px;justify-content:center}
+body.lvPhone #lpills .pill{height:36px;min-width:36px;justify-content:center;padding:0 10px}
+body.lvPhone #lpills #pHelp{width:36px}
+body.lvPhone #lpills .w{display:none}
+body.lvPhone #lpills #pAud.warn{border-color:var(--acc)} body.lvPhone #lpills #pAud.warn .adot{border-color:var(--acc)}
+/* the coach bar */
+#lcoach{position:fixed;left:50%;transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);background:rgba(0,0,0,.86);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 8px 6px 14px;font-size:var(--f1);color:rgba(255,255,255,.6)}
+#lcoach.on{display:flex} #lcoach.hid{display:none} body.clean #lcoach{display:none}
+#lcoach .cs{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+#lcoach .cs i{font-style:normal;display:inline-flex;width:16px;height:16px;border:1px solid rgba(255,255,255,.35);border-radius:50%;align-items:center;justify-content:center}
+#lcoach .cs.cur{color:#fff} #lcoach .cs.cur i{border-color:var(--acc);color:var(--acc)}
+#lcoach .cs.done{opacity:.45} #lcoach .ca{opacity:.35}
+#lcoach .cx{cursor:pointer;padding:0 8px;font-size:var(--f2);color:#fff}
+body.lvPhone #lcoach{border-radius:16px;padding:8px 10px;gap:6px 8px} body.lvPhone #lcoach .ca{display:none} body.lvPhone #lcoach .cs{min-height:28px}
+/* start from a genre */
+#lgstart{position:fixed;left:50%;transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);font-size:var(--f1)}
+#lgstart.on{display:flex} #lgstart.hid{display:none} body.clean #lgstart{display:none}
+#lgstart .gt{color:#fff;margin-right:4px} #lgstart .pill{background:#000} #lgstart .gd{opacity:.35}
+#lgstart .cx{cursor:pointer;padding:0 6px;color:rgba(255,255,255,.6)}
+body.lvPhone #lgstart .pill{height:36px}
+/* phone: a switch row on every sheet, bigger targets */
+#lv .sw3{display:flex;gap:6px;padding:8px 10px;justify-content:center}
+body.lvPhone #lv .sw3 .pill{height:36px;min-width:84px;justify-content:center}
+body.lvPhone #brw .it,body.lvPhone #brw .cat{min-height:44px}
+/* (phone chips keep the 40 px targets from live.css) */
+/* selection + empty states */
+#det .fxc{opacity:.8}
+/* rec bar feedback */
+#bar.active #barInfo{color:var(--acc)} #bar.recording{border-color:var(--acc)} #bar.recording #bRec{color:var(--acc)}
+#barNote.say{color:#fff}
+/* mixer words */
+#lv .st .n2,#lv .st .lp,#lv .st .mc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.lvPhone #lv>#bxT .lb{display:none}
+body.lvPhone #lpills .pgrp{gap:4px} body.lvPhone #lpills .pill{height:34px;min-width:34px;padding:0 8px}
+body.lvPhone #lpills #pHelp{position:fixed!important;left:8px;bottom:12px;width:36px;height:36px}
+#lcoach,#lgstart{white-space:nowrap;flex-wrap:nowrap}
+body.lvPhone #lgstart{overflow-x:auto;justify-content:flex-start;max-width:calc(100vw - 16px);scrollbar-width:none;padding:2px 4px}
+body.lvPhone #lgstart::-webkit-scrollbar{display:none}
+body.lvPhone #lcoach{border-radius:999px;padding:6px 6px 6px 12px} body.lvPhone #lcoach .cn{opacity:.6;cursor:pointer;padding:0 4px}
+/* batch O fit: the clip strip rows wrap instead of overflowing (ratchets is a longer word), the right top zone fits at 1280 */
+#lClip .crow{flex-wrap:wrap;row-gap:4px}
+body:not(.lvPhone) #ltop .zone.r{gap:4px}
 
 </style>
 </head>
@@ -9540,6 +9669,495 @@ body.lvPhone #lv #bub .bi{position:absolute} body.lvPhone #lv #bub .bi[data-ldev
 
 </script>
 <script>
+/* ===== orbs extras: moonfx (inlined from fx/extras-moonfx.js) ===== */
+/* orbs extras — moonfx: moons are active effects.
+   every moon around a planet is one effect device (the 5 old ones: filter, eq, saturator, delay, reverb,
+   plus the 13 of OrbsExtras.fx2). the order around the planet, clockwise from 12 o'clock, is the chain order.
+   the distance to the planet is the amount (closer = stronger), mapped onto the device's main wet/mix param.
+   plain umd / cjs, no deps (uses OrbsExtras.fx2 when it is loaded; in node it requires ./extras-fx2.js).
+   merge-safe: creates OrbsExtras if missing, never overwrites keys that are already there. publishes OrbsExtras.moonfx.
+
+   const M = OrbsExtras.moonfx.create({ bpm: () => bpm });   // or use OrbsExtras.moonfx itself (a default system)
+   M.add('kick', 'reverb')  M.remove('kick', 0)  M.list('kick')  M.move / moveTo / reorder / setAmount / setParam / toggle
+   M.bind('kick', ctx, inNode, outNode)   // build or rebuild the audio chain, safe to call repeatedly
+   M.draw(g, {x, y}, R, 'kick', t)        M.hitTest(x, y)   M.serialize()   M.restore(json)
+*/
+(function (root, factory) {
+  const api = factory(root);
+  function merge(dest) {
+    if (!dest || typeof dest !== 'object') return dest;
+    const keys = Object.keys(api);
+    for (let i = 0; i < keys.length; i++) if (dest[keys[i]] == null) dest[keys[i]] = api[keys[i]];
+    return dest;
+  }
+  if (typeof module === 'object' && module.exports) merge(module.exports);
+  if (root && typeof root === 'object') root.OrbsExtras = merge(root.OrbsExtras || (root.OrbsExtras = {}));
+}(typeof self !== 'undefined' ? self : this, function (root) {
+  'use strict';
+
+  const VERSION = 1;
+  const TWO_PI = Math.PI * 2;
+  const MAX_MOONS = 8;
+  const TAU = 0.015, XF = 0.012;
+  const fin = v => typeof v === 'number' && isFinite(v);
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+  const dbToLin = db => Math.pow(10, db / 20);
+  const wrapA = a => { a = a % TWO_PI; return a < 0 ? a + TWO_PI : a; };
+
+  // ---------- fx2 lookup (browser global or node require) ----------
+  let FX2 = null;
+  function fx2() {
+    if (FX2) return FX2;
+    try { const g = (typeof globalThis !== 'undefined' ? globalThis : root) || {}; const ox = (root && root.OrbsExtras) || g.OrbsExtras; if (ox && ox.fx2 && ox.fx2.devices) FX2 = ox.fx2; } catch (e) { /* */ }
+    if (!FX2 && typeof require === 'function') { try { const m = require('./extras-fx2.js'); if (m && m.fx2 && m.fx2.devices) FX2 = m.fx2; } catch (e) { /* not available */ } }
+    return FX2;
+  }
+
+  const DIVS = [{ id: '1/1', beats: 4 }, { id: '1/2', beats: 2 }, { id: '1/4d', beats: 1.5 }, { id: '1/4', beats: 1 }, { id: '1/4t', beats: 2 / 3 },
+    { id: '1/8d', beats: 0.75 }, { id: '1/8', beats: 0.5 }, { id: '1/8t', beats: 1 / 3 }, { id: '1/16', beats: 0.25 }];
+  const P = (id, label, min, max, def, unit, x) => Object.assign({ id, label, min, max, def, unit }, x || {});
+  function clampP(p, v) { v = clamp(v, p.min, p.max); if (p.step) v = p.min + Math.round((v - p.min) / p.step) * p.step; return v; }
+  function ramp(param, v, t, tau) { if (!param || !fin(v)) return; try { param.setTargetAtTime(v, t, tau == null ? TAU : tau); } catch (e) { try { param.value = v; } catch (e2) { /* */ } } }
+  function setNow(param, v) { if (param && fin(v)) try { param.value = v; } catch (e) { /* */ } }
+  const sp = (param, v, t, now) => now ? setNow(param, v) : ramp(param, v, t);
+
+  // ================= the 5 old devices, rebuilt as standalone native devices =================
+  // names / knobs follow orbs-live's lvDetail strip: filter (lp/hp, freq, res) · eq (low, mid, high) ·
+  // saturator (soft/hard, drive) · delay (synced, time, fb, send) · reverb (room, send)
+  const satCurve = {};
+  function satShape(kind) {
+    if (satCurve[kind]) return satCurve[kind];
+    const n = 4097, c = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = kind === 'hard' ? clamp(x * 1.6, -1, 1) * 0.9 : Math.tanh(x * 2.2) / Math.tanh(2.2); }
+    return (satCurve[kind] = c);
+  }
+  function irBuffer(ctx, secs, damp) {
+    const sr = ctx.sampleRate, n = Math.max(1, Math.floor(sr * clamp(secs, 0.1, 8))), b = ctx.createBuffer(2, n, sr);
+    let s = 1234567;
+    for (let ch = 0; ch < 2; ch++) {
+      const d = b.getChannelData(ch); let lp = 0; const k = clamp(damp / (sr / 2), 0.02, 1);
+      for (let i = 0; i < n; i++) { s = (s * 1664525 + 1013904223) >>> 0; const w = s / 2147483648 - 1; lp += k * (w - lp); d[i] = lp * Math.pow(1 - i / n, 2.2) * 0.6; }
+    }
+    return b;
+  }
+  const NATIVE = {
+    filter: { label: 'filter', category: 'filter',
+      params: [P('type', 'type', 0, 2, 0, 'choice', { step: 1, options: ['lp', 'hp', 'bp'] }), P('freq', 'freq', 40, 18000, 1200, 'hz', { curve: 'log' }), P('res', 'res', 0.1, 18, 0.9, 'q', { curve: 'log' }), P('mix', 'mix', 0, 1, 1, '')],
+      build(ctx, io) {
+        const f1 = io.track(ctx.createBiquadFilter()), f2 = io.track(ctx.createBiquadFilter());
+        io.body.connect(f1); f1.connect(f2); f2.connect(io.wet); f2.Q.value = 0.5;
+        return { apply(id, v, t, now) {
+          if (id === 'type') { const ty = ['lowpass', 'highpass', 'bandpass'][v | 0]; f1.type = ty; f2.type = ty === 'bandpass' ? 'allpass' : ty; }
+          else if (id === 'freq') { sp(f1.frequency, v, t, now); sp(f2.frequency, v, t, now); }
+          else if (id === 'res') sp(f1.Q, v, t, now);
+          else if (id === 'mix') io.mix(v, t, now);
+        } };
+      } },
+    eq: { label: 'eq', category: 'filter',
+      params: [P('low', 'low', -15, 15, 4, 'db'), P('mid', 'mid', -15, 15, -3, 'db'), P('midf', 'mid f', 200, 5000, 1000, 'hz', { curve: 'log' }), P('high', 'high', -15, 15, 4, 'db'), P('depth', 'depth', 0, 1, 1, '')],
+      build(ctx, io) {
+        const lo = io.track(ctx.createBiquadFilter()), mi = io.track(ctx.createBiquadFilter()), hi = io.track(ctx.createBiquadFilter());
+        lo.type = 'lowshelf'; lo.frequency.value = 180; mi.type = 'peaking'; mi.Q.value = 0.9; hi.type = 'highshelf'; hi.frequency.value = 5000;
+        io.body.connect(lo); lo.connect(mi); mi.connect(hi); hi.connect(io.wet); io.mix(1, 0, true);
+        const g = () => { const d = io.st.depth; return [io.st.low * d, io.st.mid * d, io.st.high * d]; };
+        return { apply(id, v, t, now) {
+          if (id === 'midf') sp(mi.frequency, v, t, now);
+          else { const a = g(); sp(lo.gain, a[0], t, now); sp(mi.gain, a[1], t, now); sp(hi.gain, a[2], t, now); }
+        } };
+      } },
+    sat: { label: 'saturator', category: 'distortion',
+      params: [P('drive', 'drive', 0, 36, 12, 'db'), P('curve', 'curve', 0, 1, 0, 'choice', { step: 1, options: ['soft', 'hard'] }), P('tone', 'tone', 1000, 18000, 9000, 'hz', { curve: 'log' }), P('output', 'output', -24, 6, 0, 'db'), P('mix', 'mix', 0, 1, 1, '')],
+      build(ctx, io) {
+        const pre = io.track(ctx.createGain()), ws = io.track(ctx.createWaveShaper()), tone = io.track(ctx.createBiquadFilter()), out = io.track(ctx.createGain());
+        ws.oversample = '4x'; tone.type = 'lowpass';
+        io.body.connect(pre); pre.connect(ws); ws.connect(tone); tone.connect(out); out.connect(io.wet);
+        const comp = () => dbToLin(io.st.output) / Math.max(1, Math.sqrt(dbToLin(io.st.drive)) * 0.9);
+        return { apply(id, v, t, now) {
+          if (id === 'drive') { sp(pre.gain, dbToLin(v) * 0.5, t, now); sp(out.gain, comp(), t, now); }
+          else if (id === 'curve') ws.curve = satShape(v >= 0.5 ? 'hard' : 'soft');
+          else if (id === 'tone') sp(tone.frequency, v, t, now);
+          else if (id === 'output') sp(out.gain, comp(), t, now);
+          else if (id === 'mix') io.mix(v, t, now);
+        } };
+      } },
+    delay: { label: 'delay', category: 'space',
+      params: [P('sync', 'sync', 0, 1, 1, 'toggle', { step: 1, options: ['off', 'on'] }), P('div', 'time', 0, DIVS.length - 1, 5, 'div', { step: 1, options: DIVS.map(d => d.id) }), P('ms', 'ms', 20, 1500, 350, 'ms', { curve: 'log' }),
+        P('fb', 'fb', 0, 0.95, 0.4, ''), P('tone', 'tone', 500, 12000, 4500, 'hz', { curve: 'log' }), P('mix', 'send', 0, 1, 0.35, '')],
+      build(ctx, io) {
+        const d = io.track(ctx.createDelay(4)), fb = io.track(ctx.createGain()), tone = io.track(ctx.createBiquadFilter());
+        tone.type = 'lowpass';
+        io.body.connect(d); d.connect(tone); tone.connect(fb); fb.connect(d); tone.connect(io.wet);
+        const time = () => io.st.sync >= 0.5 ? 60 / io.bpm() * DIVS[clamp(Math.round(io.st.div), 0, DIVS.length - 1)].beats : io.st.ms / 1000;
+        const retime = (t, now) => sp(d.delayTime, clamp(time(), 0.003, 3.9), t, now);
+        return { retime: t => retime(t, false), apply(id, v, t, now) {
+          if (id === 'sync' || id === 'div' || id === 'ms') retime(t, now);
+          else if (id === 'fb') sp(fb.gain, v, t, now);
+          else if (id === 'tone') sp(tone.frequency, v, t, now);
+          else if (id === 'mix') io.mix(v, t, now, true);
+        } };
+      } },
+    reverb: { label: 'reverb', category: 'space',
+      params: [P('size', 'room', 0.3, 6, 2.2, 's', { curve: 'log' }), P('damp', 'damp', 1000, 16000, 6000, 'hz', { curve: 'log' }), P('pre', 'pre', 0, 100, 12, 'ms'), P('mix', 'send', 0, 1, 0.3, '')],
+      build(ctx, io) {
+        const pre = io.track(ctx.createDelay(0.2)), cv = io.track(ctx.createConvolver()), mk = io.track(ctx.createGain());
+        mk.gain.value = 1.4; io.body.connect(pre); pre.connect(cv); cv.connect(mk); mk.connect(io.wet);
+        let key = '', tm = null;
+        const rebuild = () => { const k = io.st.size.toFixed(2) + '|' + Math.round(io.st.damp); if (k === key) return; key = k; try { cv.buffer = irBuffer(ctx, io.st.size, io.st.damp); } catch (e) { /* */ } };
+        return { apply(id, v, t, now) {
+          if (id === 'size' || id === 'damp') { if (now || typeof setTimeout !== 'function') rebuild(); else { clearTimeout(tm); tm = setTimeout(rebuild, 120); } }
+          else if (id === 'pre') sp(pre.delayTime, v / 1000, t, now);
+          else if (id === 'mix') io.mix(v, t, now, true);
+        }, dispose() { clearTimeout(tm); } };
+      } }
+  };
+
+  // safety: soft knee to a ±1 ceiling, same idea as fx2 (input pre-scaled by 1/4)
+  let safeC = null;
+  const safeCurve = () => safeC || (safeC = (() => { const n = 8193, c = new Float32Array(n); for (let i = 0; i < n; i++) { const z = (i / (n - 1) * 2 - 1) * 4, a = Math.abs(z); c[i] = a <= 0.9 ? z : Math.sign(z) * (0.9 + 0.1 * Math.tanh((a - 0.9) / 0.1)); } return c; })());
+
+  function makeNative(id, ctx, opts) {
+    const d = NATIVE[id]; opts = opts || {};
+    if (!ctx || typeof ctx.createGain !== 'function') throw new Error('OrbsExtras.moonfx: ' + id + ' needs an AudioContext');
+    const nodes = [], track = n => { nodes.push(n); return n; };
+    const input = track(ctx.createGain()), output = track(ctx.createGain()), body = track(ctx.createGain());
+    input.channelCount = 2; input.channelCountMode = 'explicit';
+    const dry = track(ctx.createGain()), wet = track(ctx.createGain()), pre = track(ctx.createGain()), ws = track(ctx.createWaveShaper()), wetBus = track(ctx.createGain());
+    const byWet = track(ctx.createGain()), byDry = track(ctx.createGain());   // bypass crossfade
+    byDry.gain.value = 0;
+    pre.gain.value = 0.25; ws.curve = safeCurve();
+    input.connect(body); input.connect(dry); dry.connect(wetBus); wet.connect(pre); pre.connect(ws); ws.connect(wetBus);
+    wetBus.connect(byWet); byWet.connect(output); input.connect(byDry); byDry.connect(output);
+    const st = {}; d.params.forEach(p => { st[p.id] = p.def; });
+    if (opts.params) Object.keys(opts.params).forEach(k => { const p = d.params.find(q => q.id === k); if (p && fin(+opts.params[k])) st[k] = clampP(p, +opts.params[k]); });
+    let bpmSrc = opts.bpm;
+    const bpm = () => { const b = typeof bpmSrc === 'function' ? +bpmSrc() : +bpmSrc; return fin(b) && b > 0 ? clamp(b, 20, 999) : 120; };
+    // send-style mix (delay, reverb): dry stays at 1, wet = v. insert-style: equal-gain crossfade.
+    const io = { ctx, body, wet, st, track, bpm,
+      mix(v, t, now, send) { sp(dry.gain, send ? 1 : 1 - v, t, now); sp(wet.gain, v, t, now); } };
+    io.mix(0, 0, true);
+    const b = d.build(ctx, io);
+    d.params.forEach(p => b.apply(p.id, st[p.id], ctx.currentTime, true));
+    let bypassed = false, disposed = false;
+    const dev = { id, label: d.label, category: d.category, input, output,
+      params: d.params.map(p => Object.assign({}, p, p.options ? { options: p.options.slice() } : {})),
+      get bypassed() { return bypassed; }, get disposed() { return disposed; },
+      get(k) { return st[k]; }, values() { return Object.assign({}, st); },
+      set(k, v) {
+        if (disposed) return false;
+        if (k && typeof k === 'object') { let ok = true; Object.keys(k).forEach(q => { ok = dev.set(q, k[q]) && ok; }); return ok; }
+        const p = d.params.find(q => q.id === k); if (!p) return false; v = +v; if (!fin(v)) return false;
+        st[k] = clampP(p, v); b.apply(k, st[k], ctx.currentTime, false); return true;
+      },
+      bypass(on) { if (disposed) return bypassed; bypassed = on === undefined ? !bypassed : !!on; const t = ctx.currentTime; ramp(byWet.gain, bypassed ? 0 : 1, t, XF); ramp(byDry.gain, bypassed ? 1 : 0, t, XF); return bypassed; },
+      setBpm(x) { bpmSrc = x; if (b.retime && !disposed) b.retime(ctx.currentTime); },
+      dispose() { if (disposed) return; disposed = true; if (b.dispose) try { b.dispose(); } catch (e) { /* */ } nodes.forEach(n => { try { n.disconnect(); } catch (e) { /* */ } }); nodes.length = 0; }
+    };
+    if (opts.bypass) dev.bypass(true);
+    return dev;
+  }
+
+  // ================= type registry =================
+  // main: the param the moon's distance drives. { id, from, to }: value = from + amount * (to - from).
+  //       null: the module wraps the device in its own dry/wet (devices with no mix knob).
+  const META = [
+    // id, glyph, main, lfo (hz param or fixed hz)
+    ['filter', 'fi', { id: 'mix', from: 0, to: 1 }, 0], ['eq', 'eq', { id: 'depth', from: 0, to: 1 }, 0],
+    ['sat', 'sa', { id: 'mix', from: 0, to: 1 }, 0], ['delay', 'dl', { id: 'mix', from: 0, to: 1 }, 0], ['reverb', 'rv', { id: 'mix', from: 0, to: 1 }, 0],
+    ['compressor', 'cp', null, 0], ['limiter', 'li', null, 0], ['gate', 'gt', { id: 'range', from: 0, to: -80 }, 0],
+    ['chorus', 'ch', { id: 'mix', from: 0, to: 1 }, 'rate'], ['flanger', 'fl', { id: 'mix', from: 0, to: 1 }, 'rate'], ['phaser', 'ph', { id: 'mix', from: 0, to: 1 }, 'rate'],
+    ['tremolo', 'tr', { id: 'depth', from: 0, to: 1 }, 'rate'], ['autofilter', 'af', null, 'rate'], ['bitcrusher', 'bc', { id: 'mix', from: 0, to: 1 }, 0],
+    ['tape', 'tp', { id: 'mix', from: 0, to: 1 }, 0.6], ['width', 'wd', { id: 'width', from: 1, to: 2 }, 0], ['pitch', 'ps', { id: 'mix', from: 0, to: 1 }, 0],
+    ['vocoder', 'vc', { id: 'mix', from: 0, to: 1 }, 0]
+  ];
+  const FX2_FALLBACK = { compressor: ['compressor', 'dynamics'], limiter: ['limiter', 'dynamics'], gate: ['gate', 'dynamics'], chorus: ['chorus', 'modulation'], flanger: ['flanger', 'modulation'],
+    phaser: ['phaser', 'modulation'], tremolo: ['tremolo', 'modulation'], autofilter: ['auto-filter', 'filter'], bitcrusher: ['bitcrusher', 'distortion'], tape: ['tape / drive', 'distortion'],
+    width: ['stereo width', 'utility'], pitch: ['pitch shifter', 'pitch'], vocoder: ['vocoder', 'pitch'] };
+  let TYPES = null, TYPE_LIST = null, typesHadFx2 = false;
+  function types() {
+    const F = fx2();
+    if (TYPES && (typesHadFx2 || !F)) return TYPES;
+    TYPES = {}; TYPE_LIST = []; typesHadFx2 = !!F;
+    META.forEach(([id, glyph, main, lfo]) => {
+      const nat = NATIVE[id], fd = F && F.devices[id];
+      const params = nat ? nat.params : fd ? fd.params : [];
+      const t = { id, glyph, source: nat ? 'native' : 'fx2', available: !!(nat || fd),
+        label: nat ? nat.label : fd ? fd.label : FX2_FALLBACK[id][0], category: nat ? nat.category : fd ? fd.category : FX2_FALLBACK[id][1],
+        main: main ? Object.assign({}, main) : { id: null, from: 0, to: 1 }, wrap: !main, isLFO: !!lfo, lfo,
+        params: params.map(p => Object.assign({}, p, p.options ? { options: p.options.slice() } : {})) };
+      TYPES[id] = t; TYPE_LIST.push(t);
+    });
+    return TYPES;
+  }
+  function typeList() { types(); return TYPE_LIST; }
+  function createDevice(id, ctx, opts) {
+    if (NATIVE[id]) return makeNative(id, ctx, opts);
+    const F = fx2(); if (!F || !F.devices[id]) throw new Error('OrbsExtras.moonfx: "' + id + '" needs OrbsExtras.fx2 (load fx/extras-fx2.js first)');
+    return F.create(id, ctx, opts);
+  }
+
+  // ================= geometry: distance <-> amount, angle <-> chain order =================
+  // angle: radians clockwise from 12 o'clock (canvas: x = cx + r sin a, y = cy - r cos a). chain = ascending angle.
+  // orbit band: inner = R + PAD (amount 1), outer = inner + max(MIN_SPAN, R * SPAN_K) (amount 0).
+  // u = normalised distance 0..1; amount = (1 - u)^CURVE  (closer = stronger, eased so the inner half is the useful range)
+  const GEO = { PAD: 12, MIN_SPAN: 44, SPAN_K: 2.4, CURVE: 1.5, HIT: 10, HIT_TOUCH: 22 };
+  const band = R => { const r0 = (+R || 0) + GEO.PAD; return { r0, r1: r0 + Math.max(GEO.MIN_SPAN, (+R || 0) * GEO.SPAN_K) }; };
+  const amountFromU = u => Math.pow(1 - clamp(+u || 0, 0, 1), GEO.CURVE);
+  const uFromAmount = a => 1 - Math.pow(clamp(fin(+a) ? +a : 0, 0, 1), 1 / GEO.CURVE);
+  const uFromDist = (px, R) => { const b = band(R); return clamp((px - b.r0) / (b.r1 - b.r0), 0, 1); };
+  const distFromU = (u, R) => { const b = band(R); return b.r0 + clamp(u, 0, 1) * (b.r1 - b.r0); };
+  const angleOf = (cx, cy, x, y) => wrapA(Math.atan2(x - cx, -(y - cy)));
+  function moonXY(pos, R, m) { const r = distFromU(m.u, R); return { x: pos.x + r * Math.sin(m.ang), y: pos.y - r * Math.cos(m.ang), r }; }
+
+  // ================= a system: moons per planet + audio chains =================
+  function createSystem(sopts) {
+    sopts = sopts || {};
+    const planets = Object.create(null);      // pid -> [moon]  (kept sorted by angle = chain order)
+    const chains = Object.create(null);       // pid -> { ctx, input, output, slots: Map(uid -> slot), order: [uid] }
+    const geo = Object.create(null);          // pid -> { x, y, R } last drawn / set position (for hitTest)
+    const listeners = [];
+    let uidN = 0, bpmSrc = sopts.bpm != null ? sopts.bpm : 120, touch = !!sopts.touch;
+    const emit = (ev, pid) => listeners.forEach(f => { try { f(ev, pid); } catch (e) { /* */ } });
+    const arr = pid => planets[pid] || (planets[pid] = []);
+    const sort = pid => arr(pid).sort((a, b) => a.ang - b.ang || a.uid - b.uid);
+    const at = (pid, i) => { const a = planets[pid]; return a && a[i | 0]; };
+    const T = id => types()[id];
+    function amountOf(m) { return amountFromU(m.u); }
+    function mainValue(t, a) { return t.main.from + a * (t.main.to - t.main.from); }
+    function entry(m, i) {
+      const t = T(m.fx);
+      return { idx: i, uid: m.uid, fx: m.fx, label: t.label, glyph: t.glyph, isLFO: t.isLFO, ang: m.ang, u: m.u, amount: amountOf(m), on: m.on,
+        v: Object.assign({}, m.v), main: t.main.id };
+    }
+    function lfoHz(m) { const t = T(m.fx); if (!t.isLFO) return 0; if (typeof t.lfo === 'number') return t.lfo; const p = t.params.find(q => q.id === t.lfo); const v = m.v[t.lfo] != null ? m.v[t.lfo] : p ? p.def : 1;
+      if (m.v.sync != null ? m.v.sync >= 0.5 : (t.params.find(q => q.id === 'sync') || {}).def >= 0.5) { const F = fx2(); const div = m.v.div != null ? m.v.div : (t.params.find(q => q.id === 'div') || {}).def; if (F) return F.rateFor(bpmNow(), div); }
+      return clamp(+v || 1, 0.05, 12); }
+    const bpmNow = () => { const b = typeof bpmSrc === 'function' ? +bpmSrc() : +bpmSrc; return fin(b) && b > 0 ? b : 120; };
+
+    function add(pid, fxId, o) {
+      o = o || {}; const t = T(fxId);
+      if (!t) throw new Error('OrbsExtras.moonfx: unknown fx "' + fxId + '"');
+      const a = arr(pid); if (a.length >= MAX_MOONS) return null;
+      let ang = fin(o.ang) ? wrapA(o.ang) : null;
+      if (ang == null) { if (!a.length) ang = 0; else { const last = a[a.length - 1].ang; ang = last + (TWO_PI - last) / 2; if (TWO_PI - last < 0.35) ang = wrapA(last + 0.2); } }
+      const v = {}; t.params.forEach(p => { v[p.id] = p.def; });
+      if (o.v) Object.keys(o.v).forEach(k => { const p = t.params.find(q => q.id === k); if (p && fin(+o.v[k])) v[k] = clampP(p, +o.v[k]); });
+      const m = { uid: ++uidN, fx: fxId, ang, u: fin(o.u) ? clamp(o.u, 0, 1) : fin(o.amount) ? uFromAmount(o.amount) : 0.35, on: o.on !== false, v };
+      if (t.main.id) { const mv = mainValue(t, amountOf(m)); if (!(o.v && fin(+o.v[t.main.id]) && Math.abs(v[t.main.id] - mv) < 1e-6)) v[t.main.id] = mv; }
+      a.push(m); sort(pid); emit('add', pid); rewire(pid);
+      return entry(m, a.indexOf(m));
+    }
+    function remove(pid, i) { const a = planets[pid]; if (!a || !a[i | 0]) return false; a.splice(i | 0, 1); emit('remove', pid); rewire(pid); return true; }
+    function clear(pid) { if (pid == null) { Object.keys(planets).forEach(clear); return; } if (planets[pid]) { planets[pid].length = 0; rewire(pid); emit('clear', pid); } }
+    function list(pid) { return (planets[pid] || []).map(entry); }
+    // move a moon: { ang, u } (either). returns its new chain index.
+    function move(pid, i, p) {
+      const m = at(pid, i); if (!m) return -1; p = p || {}; const before = order(pid);
+      if (fin(p.ang)) m.ang = wrapA(p.ang);
+      if (fin(p.u)) { m.u = clamp(p.u, 0, 1); pushAmount(pid, m); }
+      sort(pid); if (order(pid) !== before) { rewire(pid); emit('order', pid); } else emit('move', pid);
+      return planets[pid].indexOf(m);
+    }
+    // pointer drag: x, y in the same space as planetPos. returns { idx, amount, reordered }
+    function moveTo(pid, i, pos, R, x, y) {
+      const m = at(pid, i); if (!m) return null; const before = order(pid);
+      const idx = move(pid, i, { ang: angleOf(pos.x, pos.y, x, y), u: uFromDist(Math.hypot(x - pos.x, y - pos.y), R) });
+      return { idx, amount: amountOf(m), reordered: order(pid) !== before };
+    }
+    // put moon i at chain position j (spaces its angle between the new neighbours)
+    function reorder(pid, i, j) {
+      const a = planets[pid]; if (!a || !a[i | 0]) return -1; j = clamp(j | 0, 0, a.length - 1); if (j === (i | 0)) return j;
+      const m = a.splice(i | 0, 1)[0]; const prev = j > 0 ? a[j - 1].ang : null, next = j < a.length ? a[j].ang : null;
+      m.ang = prev == null ? (next == null ? 0 : next / 2) : next == null ? prev + (TWO_PI - prev) / 2 : (prev + next) / 2;
+      a.splice(j, 0, m); sort(pid); rewire(pid); emit('order', pid); return a.indexOf(m);
+    }
+    function respace(pid) { const a = planets[pid]; if (!a) return; a.forEach((m, k) => { m.ang = k * TWO_PI / a.length; }); emit('move', pid); }
+    const order = pid => (planets[pid] || []).map(m => m.uid).join(',');
+    function setAmount(pid, i, amt) { const m = at(pid, i); if (!m || !fin(+amt)) return false; m.u = uFromAmount(amt); pushAmount(pid, m); emit('amount', pid); return true; }
+    function getAmount(pid, i) { const m = at(pid, i); return m ? amountOf(m) : 0; }
+    function pushAmount(pid, m) {
+      const t = T(m.fx), a = amountOf(m);
+      if (t.main.id) m.v[t.main.id] = mainValue(t, a);
+      const s = slotOf(pid, m); if (!s) return;
+      if (t.main.id) s.dev.set(t.main.id, m.v[t.main.id]); else s.wet(a);
+    }
+    // knobs: setting the main param moves the moon (distance = that knob)
+    function setParam(pid, i, k, v) {
+      const m = at(pid, i); if (!m) return false; const t = T(m.fx), p = t.params.find(q => q.id === k); v = +v;
+      if (!p || !fin(v)) return false; v = clampP(p, v);
+      if (k === t.main.id) { const span = t.main.to - t.main.from; m.u = uFromAmount(span ? (v - t.main.from) / span : 1); }
+      m.v[k] = v; const s = slotOf(pid, m); if (s) s.dev.set(k, v); emit('param', pid); return true;
+    }
+    function getParam(pid, i, k) { const m = at(pid, i); return m ? m.v[k] : undefined; }
+    function toggle(pid, i, on) { const m = at(pid, i); if (!m) return false; m.on = on === undefined ? !m.on : !!on; const s = slotOf(pid, m); if (s) s.dev.bypass(!m.on); emit('toggle', pid); return m.on; }
+
+    // ---------- audio ----------
+    function slotOf(pid, m) { const c = chains[pid]; return c ? c.slots.get(m.uid) : null; }
+    function makeSlot(c, m) {
+      const t = T(m.fx), ctx = c.ctx;
+      const dev = createDevice(m.fx, ctx, { bpm: bpmSrc, params: m.v, bypass: !m.on });
+      const s = { uid: m.uid, fx: m.fx, dev, input: dev.input, output: dev.output, wet: () => {} };
+      if (t.wrap) { // own dry/wet around the device (compressor, limiter, auto-filter)
+        const inp = ctx.createGain(), out = ctx.createGain(), d = ctx.createGain(), w = ctx.createGain();
+        inp.connect(d); d.connect(out); inp.connect(dev.input); dev.output.connect(w); w.connect(out);
+        const a = amountOf(m); d.gain.value = 1 - a; w.gain.value = a;
+        s.input = inp; s.output = out; s.extra = [inp, out, d, w];
+        s.wet = v => { const tt = ctx.currentTime; ramp(d.gain, 1 - v, tt); ramp(w.gain, v, tt); };
+      }
+      return s;
+    }
+    function killSlot(s) { try { s.dev.dispose(); } catch (e) { /* */ } (s.extra || []).forEach(n => { try { n.disconnect(); } catch (e) { /* */ } }); }
+    // build or rebuild the chain for a planet: input -> moon 1 -> moon 2 ... -> output. idempotent: devices are kept
+    // per moon (by uid); only the wiring is redone when the set or order changed. a new ctx/input/output rebuilds all.
+    function bind(pid, ctx, input, output, o) {
+      if (!ctx || !input || !output) throw new Error('OrbsExtras.moonfx.bind(pid, ctx, input, output)');
+      let c = chains[pid]; const fresh = !c || c.ctx !== ctx || c.input !== input || c.output !== output;
+      if (c && (c.ctx !== ctx || c.input !== input || c.output !== output)) { unbind(pid, true); c = null; }
+      if (!c) {
+        // own head/tail gains: rewiring never touches the app's other connections on input/output
+        const head = ctx.createGain(), tail = ctx.createGain();
+        try { input.disconnect(output); } catch (e) { /* was not connected directly */ }
+        input.connect(head); tail.connect(output);
+        c = chains[pid] = { ctx, input, output, head, tail, slots: new Map(), wired: null, o: o || {} };
+      }
+      return rewire(pid, fresh);   // same ctx/input/output + same moons: no rewiring at all (click-free)
+    }
+    function rewire(pid, force) {
+      const c = chains[pid]; if (!c) return null;
+      const a = planets[pid] || [];
+      const want = new Set(a.map(m => m.uid));
+      c.slots.forEach((s, uid) => { if (!want.has(uid)) { killSlot(s); c.slots.delete(uid); } });
+      const failed = [];
+      a.forEach(m => { if (!c.slots.has(m.uid)) { try { c.slots.set(m.uid, makeSlot(c, m)); } catch (e) { failed.push(m.fx); } } });
+      const key = a.map(m => m.uid).join(',');
+      if (force || key !== c.wired) {
+        try { c.head.disconnect(); } catch (e) { /* */ }
+        c.slots.forEach(s => { try { s.output.disconnect(); } catch (e) { /* */ } });
+        let p = c.head;
+        a.forEach(m => { const s = c.slots.get(m.uid); if (s) { p.connect(s.input); p = s.output; } });
+        p.connect(c.tail); c.wired = key;
+      }
+      return { pid, devices: a.map(m => (c.slots.get(m.uid) || {}).dev).filter(Boolean), order: a.map(m => m.fx), failed };
+    }
+    // unbind: dispose the devices and restore input -> output (dry). keepDry=false leaves input unconnected.
+    function unbind(pid, noDry) {
+      if (pid == null) { Object.keys(chains).forEach(k => unbind(k, noDry)); return; }
+      const c = chains[pid]; if (!c) return;
+      c.slots.forEach(killSlot); c.slots.clear();
+      try { c.input.disconnect(c.head); } catch (e) { /* */ }
+      try { c.head.disconnect(); c.tail.disconnect(); } catch (e) { /* */ }
+      if (!noDry) try { c.input.connect(c.output); } catch (e) { /* */ }
+      delete chains[pid];
+    }
+    function devices(pid) { const c = chains[pid]; return (planets[pid] || []).map(m => c && c.slots.get(m.uid) ? c.slots.get(m.uid).dev : null); }
+    function setBpm(b) { bpmSrc = b; Object.keys(chains).forEach(pid => chains[pid].slots.forEach(s => { if (s.dev.setBpm) s.dev.setBpm(b); })); }
+
+    // ---------- drawing (minimal wire-sphere look) ----------
+    function wire(g, x, y, r, alpha, dash) {
+      g.globalAlpha = alpha; if (dash && g.setLineDash) g.setLineDash([1.5, 2.5]);
+      g.beginPath(); g.arc(x, y, r, 0, TWO_PI); g.stroke();
+      if (!dash) { g.globalAlpha = alpha * 0.55; g.beginPath(); g.ellipse(x, y, r * 0.42, r, 0, 0, TWO_PI); g.stroke(); g.beginPath(); g.ellipse(x, y, r, r * 0.38, 0, 0, TWO_PI); g.stroke(); }
+      if (dash && g.setLineDash) g.setLineDash([]);
+    }
+    // draw(g, planetPos, R, moons | pid, t, opts) -- moons = list(pid) entries (or pid: then hitTest learns the position)
+    // opts: { pid, sel: idx, hover: idx, hair: lineWidth, chain: true (faint chain arc), font, scale }
+    function draw(g, pos, R, moons, t, o) {
+      o = o || {}; let pid = o.pid;
+      if (typeof moons === 'string' || typeof moons === 'number') { pid = moons; moons = list(pid); }
+      if (pid != null) geo[pid] = { x: pos.x, y: pos.y, R };
+      moons = moons || []; t = fin(t) ? t : 0;
+      const hair = o.hair || 0.7, b = band(R);
+      g.save(); g.lineWidth = hair; g.strokeStyle = '#fff'; g.fillStyle = '#fff';
+      g.font = o.font || '11px ui-monospace, Menlo, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      // the orbit band edges + a 12 o'clock tick (chain start)
+      if (moons.length || o.band) {
+        g.globalAlpha = 0.05; g.beginPath(); g.arc(pos.x, pos.y, b.r0, 0, TWO_PI); g.stroke();
+        if (g.setLineDash) g.setLineDash([1, 4]); g.globalAlpha = 0.04; g.beginPath(); g.arc(pos.x, pos.y, b.r1, 0, TWO_PI); g.stroke(); if (g.setLineDash) g.setLineDash([]);
+        g.globalAlpha = 0.25; g.beginPath(); g.moveTo(pos.x, pos.y - b.r0 + 3); g.lineTo(pos.x, pos.y - b.r0 - 4); g.stroke();
+      }
+      const pts = moons.map(m => moonXY(pos, R, m));
+      // chain: faint line planet-out through the moons in order
+      if (o.chain !== false && pts.length > 1) { g.globalAlpha = 0.07; g.beginPath(); pts.forEach((p, k) => k ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke(); }
+      moons.forEach((m, k) => {
+        const p = pts[k], a = fin(m.amount) ? m.amount : amountFromU(m.u), on = m.on !== false;
+        const hz = m.isLFO ? (m.uid != null && pid != null && at(pid, k) ? lfoHz(at(pid, k)) : 1) : 0;
+        const pulse = hz && on ? 1 + 0.14 * Math.sin(TWO_PI * hz * t) : 1;
+        const r = (3.2 + 2.6 * a) * pulse, hot = o.sel === k || o.hover === k;
+        // its own orbit, very faint
+        g.globalAlpha = on ? 0.035 + 0.05 * a : 0.025; g.beginPath(); g.arc(pos.x, pos.y, p.r, 0, TWO_PI); g.stroke();
+        wire(g, p.x, p.y, r, on ? 0.25 + 0.7 * a : 0.22, !on);
+        if (hot) { g.globalAlpha = 0.5; g.beginPath(); g.arc(p.x, p.y, r + 4, 0, TWO_PI); g.stroke(); }
+        // glyph, outside the moon, along the radius
+        const ux = (p.x - pos.x) / (p.r || 1), uy = (p.y - pos.y) / (p.r || 1), gl = r + 9;
+        g.globalAlpha = on ? 0.35 + 0.6 * a : 0.25; g.fillText(String(m.glyph || T(m.fx).glyph).toLowerCase(), p.x + ux * gl, p.y + uy * gl);
+        if (o.numbers) { g.globalAlpha = 0.3; g.fillText(String(k + 1), p.x - ux * (r + 7), p.y - uy * (r + 7)); }
+      });
+      g.restore();
+      return pts;
+    }
+    function setPlanet(pid, pos, R) { geo[pid] = { x: pos.x, y: pos.y, R }; }
+    // hitTest(x, y [, { touch, pid }]) -> { planet, moon: idx, part: 'moon' | 'band' } | null. moon hits win, nearest first.
+    function hitTest(x, y, o) {
+      o = o || {}; const hr = o.touch != null ? (o.touch ? GEO.HIT_TOUCH : GEO.HIT) : (touch ? GEO.HIT_TOUCH : GEO.HIT);
+      let best = null, bd = Infinity, band2 = null;
+      Object.keys(geo).forEach(pid => {
+        if (o.pid != null && String(o.pid) !== pid) return;
+        const G = geo[pid], a = planets[pid] || [];
+        a.forEach((m, k) => { const p = moonXY(G, G.R, m), d = Math.hypot(x - p.x, y - p.y), rr = Math.max(hr, 3.2 + 2.6 * amountOf(m) + 4); if (d <= rr && d < bd) { bd = d; best = { planet: pid, moon: k, part: 'moon', fx: m.fx, d }; } });
+        const dc = Math.hypot(x - G.x, y - G.y), b = band(G.R);
+        if (!band2 && dc >= b.r0 - 4 && dc <= b.r1 + 4 && a.length) band2 = { planet: pid, moon: -1, part: 'band', ang: angleOf(G.x, G.y, x, y), u: uFromDist(dc, G.R) };
+      });
+      return best || band2;
+    }
+
+    // ---------- state ----------
+    function serialize() {
+      const out = { v: VERSION, kind: 'orbs-moonfx', planets: {} };
+      Object.keys(planets).forEach(pid => { if (planets[pid].length) out.planets[pid] = planets[pid].map(m => ({ fx: m.fx, ang: m.ang, u: m.u, on: m.on, v: Object.assign({}, m.v) })); });
+      return out;
+    }
+    function restore(js, o) {
+      o = o || {}; if (typeof js === 'string') { try { js = JSON.parse(js); } catch (e) { return false; } }
+      if (!js || typeof js !== 'object' || !js.planets) return false;
+      if (js.v != null && js.v > VERSION) return false;
+      if (!o.merge) { Object.keys(planets).forEach(pid => { planets[pid].length = 0; }); }
+      Object.keys(js.planets).forEach(pid => { const ms = js.planets[pid]; if (!Array.isArray(ms)) return;
+        ms.forEach(s => { if (s && T(s.fx)) add(pid, s.fx, { ang: s.ang, u: s.u, on: s.on, v: s.v }); }); });
+      Object.keys(chains).forEach(pid => rewire(pid));
+      emit('restore'); return true;
+    }
+    function on(f) { listeners.push(f); return () => { const i = listeners.indexOf(f); if (i >= 0) listeners.splice(i, 1); }; }
+
+    return { version: VERSION, add, remove, clear, list, move, moveTo, reorder, respace, setAmount, getAmount, setParam, getParam, toggle,
+      bind, rewire: pid => rewire(pid, true), unbind, devices, setBpm, draw, setPlanet, hitTest, serialize, restore, on,
+      planets: () => Object.keys(planets).filter(p => planets[p].length), count: pid => (planets[pid] || []).length,
+      set touch(v) { touch = !!v; }, get touch() { return touch; } };
+  }
+
+  // old saved state: e.moons (0..3) were rhythmic ghost notes, not effects. keep them as pattern › ratchets.
+  function migrate(e) {
+    if (!e || typeof e !== 'object') return e;
+    if (fin(+e.moons) && e.moons > 0 && e.ratchets == null) e.ratchets = clamp(e.moons | 0, 0, 3);
+    if ('moons' in e && !Array.isArray(e.moons)) delete e.moons;
+    return e;
+  }
+
+  let DEF_SYS = null;
+  const sys = () => DEF_SYS || (DEF_SYS = createSystem());
+  const moonfx = { version: VERSION, create: createSystem, createDevice, migrate, GEO, MAX_MOONS, DIVS,
+    get types() { return types(); }, get typeList() { return typeList(); },
+    amountFromU, uFromAmount, uFromDist, distFromU, band, angleOf, moonXY,
+    prepare: ctx => { const F = fx2(); return F ? F.prepare(ctx) : Promise.resolve({ worklet: false, via: 'none' }); } };
+  ['add', 'remove', 'clear', 'list_', 'move', 'moveTo', 'reorder', 'respace', 'setAmount', 'getAmount', 'setParam', 'getParam', 'toggle', 'bind', 'rewire', 'unbind', 'devices',
+    'setBpm', 'draw', 'setPlanet', 'hitTest', 'serialize', 'restore', 'on', 'planets', 'count'].forEach(k => {
+    if (k === 'list_') { moonfx.list = (...a) => sys().list(...a); return; }
+    moonfx[k] = (...a) => sys()[k](...a);
+  });
+  moonfx.system = sys;
+  return { moonfx };
+}));
+
+</script>
+<script>
 /* ===== batch N: acid presets as genres ===== */
 /* batch N glue: the 5 acid presets (OrbsExtras.acid) become genres in OrbsGenres: list / get / apply / noteFor / chordAt know them.
    each is psytrance's genre with the preset's tempo + key, and its kick (psy), bass (roll) and lead (acid line) elements. */
@@ -10171,7 +10789,7 @@ function resize() {
   if (document.body.classList.contains('clean')) { SIDE = W > H; SA = { x: 0, y: 0, w: W, h: H }; } // clean view: the system gets the whole screen
   const lvPh = document.body.classList.contains('lvPhone') && !document.body.classList.contains('clean'), tall = lvPh && SA.h > SA.w * 1.3; // live on a portrait phone: a taller system fills the screen (room for the top / bottom edge boxes)
   const hw = SA.w / 2 - (SIDE ? 50 : tall ? 10 : 20), hh = SA.h / 2 - (tall ? 56 : 22);
-  const tK0 = clamp(hh / hw, 0.55, SIDE ? 0.8 : tall ? 1.25 : lvPh ? 0.9 : 0.72), tK = GEO_KF ? GEO_KF(tK0, tall, lvPh) : tK0, tg = { cx: SA.x + SA.w / 2, cy: SA.y + SA.h * (tall ? 0.47 : 0.5), k: tK, r: Math.max(50, Math.min(hw, hh / tK)) };
+  const tK0 = clamp(hh / hw, 0.55, SIDE ? 0.8 : tall ? 1.6 : lvPh ? 0.9 : 0.72), tK = GEO_KF ? GEO_KF(tK0, tall, lvPh) : tK0, tg = { cx: SA.x + SA.w / 2, cy: SA.y + SA.h * (tall ? 0.47 : 0.5), k: tK, r: Math.max(50, Math.min(hw, hh / tK)) };
   if (GEO_EASE && RMAX0 > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) GEO = { f: { cx: CX0, cy: CY0, k: K, r: RMAX0 }, t: tg, t0: performance.now() }; // a panel opened / closed: ease the system to its new place
   else { GEO = null; CX0 = tg.cx; CY0 = tg.cy; K = tg.k; RMAX0 = tg.r; }
   applyView();
@@ -10275,8 +10893,10 @@ function updateMix() {
 /* ---------------- interaction ---------------- */
 let drag = null;
 const ripples = []; let RIP_LIVE = false, ripLive = () => {}, HOLD_BAR = true, LABEL_AVOID = null, spaceDraw = null; // live hooks: hold = supernova there, labels avoid the edge boxes, space overlays // the live page swaps in its own ripple style (scaled to the system)
-const hitR = e => Math.max(e.r + 4 + (e.moons ? 3.2 * e.moons + 2 : 0), touchMode ? 22 : 12); // moon rings count as the planet (qa #5)
+let GHOST_MOONS = true; /* live batch O+: effect moons replace the ghost-note dots (now pattern › ratchets) */
+let hitR = e => Math.max(e.r + 4 + (e.moons ? 3.2 * e.moons + 2 : 0), touchMode ? 22 : 12); // moon rings count as the planet (qa #5)
 function hitDot(x, y, extra = 0) { let best = null, bd = 1e9; for (const id of IDS) { const e = E[id], d = Math.hypot(x - e.x, y - e.y); if (d < hitR(e) + extra && d <= bd) { bd = d; best = { e, d }; } } return best; }
+let LBL_FAM = 'ui-rounded, system-ui, sans-serif'; /* live: monospace (batch O) */
 let LABEL_FONT = '400 10.5px ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", "Varela Round", system-ui, sans-serif';
 // labels never overlap: each frame every name tries outward side, other side, above, below (keeping its last spot when free);
 // a name that has no free spot fades out until the planets pass each other
@@ -10414,6 +11034,12 @@ function placeRec(e, rs) { // a fresh take gets its own group, at the distance w
   select(e.id);
 }
 
+let START_SW = 0; // when the tap-to-start overlay was dismissed (w.js swallows that tap's click on edge tabs)
+// failures are never silent: every caught error in the batch O / moon code goes through lvWarn (console.warn, once per place per 4 s; SS.OWARN keeps the last 50)
+const OWARN = []; const OWARN_T = {};
+function lvWarn(where, err) { const now = Date.now(), msg = err && err.message ? err.message : String(err == null ? '' : err); OWARN.push({ where, msg, t: now }); if (OWARN.length > 50) OWARN.shift();
+  if (OWARN_T[where] && now - OWARN_T[where] < 4000) return; OWARN_T[where] = now; try { console.warn('[orbs] ' + where + (msg ? ': ' + msg : '')); } catch (x) {} }
+
 /* ---------------- drawing ---------------- */
 let kickPulse = 0, trigFlash = 0, last = performance.now(), SEL_FLAT_OFF = false; // live: the wire sphere draws its own selection ring
 const handFlash = {};
@@ -10514,7 +11140,7 @@ function frame(now) {
   }
   // --- moons: tiny dots circling their planet once per hit interval; they flash on their ghost notes ---
   const tn = ac ? ac.currentTime : 0;
-  for (const id of IDS) { const e = E[id]; if (!e.moons || e.muted || (dragging && dragging.e === e)) continue; const n = e.moons, iv = lapOf(e) / hitsOf(e).length;
+  for (const id of IDS) { const e = E[id]; if (!GHOST_MOONS || !e.moons || e.muted || (dragging && dragging.e === e)) continue; const n = e.moons, iv = lapOf(e) / hitsOf(e).length;
     for (let m = 0; m < n; m++) { const rr = e.r + 5 + 3.2 * m, an = (curPos / iv + m / n) * TAU * (m & 1 ? -1 : 1), fl = e.mflash && e.mflash[m] != null ? Math.max(0, 1 - Math.abs(tn - e.mflash[m]) * 6) * (tn >= e.mflash[m] ? 1 : 0) : 0;
       S.moon(e, rr, e.x + rr * Math.sin(an), e.y - rr * Math.cos(an), fl, hair); } }
   drawComets(now);
@@ -10849,10 +11475,10 @@ function drawWinRing() { // small lap ring: playhead, the planet's hits as ticks
   const n = Math.min(64, L * 4); for (let j = 0; j < n; j++) { const a = j / n * TAU, l = j % 4 ? 2 : 4; wr.globalAlpha = j % 4 ? 0.14 : 0.3; wr.beginPath(); wr.moveTo(cx + (R - l) * Math.sin(a), cy - (R - l) * Math.cos(a)); wr.lineTo(cx + R * Math.sin(a), cy - R * Math.cos(a)); wr.stroke(); }
   if (prec && prec.id === e.id) { const a0 = frac(prec.start / L + aEff(e)); wr.globalAlpha = prec.phase === 'rec' ? 0.55 : 0.25; wr.lineWidth = 2; wr.beginPath(); wr.arc(cx, cy, R + 5, a0 * TAU - Math.PI / 2, a0 * TAU - Math.PI / 2 + TAU * 0.999); if (prec.phase === 'count') wr.setLineDash([2, 5]); wr.stroke(); wr.setLineDash([]); }
   wr.lineWidth = 1.2; for (const hh of hitsOf(e)) { const a = hh.o * TAU, c = hh.c == null ? 1 : hh.c, l0 = R - 2 - 7 * c; wr.globalAlpha = (0.35 + 0.6 * hh.v) * (0.4 + 0.6 * c); wr.beginPath(); wr.moveTo(cx + l0 * Math.sin(a), cy - l0 * Math.cos(a)); wr.lineTo(cx + (R + 1) * Math.sin(a), cy - (R + 1) * Math.cos(a)); wr.stroke();
-    if (c < 1) { wr.globalAlpha = 0.5; wr.font = '400 8px ui-rounded, system-ui, sans-serif'; wr.textAlign = 'center'; wr.fillText(Math.round(c * 100) + '', cx + (R + 9) * Math.sin(a), cy - (R + 9) * Math.cos(a) + 3); } }
+    if (c < 1) { wr.globalAlpha = 0.5; wr.font = '400 8px ' + LBL_FAM; wr.textAlign = 'center'; wr.fillText(Math.round(c * 100) + '', cx + (R + 9) * Math.sin(a), cy - (R + 9) * Math.cos(a) + 3); } }
   wr.globalAlpha = 0.85; wr.lineWidth = 0.8; wr.beginPath(); wr.moveTo(cx, cy); wr.lineTo(cx + (R - 2) * Math.sin(ph * TAU), cy - (R - 2) * Math.cos(ph * TAU)); wr.stroke();
   wr.globalAlpha = 0.9; wr.beginPath(); wr.arc(cx, cy, 2 + 2 * e.pulse, 0, TAU); wr.fill();
-  wr.font = '400 10px ui-rounded, system-ui, sans-serif'; wr.textAlign = 'center'; wr.globalAlpha = 0.45; wr.fillText(lapTxt(L), cx, cy + R * 0.45);
+  wr.font = '400 10px ' + LBL_FAM; wr.textAlign = 'center'; wr.globalAlpha = 0.45; wr.fillText(lapTxt(L), cx, cy + R * 0.45);
 }
 
 /* ---------------- genres (OrbsGenres): sounds keep your layout · relayout also moves planets ---------------- */
@@ -11331,7 +11957,7 @@ function exportMidi(id) {
   recMsg('exported ' + (id ? (E[id].label || id) : ids.length + ' planets') + ' · ' + beats / 4 + (beats > 4 ? ' bars' : ' bar') + ' .mid'); return data;
 }
 /* ---- export: wav (offline render: each planet's own voice → vol / filter / pan → a small room) ---- */
-let fxxOff = (ctx, e, dest) => dest, fxxPan = () => {}; /* live build: per-group fx2 inserts (m/u.js) */
+let fxxOff = (ctx, e, dest) => dest, fxxPan = () => {}, moonOff = (ctx, e, fl, vg) => fl.connect(vg); /* live build: per-group fx2 inserts (m/u.js) */
 function renderInto(ctx, dest, opt, beats) {
   const real = ac; ac = ctx; rendering = true;
   try {
@@ -11341,7 +11967,7 @@ function renderInto(ctx, dest, opt, beats) {
     for (const id of IDS) { const e = E[id]; if (!exportable(e) || (opt && opt.solo && opt.solo !== id)) continue; const o = grpOf(e), og = o && o.st.muted ? 0 : o ? OrbsFX.dbToGain(o.st.gainDb) : 1;
       const inp = ctx.createGain(), fl = ctx.createBiquadFilter(), vg = ctx.createGain(), pn = ctx.createStereoPanner(), sg = ctx.createGain();
       fl.type = 'lowpass'; fl.Q.value = 0.7; fl.frequency.value = cutHz(e.cut); vg.gain.value = Math.pow(e.vol, 1.3) * e.lvl * og * 0.8; pn.pan.value = clamp(e.pn, -1, 1) * 0.9; sg.gain.value = e.verb;
-      inp.connect(fl); fl.connect(vg); vg.connect(pn); pn.connect(fxxOff(ctx, e, dest)); fxxPan(ctx, e, pn); pn.connect(sg); sg.connect(room);
+      inp.connect(fl); moonOff(ctx, e, fl, vg); vg.connect(pn); pn.connect(fxxOff(ctx, e, dest)); fxxPan(ctx, e, pn); pn.connect(sg); sg.connect(room);
       for (const h of hitsIn(e, 0, beats)) { const t = Math.max(0, h.t) + 0.002, dur = h.ev.dur; try { const fn = voiceFn(e, h.ev); if (fn) fn(t, h.ev, inp, dur); else if (e.chops && h.ev.slice) playSlice(e, t, h.ev, inp); else playVoice(e.id, t, h.ev, inp, dur); } catch (x) {} } }
   } finally { ac = real; rendering = false; }
 }
@@ -11685,9 +12311,9 @@ addEventListener('keydown', ev => {
   if (typingIn(ev.target) || ev.metaKey || ev.ctrlKey || ev.altKey) return;
   if (ev.code === 'KeyH' && !winId) { ev.preventDefault(); setClean(!CLEAN); return; }
   if (ev.code === 'KeyF' && !winId) { ev.preventDefault(); toggleFull(); return; }
+  if (!winId && (ev.key === '[' || ev.key === ']')) { ev.preventDefault(); const i = SKIN_IDS.indexOf(SKIN); setSkin(SKIN_IDS[(i + (ev.key === ']' ? 1 : SKIN_IDS.length - 1)) % SKIN_IDS.length]); return; }
   if (!CLEAN) return;
   if (ev.code === 'Escape') { ev.preventDefault(); ev.stopImmediatePropagation(); setClean(false); return; }
-  if (ev.key === '[' || ev.key === ']') { ev.preventDefault(); const i = SKIN_IDS.indexOf(SKIN); setSkin(SKIN_IDS[(i + (ev.key === ']' ? 1 : SKIN_IDS.length - 1)) % SKIN_IDS.length]); return; }
   if (ev.code === 'KeyL') { ev.preventDefault(); CLEAN_LABELS = !CLEAN_LABELS; }
 }, true);
 addEventListener('pointermove', ev => { if (!CLEAN) return; if (ev.clientY < 28) { cleanHint.classList.add('show'); clearTimeout(setClean.t); setClean.t = setTimeout(() => cleanHint.classList.remove('show'), 1500); } }, { passive: true });
@@ -11846,9 +12472,10 @@ function lvKnobSvg(t, bip) {
 function lvKnob(label, d, bip, hideVal) { const v = lvGet(d) || { t: 0, txt: '' }; if (bip) d.bip = 1; return '<div class="k" ' + lvAttrs(d) + ' title="' + lvEsc(label) + ' · drag up / down · double-click resets"><span class="ksv">' + lvKnobSvg(v.t, bip) + '</span><span class="kl">' + lvEsc(label) + '</span><span class="kv"' + (hideVal ? ' style="display:none"' : '') + '>' + lvEsc(v.txt) + '</span></div>'; }
 function lvKnobPaint(el) { const v = lvGet(el.dataset); if (!v) return; el.querySelector('.ksv').innerHTML = lvKnobSvg(v.t, !!el.dataset.bip); el.querySelector('.kv').textContent = v.txt; }
 function lvFaderPaint(el) { const v = lvGet(el.dataset); if (!v) return; const b = el.querySelector('.tr b'); if (b) b.style.bottom = 'calc(' + (v.t * 100).toFixed(1) + '% - 2px)'; const st = el.closest('.st'), db = st && st.querySelector('.db'); if (db) db.textContent = v.txt.replace(' db', ''); }
+let LV_KDRAG = 140; /* batch O: v.js sets a longer drag */
 const LV_DEF = { vol: null, pn: 0.5, size: 0.5, pan: 0.5, gain: 48 / 54, lo: 0.5, mid: 0.5, hi: 0.5, amount: 0.5 };
 document.addEventListener('pointerdown', ev => { // knob: vertical drag · fader: absolute position
-  const k = ev.target.closest('#lv .k[data-sl],#lv .k[data-osl],#lv .k[data-o2sl],#lv .k[data-rsl],#lv .k[data-rsend],#lv .k[data-tsl],#lv .k[data-gsl],#lv .k[data-master],#lv .k[data-fxx]'), f = !k && ev.target.closest('#lv .fd');
+  const k = ev.target.closest('#lv .k[data-sl],#lv .k[data-osl],#lv .k[data-o2sl],#lv .k[data-rsl],#lv .k[data-rsend],#lv .k[data-tsl],#lv .k[data-gsl],#lv .k[data-master],#lv .k[data-fxx],#lv .k[data-moon]'), f = !k && ev.target.closest('#lv .fd');
   if (!k && !f) return; ev.preventDefault(); initAudio(); if (ac.state !== 'running') ac.resume();
   const el = k || f; lvWake(el); const v0 = lvGet(el.dataset); if (!v0) return; lvDrag = { el, fader: !!f, y0: ev.clientY, t0: v0.t }; try { el.setPointerCapture(ev.pointerId); } catch (x) {}
   if (f) lvDragMove(ev);
@@ -11856,7 +12483,7 @@ document.addEventListener('pointerdown', ev => { // knob: vertical drag · fader
 function lvDragMove(ev) {
   if (!lvDrag) return; const el = lvDrag.el; let u;
   if (lvDrag.fader) { const r = el.querySelector('.tr').getBoundingClientRect(); u = clamp(1 - (ev.clientY - r.top) / Math.max(1, r.height), 0, 1); }
-  else u = clamp(lvDrag.t0 + (lvDrag.y0 - ev.clientY) / (ev.shiftKey ? 600 : 140), 0, 1);
+  else u = clamp(lvDrag.t0 + (lvDrag.y0 - ev.clientY) / (ev.shiftKey ? 600 : LV_KDRAG), 0, 1);
   lvSet(el.dataset, u); lvDrag.fader ? lvFaderPaint(el) : lvKnobPaint(el); lvLive();
 }
 document.addEventListener('pointermove', ev => { if (lvDrag) lvDragMove(ev); });
@@ -12211,7 +12838,7 @@ addEventListener('pointerdown', () => setTimeout(lvStartAudio, 0), true); addEve
 const LV_HINTS = { main: 'drag a sound from the browser onto an orbit · distance from the sun sets the lap · drop a planet on another to link · shift-drag = duck', planet: ' · click a device dot to switch it off · drag knobs up / down · click a hit in the clip to set its chance · esc deselects', collapsed: 'ctrl-alt-b browser · ctrl-alt-l detail · ctrl-alt-m mixer · h hides everything · f full screen' };
 function lvStatus() {
   const e = E[selId], col = !LVP.B && !LVP.M && !LVP.D;
-  LV('bxB').classList.toggle('sel', !!e); LV('bxB').querySelector('.lb').textContent = e ? 'detail · ' + (e.label || e.id) : 'detail'; lvBxK = ''; lvBoxes();
+  LV('bxB').classList.toggle('sel', !!e); LV('bxB').querySelector('.lb').textContent = e ? 'pads · ' + (e.label || e.id) : 'pads'; lvBxK = ''; lvBoxes();
   const sp = midiPorts.find(p => p.selected);
   LV('lStatR').innerHTML = '<span class="ch' + (!still ? ' on' : '') + '" data-ls="motion">' + (still ? 'still' : 'moving') + '</span><span class="sepv"></span><span><span class="ch" data-ls="fit">fit</span> <span class="ch" data-ls="z1">1:1</span></span><span class="sepv"></span><span class="dim">midi · ' + (sp ? lvEsc(sp.name.toLowerCase().slice(0, 20)) : 'off') + ' · clock ' + (CLOCK ? 'on' : 'off') + '</span><span class="sepv"></span><a href="orbs-solar.html" title="the classic orbs solar layout">classic ›</a>';
 }
@@ -12270,7 +12897,7 @@ function lvTick() {
 const lvLvl = { l: 0, r: 0 };
 addEventListener('pointerdown', ev => { if (ev.target === cv && LV_PHONE && lvAnyOpen() && !CLEAN) { ev.stopImmediatePropagation(); ev.preventDefault(); lvCloseAll(); lvSwallow = performance.now(); } }, true);
 addEventListener('click', ev => { if (performance.now() - lvSwallow < 600) { lvSwallow = 0; ev.stopImmediatePropagation(); ev.preventDefault(); } }, true); // the tap's click must not land on a box that just came back // phone: a tap on the system next to an open sheet only closes it
-['pointerdown', 'touchend'].forEach(t => addEventListener(t, () => { const st = document.getElementById('start'); if (st && st.isConnected && !st.classList.contains('gone')) dismissStart(); }, true)); // live: tap-to-start never blocks the first tap (it still unlocks ios audio)
+['pointerdown', 'touchend'].forEach(t => addEventListener(t, () => { const st = document.getElementById('start'); if (st && st.isConnected && !st.classList.contains('gone')) { START_SW = performance.now(); dismissStart(); } }, true)); // live: tap-to-start never blocks the first tap (it still unlocks ios audio)
 function liveInit() { lvPanels(); requestAnimationFrame(() => requestAnimationFrame(() => { LVD_READY = true; })); const lvRs = () => { lvPanels(); lvBxK = ''; lvBoxes(); }; addEventListener('resize', lvRs); addEventListener('orientationchange', () => setTimeout(lvRs, 250)); if (window.visualViewport) visualViewport.addEventListener('resize', lvRs); const lvHello = () => { const st = document.getElementById('start'); if (st && st.isConnected && !st.classList.contains('gone')) return setTimeout(lvHello, 400); lvHint(LV_PHONE ? 'the boxes on the edges open the panels · double-tap a planet for its bubble' : 'the boxes on the edges open the panels · space plays · double-click a planet for its bubble · h hides', 4200); }; setTimeout(lvHello, 600); if (master) master.gain.value = LVMASTER < 0.02 ? 0 : 0.8 * Math.pow(10, (-48 + 54 * LVMASTER) / 20); requestAnimationFrame(lvTick); }
 const lvInitAudio0 = initAudio; initAudio = function () { const fresh = !ac; lvInitAudio0(); if (fresh && master) master.gain.value = LVMASTER < 0.02 ? 0 : 0.8 * Math.pow(10, (-48 + 54 * LVMASTER) / 20); };
 /* ================= space (live only): supernova · constellations · day and night · second sun · tidal lock · gesture orbit · visitors ================= */
@@ -12745,7 +13372,7 @@ function w3Init() { resize(); sheetDirty = true; }
 /* the planet bubble is the hub (knobs on the rim, pads in the middle, rim items); a rim item grows a smaller child bubble out of that spot,
    tethered by a thin line; a child can open its own child. earlier bubbles stay, dim and a little smaller; tapping one goes back to it.
    esc / tap outside: one level back · ×: all closed · phone: the newest bubble takes the centre spot, the earlier ones become dots at the top */
-const BUB = { id: null, st: [], open: false, anim: 250 };
+const BUB = { id: null, st: [], open: false, anim: 220 };
 const BUB_MAX = 6;
 let bubRoot = null, bubDimEl = null, bubTeth = null;
 const bubPhone = () => document.body.classList.contains('lvPhone');
@@ -12757,12 +13384,14 @@ const bubClone = v => { try { return structuredClone(v); } catch (x) { return JS
 const bK = (label, d, bip) => ({ k: lvKnob(label, d, bip) });
 const bO = (label, key, arg) => ({ o: label, key, arg: arg == null ? '' : String(arg) });
 const bB = (label, a, on, off) => ({ b: label, a, on: !!on, off: !!off });
-function bubPage(items, key, arg, page) { /* at most 6 per bubble: 5 + more › */
+function bubPage(items, key, arg, page) { /* batch O: no more › chains: a long list rotates around the ring (bubInner) */
+  return items;
   page = page | 0; if (items.length <= BUB_MAX && !page) return items;
   const per = BUB_MAX - 1, sl = items.slice(page * per, page * per + per);
   if ((page + 1) * per < items.length) sl.push(bO('more', key, (arg || '') + '#' + (page + 1)));
   return sl;
 }
+function bubTurn(lv, d) { const s = BUB.st[lv]; if (!s || !s.rotN) return false; s.rot = (s.rot | 0) + d; if (s.child) bubBack(lv, true); bubInner(s, lv); s.el.classList.remove('spinL', 'spinR'); void s.el.offsetWidth; s.el.classList.add(d > 0 ? 'spinR' : 'spinL'); bubLayout(); return true; }
 const bubArgPage = arg => { const m = /#(\d+)$/.exec(arg || ''); return m ? [arg.slice(0, m.index), +m[1]] : [arg || '', 0]; };
 
 const BUB_FX = [['sends', 'sends'], ['utility', 'utility'], ['filter', 'filter'], ['eq', 'eq'], ['sat', 'saturator'], ['delay', 'delay'], ['reverb', 'reverb'], ['duck', 'duck']];
@@ -12868,22 +13497,26 @@ function bubPlace(lv, D, from, parent) { /* desktop: the hub grows near the plan
   return best;
 }
 function bubRingPos(n, D, hub) { /* items on the rim: the top arc stays free for the title and × */
-  const r = D / 2 - (bubPhone() ? 36 : 27), a0 = hub ? 52 : 58, a1 = 360 - a0, out = [];
+  const r = D / 2 - (bubPhone() ? 36 : 27), a0 = hub ? 62 : 62, a1 = 360 - a0, out = [];
   for (let j = 0; j < n; j++) { const th = (n <= 4 && !hub ? 180 - (j - (n - 1) / 2) * 70 : a0 + (a1 - a0) * j / (n - 1)) * Math.PI / 180; out.push({ x: D / 2 + r * Math.sin(th), y: D / 2 - r * Math.cos(th) }); }
   return out;
 }
 
 /* ---- render ---- */
 function bubInner(s, lv) {
-  const e = E[BUB.id], node = s.node = BUB_NODES[s.key](e, s.arg), D = s.D, pos = bubRingPos(node.items.length, D, node.hub);
+  const e = E[BUB.id], node = s.node = BUB_NODES[s.key](e, s.arg), D = s.D, K = node.hub ? 8 : BUB_MAX, all = node.items, N = all.length;
+  let items = all; s.rotN = 0; if (N > K) { s.rotN = N; s.rotK = K; const r0 = (((s.rot | 0) % N) + N) % N; s.rot = r0; items = Array.from({ length: K }, (_, j) => all[(r0 + j) % N]); }
+  const pos = bubRingPos(items.length, D, node.hub), cr = D / 2 - (bubPhone() ? 30 : 22), cx45 = (D / 2 + cr * 0.5).toFixed(1), cy45 = (D / 2 - cr * 0.866).toFixed(1), bx45 = (D / 2 - cr * 0.5).toFixed(1);
   let h = '<svg class="bfr" width="' + D + '" height="' + D + '"><circle cx="' + D / 2 + '" cy="' + D / 2 + '" r="' + (D / 2 - 0.5) + '"/><circle class="in" cx="' + D / 2 + '" cy="' + D / 2 + '" r="' + (D / 2 - (bubPhone() ? 54 : 48)) + '"/></svg>';
-  h += '<div class="btl" style="top:' + Math.round(D * 0.13) + 'px"><span class="nm">' + bubEsc(node.t) + '</span>' + (node.sub ? '<span class="sb">' + bubEsc(node.sub) + '</span>' : '') + '</div>';
-  h += '<span class="bx" data-bub="closeall" title="close all (×)">×</span>';
-  node.items.forEach((it, j) => { const p = pos[j], st = 'left:' + p.x.toFixed(1) + 'px;top:' + p.y.toFixed(1) + 'px';
+  h += '<div class="btl" style="top:' + Math.round(D * 0.13) + 'px"><span class="nm">' + bubEsc(lvWord(node.t)) + '</span>' + (node.sub ? '<span class="sb">' + bubEsc(node.sub) + '</span>' : '') + '</div>';
+  h += '<span class="bx" data-bub="closeall" title="close (esc twice)" style="left:' + cx45 + 'px;top:' + cy45 + 'px">×</span>';
+  if (lv > 0) h += '<span class="bbk" data-bub="back" title="back (esc)" style="left:' + bx45 + 'px;top:' + cy45 + 'px">‹</span>';
+  items.forEach((it, j) => { const p = pos[j], st = 'left:' + p.x.toFixed(1) + 'px;top:' + p.y.toFixed(1) + 'px';
     if (it.k) h += '<div class="bi bk" style="' + st + '">' + it.k + '</div>';
-    else if (it.o) h += '<span class="bi bo' + (it.on ? ' on' : '') + (s.child && s.child.key === it.key && s.child.arg === it.arg ? ' open' : '') + '" style="' + st + '" data-bopen="' + it.key + '" data-barg="' + bubEsc(it.arg) + '">' + bubEsc(it.o) + '</span>';
-    else h += '<span class="bi bb' + (it.on ? ' on' : '') + (it.off ? ' off' : '') + '" style="' + st + '" ' + (it.a || '') + '>' + bubEsc(it.b) + '</span>'; });
-  if (node.center) h += '<div class="bc">' + node.center + '</div>';
+    else if (it.o) h += '<span class="bi bo' + (it.on ? ' on' : '') + (s.child && s.child.key === it.key && s.child.arg === it.arg ? ' open' : '') + '" style="' + st + '" data-bopen="' + it.key + '" data-barg="' + bubEsc(it.arg) + '">' + bubEsc(lvWord(it.o)) + '</span>';
+    else h += '<span class="bi bb' + (it.on ? ' on' : '') + (it.off ? ' off' : '') + '" style="' + st + '" ' + (it.a || '') + '>' + bubEsc(lvWord(it.b)) + '</span>'; });
+  const rot = s.rotN ? '<div class="brot"><span class="bpl" data-brot="-1" title="turn the ring">‹</span><span class="bpos">' + (s.rot + 1) + '–' + ((s.rot + K - 1) % N + 1) + ' of ' + N + '</span><span class="bpl" data-brot="1" title="turn the ring">›</span></div>' : '';
+  if (node.center || rot) h += '<div class="bc">' + (node.center || '') + rot + '</div>';
   s.el.innerHTML = h; s.el.dataset.key = s.key; s.el.dataset.lv = lv;
   const g = s.el.querySelector('#bGrid'); if (g) lvGridDraw(g);
 }
@@ -12916,11 +13549,11 @@ function bubMake(key, arg, from, parent) {
   el.style.transformOrigin = (from.x - (c.x - D / 2)).toFixed(1) + 'px ' + (from.y - (c.y - D / 2)).toFixed(1) + 'px';
   el.style.transition = 'none'; el.style.transform = 'scale(.05)'; el.style.opacity = '0'; s.growing = true;
   bubRender();
-  void el.offsetWidth; el.style.transition = 'transform ' + BUB.anim + 'ms ease, opacity ' + BUB.anim + 'ms ease'; el.style.transform = 'scale(1)'; el.style.opacity = '';
+  void el.offsetWidth; el.style.transition = 'transform ' + BUB.anim + 'ms cubic-bezier(.2,.8,.2,1), opacity ' + BUB.anim + 'ms cubic-bezier(.2,.8,.2,1)'; el.style.transform = 'scale(1)'; el.style.opacity = '';
   setTimeout(() => { s.growing = false; if (BUB.st.includes(s)) { el.style.transformOrigin = '50% 50%'; bubLayout(); } }, BUB.anim + 20);
   return s;
 }
-function bubShrinkAway(s) { const el = s.el; el.style.transition = 'transform ' + BUB.anim + 'ms ease, opacity ' + BUB.anim + 'ms ease';
+function bubShrinkAway(s) { const el = s.el; el.style.transition = 'transform ' + BUB.anim + 'ms cubic-bezier(.2,.8,.2,1), opacity ' + BUB.anim + 'ms cubic-bezier(.2,.8,.2,1)';
   if (!el.classList.contains('dot')) el.style.transformOrigin = (s.fx - (s.cx - s.D / 2)).toFixed(1) + 'px ' + (s.fy - (s.cy - s.D / 2)).toFixed(1) + 'px';
   el.style.transform = 'scale(.05)'; el.style.opacity = '0'; el.style.pointerEvents = 'none'; setTimeout(() => el.remove(), BUB.anim + 20); }
 function bubOpen(id) {
@@ -12973,10 +13606,12 @@ function bubClick(ev) {
   const bub = ev.target.closest('.bub'); if (!bub) return;
   if (bub.classList.contains('anc')) { ev.stopPropagation(); bubBack(+bub.dataset.lv); return; } /* an earlier bubble: back to that level */
   const id = BUB.id, e = E[id]; if (!e) return; initAudio(); if (ac && ac.state !== 'running') ac.resume();
+  const ro = ev.target.closest('[data-brot]'); if (ro) { bubTurn(+bub.dataset.lv, (+ro.dataset.brot) * Math.max(1, (BUB.st[+bub.dataset.lv].rotK || 6) - 1)); return; }
   const op = ev.target.closest('[data-bopen]'); if (op) { bubPush(op.dataset.bopen, op.dataset.barg, op); return; }
   const m = ev.target.closest('[data-bub]');
   if (m) { const a = m.dataset.bub;
     if (a === 'closeall') { bubClose(true); return; }
+    if (a === 'back') { bubClose(false); return; }
     if (a === 'hit') { bubHit(id); m.classList.add('hit'); setTimeout(() => m.classList.remove('hit'), 120); return; }
     if (a === 'panel') { bubClose(true); select(id); lvCollapse('D', true); return; }
     if (a === 'file') { openPicker(baseOf(id)); if (typeof pkFile !== 'undefined' && pkFile) pkFile.click(); }
@@ -13017,7 +13652,8 @@ function bubInit() {
 }
 function bubPushKey(key, arg) { /* test hook: open a rim item of the newest bubble by key (and arg) */
   const t = BUB.st[BUB.st.length - 1]; if (!t) return false;
-  const it = [...t.el.querySelectorAll('[data-bopen]')].find(x => x.dataset.bopen === key && (arg == null || x.dataset.barg === String(arg)));
+  const find = () => [...t.el.querySelectorAll('[data-bopen]')].find(x => x.dataset.bopen === key && (arg == null || x.dataset.barg === String(arg)));
+  let it = find(); for (let g = 0; !it && t.rotN && g < t.rotN; g++) { bubTurn(BUB.st.length - 1, 1); it = find(); } /* batch O: a long list turns until the item shows */
   if (!it) return false; bubPush(key, it.dataset.barg, it); return true;
 }
 
@@ -13224,6 +13860,381 @@ function fxInit() { if (!FXX) return;
       const devId = top.arg; if (m.dataset.bfx === 'tog') nFx(BUB.id, 'tog', devId); else if (m.dataset.bfx === 'opt') nFx(BUB.id, 'opt', devId, m.dataset.p); bubRender(); }, true);
     bubRoot.addEventListener('change', ev => { const s = ev.target.closest('[data-bfxcar]'); if (!s || !BUB.open) return; nFx(BUB.id, 'car', s.value); bubRender(); }); }
   if (fx) fxxSync(); }
+
+/* ================= batch O: one system, one language (coherence-ideas.md, all 21) ================= */
+/* ---- words: the same names everywhere; phones say tap ---- */
+const LV_WORDS = { 'fx': 'effects', 'swap sample': 'swap sound', 'swap': 'swap sound', 'verb': 'reverb', 'grp gain': 'group gain', 'grp pan': 'group pan', 'recordings': 'takes', 'panel ›': 'pads ›', 'detail': 'pads' };
+function lvWord(s) { s = String(s == null ? '' : s); return Object.prototype.hasOwnProperty.call(LV_WORDS, s) ? LV_WORDS[s] : s; }
+function lvTapWord(t) { t = String(t == null ? '' : t); if (!(LV_PHONE || COARSE)) return t; return t.replace(/double-click/g, 'double-tap').replace(/\bclicking\b/g, 'tapping').replace(/\bclicked\b/g, 'tapped').replace(/\bclicks\b/g, 'taps').replace(/\bclick\b/g, 'tap'); }
+/* ---- accent per look ---- */
+const LV_ACC = { simple: '#ffffff', solar: '#ffc46b', galaxy: '#b9a4ff' };
+function lvAccent() { const a = LV_ACC[SKIN] || '#ffffff'; document.documentElement.style.setProperty('--acc', a); document.body.dataset.look = SKIN; return a; }
+const setSkin_o = setSkin; setSkin = function (s, fade) { const r = setSkin_o(s, fade); lvAccent(); LVD = true; return r; };
+/* ---- one typeface on canvas too ---- */
+LBL_FAM = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
+/* ---- knobs: glowing value arc, longer drag, big live value, double-tap reset ---- */
+LV_KDRAG = COARSE ? 260 : 200;
+Object.assign(LV_DEF, { echo: 0, verb: 0, prob: 1, drift: 0, cut: 1, drive: 0, fb: 0, send: 0, q: 0 });
+lvKnobSvg = function (t, bip) {
+  const c = 11, r = 8.5, a0 = -225, a1 = 45, ang = a0 + (a1 - a0) * clamp(t, 0, 1), P2 = a => [c + r * Math.cos(a * Math.PI / 180), c + r * Math.sin(a * Math.PI / 180)];
+  const arc = (from, to, cls) => { const [x0, y0] = P2(from), [x1, y1] = P2(to); return Math.abs(to - from) < 0.5 ? '' : '<path class="' + cls + '" d="M' + x0.toFixed(2) + ' ' + y0.toFixed(2) + 'A' + r + ' ' + r + ' 0 ' + (Math.abs(to - from) > 180 ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + '"/>'; };
+  const from = bip ? Math.min(-90, ang) : a0, to = bip ? Math.max(-90, ang) : ang, [px, py] = P2(ang);
+  return '<svg width="22" height="22" class="ksvg">' + arc(a0, a1, 'ktr') + arc(from, to, 'karc') + '<circle class="kdot" cx="' + px.toFixed(2) + '" cy="' + py.toFixed(2) + '" r="1.6"/></svg>';
+};
+let kpop = null;
+function kpopShow(el, ev) { if (!kpop) { kpop = document.createElement('div'); kpop.id = 'kpop'; LV('lv').appendChild(kpop); } const v = lvGet(el.dataset); if (!v) return;
+  const lab = (el.querySelector('.kl') || {}).textContent || (el.getAttribute('title') || '').split(' · ')[0]; kpop.innerHTML = '<span class="kpl">' + lvEsc(lab) + '</span><span class="kpv">' + lvEsc(v.txt) + '</span>';
+  const r = el.getBoundingClientRect(), x = COARSE && ev ? ev.clientX : r.left + r.width / 2, y = (COARSE && ev ? ev.clientY - 64 : r.top - 12); kpop.style.left = clamp(x, 50, innerWidth - 50) + 'px'; kpop.style.top = Math.max(40, y) + 'px'; kpop.classList.add('on'); }
+const lvDragMove_o = lvDragMove; lvDragMove = function (ev) { lvDragMove_o(ev); if (lvDrag && lvDrag.el) kpopShow(lvDrag.el, ev); };
+document.addEventListener('pointerup', () => { if (kpop) kpop.classList.remove('on'); if (COACH.step === 2) coachNext(); });
+document.addEventListener('pointercancel', () => { if (kpop) kpop.classList.remove('on'); });
+let kTap = { el: null, t: 0 };
+document.addEventListener('pointerdown', ev => { if (ev.pointerType === 'mouse') return; const k = ev.target.closest('#lv .k'); if (!k) return; const now = performance.now();
+  if (kTap.el === k && now - kTap.t < 340) { kTap = { el: null, t: 0 }; setTimeout(() => { k.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })); if (kpop) { kpopShow(k); setTimeout(() => kpop.classList.remove('on'), 700); } }, 0); return; }
+  kTap = { el: k, t: now }; }, true);
+/* ---- single tap opens the bubble (drag still moves; a double tap stays harmless) ---- */
+const TAP = { id: null, x: 0, y: 0, t: 0, pid: null, moved: false };
+function lvTapDown(ev) { TAP.id = null; if (ev.button !== 0 || CLEAN || spaceDown || SP.drawArm) return; const h = hitDot(ev.clientX, ev.clientY, ev.pointerType === 'mouse' ? 4 : 7); if (!h) return;
+  Object.assign(TAP, { id: h.e.id, x: ev.clientX, y: ev.clientY, t: performance.now(), pid: ev.pointerId, moved: false }); }
+cv.addEventListener('pointerdown', lvTapDown, true);
+addEventListener('pointermove', ev => { if (TAP.id && ev.pointerId === TAP.pid && Math.hypot(ev.clientX - TAP.x, ev.clientY - TAP.y) > 6) TAP.moved = true; }, true);
+addEventListener('pointerup', ev => { if (!TAP.id || ev.pointerId !== TAP.pid) return; const id = TAP.id, dt = performance.now() - TAP.t, mv = TAP.moved; TAP.id = null;
+  if (mv || dt > 450 || CLEAN || (typeof drag !== 'undefined' && drag && drag.moved)) return;
+  setTimeout(() => { if (E[id] && !(BUB.open && BUB.id === id)) lvOpenPlanet(id); }, 0); }, true);
+addEventListener('pointercancel', () => { TAP.id = null; }, true);
+lvOpenPlanet = function (id) { if (!E[id] || CLEAN) return; if (BUB.open && BUB.id === id) return; bubOpen(id); BUB.openedAt = performance.now(); if (COACH.step === 1) coachNext(); };
+const bubClose_o = bubClose; bubClose = function (all) { if (!all && BUB.open && BUB.st.length === 1 && performance.now() - (BUB.openedAt || 0) < 450) return true; /* the 2nd tap of a double tap */ return bubClose_o(all); };
+/* the pads box is a box again (it used to open the bubble) */
+lvBoxD = function () { if (BUB.open) bubClose(true); return false; };
+/* ---- lift before drag · the supernova fill ring · the black hole only when it matters ---- */
+const drawScene_o = drawScene; drawScene = function (...a) { const r = drawScene_o.apply(this, a); try { lvOverlay(); } catch (x) {} return r; };
+function lvOverlay() { const now = performance.now(), acc = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#fff';
+  const lid = TAP.id && !TAP.moved ? TAP.id : (typeof drag !== 'undefined' && drag && drag.e && drag.moved ? drag.e.id : null);
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.strokeStyle = acc; g.fillStyle = acc;
+  if (lid && E[lid]) { const e = E[lid], u = Math.min(1, (now - (TAP.id ? TAP.t : now - 200)) / 90), rr = Math.max(7, e.r || 5) * (1.5 + 0.35 * u); g.globalAlpha = 0.5 * u; g.lineWidth = 1; g.beginPath(); g.arc(e.x, e.y, rr, 0, TAU); g.stroke(); g.globalAlpha = 0.12 * u; g.beginPath(); g.arc(e.x, e.y, rr + 4, 0, TAU); g.fill(); }
+  if (SP.charge && SP.charge.e) { const e = SP.charge.e, u = clamp((now - SP.charge.t0) / NOVA_HOLD, 0, 1), rr = Math.max(7, e.r || 5) * 2.2 + 6; g.globalAlpha = 0.18; g.lineWidth = 1; g.beginPath(); g.arc(e.x, e.y, rr, 0, TAU); g.stroke();
+    g.globalAlpha = u >= 1 ? 0.6 + 0.4 * Math.sin(now / 90) : 0.9; g.lineWidth = 2; g.beginPath(); g.arc(e.x, e.y, rr, -Math.PI / 2, -Math.PI / 2 + TAU * u); g.stroke();
+    if (u >= 1) { g.globalAlpha = 0.8; g.font = LABEL_FONT; g.textAlign = 'center'; g.fillText('let go', e.x, e.y - rr - 8); } }
+  g.restore(); }
+const drawHole_o = drawHole; drawHole = function (T, near) { const busy = (typeof drag !== 'undefined' && drag && drag.moved) || IDS.some(id => E[id].inHole); if (!busy && !near) return; return drawHole_o(T, near); };
+/* ---- the phone system fills the screen ---- */
+const GEO_KF_o = GEO_KF; GEO_KF = (k, tall, ph) => tall ? clamp(k, V3D ? W3.tiltTall : 1, 1.45) : GEO_KF_o(k, tall, ph);
+/* ---- the planet bubble: sound / effects / synth / reverb / vol / pan / pattern / space on the ring, play · mute · solo · nova in the middle ---- */
+BUB_NODES.planet = function (e) { const id = e.id, o = ORB[e.orbit];
+  return { t: e.label || id, sub: 'lap ' + lapTxt(o.lap) + ' · ch ' + e.ch, hub: true,
+    items: [bO('sound', 'sound'), bO('effects', 'fx'), bO('synth', 'synth'), bK('reverb', { sl: 'verb', id }), bK('vol', { sl: 'vol', id }), bK('pan', { sl: 'pn', id }, true), bO('pattern', 'pattern'), bO('space', 'space')],
+    center: '<div class="bpads">' + [['play', 'data-bub="hit"', false], [e.muted ? 'unmute' : 'mute', 'data-act="mute" data-id="' + id + '"', e.muted], ['solo', 'data-act="solo" data-i="' + e.orbit + '"', o.solo], ['nova', 'data-sp="nova"', !!e.nova]].map(([l, a, on]) => '<span class="bpd' + (on ? ' on' : '') + '" ' + a + '>' + l + '</span>').join('') + '</div>'
+      + '<span class="bpl bmore" data-bopen="edit" data-barg="">planet ›</span>' };
+};
+const edit_o = BUB_NODES.edit; BUB_NODES.edit = function (e, a) { const n = edit_o(e, a); n.items = n.items.map(it => it.b === 'panel ›' ? bB('pads ›', it.a) : it); n.items.splice(1, 0, bO('mix', 'mix')); return n; };
+/* the effects list: room in front for active moons (moonfx, next) */
+let FX_FRONT = e => []; /* -> items shown first in the effects ring (active moons, + moon) */
+const fx_o = BUB_NODES.fx; BUB_NODES.fx = function (e, arg) { const n = fx_o(e, arg); n.t = 'effects'; n.items = FX_FRONT(e).concat(n.items); return n; };
+/* sound: one bubble, tabs in the middle, the list on the ring (swap in 2 taps) */
+const SND_TABS = [['vars', 'variants'], ['lib', 'library'], ['recs', 'takes'], ['tools', 'tools']];
+BUB_NODES.sound = function (e, arg) { const id = e.id, b = baseOf(id), vs = lvVars(b), tab = SND_TABS.some(t => t[0] === arg) ? arg : (vs.length ? 'vars' : 'lib'), cur = E[b].variant === 'file' ? (E[b].fileName || 'file') : (E[b].variant || (e.side === 'rec' ? (e.fileName || 'recording') : b));
+  let items = [];
+  if (tab === 'vars') items = vs.length ? vs.map(v => bB(v === 'file' ? (E[b].fileName || 'file') : v, 'data-act="var" data-id="' + id + '" data-v="' + bubEsc(v) + '"', E[b].variant === v)) : [bB('load file', 'data-bub="file"')];
+  else if (tab === 'lib') items = lvBases().map(x => bB(x, 'data-bub="swap" data-b="' + x + '"', x === b));
+  else if (tab === 'recs') { const rs = lvRecs().filter(r => r !== id); items = rs.length ? rs.map(r => bB(E[r].label || r, 'data-bub="userec" data-r="' + r + '"', E[b].fileName === (E[r].label || r).slice(0, 18))) : [bB(recState ? 'stop rec' : 'record', 'data-act="rec" data-id="' + id + '"', !!recState), bB('load file', 'data-bub="file"')]; }
+  else { const k = typeof acidKind === 'function' ? acidKind(e) : null; if (k) items.push(Object.assign(bO(k === 'kick' ? 'psy kick' : k === 'roll' ? 'roll' : 'acid', 'acid'), { on: true }));
+    items.push(bK('size', { sl: 'size', id }, true), bB('wave ›', 'data-act="bar" data-id="' + id + '"'), bB(recState ? 'stop rec' : 're-record', 'data-act="rec" data-id="' + id + '"', !!recState), bB(MOD.hum && MOD.hum.id === id ? 'humming…' : 'hum', 'data-lmod="hum"', !!(MOD.hum && MOD.hum.id === id), !modHas('humStart')), bB('load file', 'data-bub="file"')); }
+  return { t: 'sound', sub: b + ' · ' + cur, items, center: '<div class="btabs">' + SND_TABS.map(([k, l]) => '<span class="bpl' + (k === tab ? ' on' : '') + '" data-btab="' + k + '">' + l + '</span>').join('') + '</div>' + (tab === 'vars' && !vs.length ? '<div class="bnote">no variants yet</div>' : '') };
+};
+function bubTab(lv, tab) { const s = BUB.st[lv]; if (!s) return false; s.arg = tab; s.rot = 0; if (s.child) bubBack(lv, true); bubInner(s, lv); bubLayout(); return true; }
+/* genres: grouped, the current one marked */
+const G_GROUPS = [['beats', ['house', 'techno', 'dnb', 'trap', 'hiphop', 'afrobeat']], ['chill', ['lofi', 'ambient', 'dub', 'meditation', 'synthwave']], ['psy · acid', ['psytrance', 'acid-squelch', 'acid-rubber', 'psy-roll', 'full-on', 'dark-psy']]];
+renderGenre = function () {
+  genreEl.textContent = GENRE || 'genre'; genreEl.classList.toggle('on', !!GENRE); const seen = new Set(), gi = n => { seen.add(n); return '<div data-g="' + n + '" class="gi' + (GENRE === n ? ' on' : '') + '">' + n + '</div>'; };
+  let h = '<div class="gm">' + ['sounds', 'relayout'].map(m => '<span data-gm="' + m + '" class="' + (GMODE === m ? 'on' : '') + '">' + m + '</span>').join('<i>/</i>') + '</div>';
+  for (const [lab, ns] of G_GROUPS) { const ok = ns.filter(n => G_NAMES.includes(n)); if (ok.length) h += '<div class="glab">' + lab + '</div>' + ok.map(gi).join(''); }
+  const rest = G_NAMES.filter(n => !seen.has(n)); if (rest.length) h += '<div class="glab">more</div>' + rest.map(gi).join('');
+  gmenu.innerHTML = h; pillsSync();
+};
+/* ---- tempo + genre pills at the top ---- */
+let pills = null;
+function pillsMake() { pills = document.createElement('div'); pills.id = 'lpills';
+  pills.innerHTML = '<span class="pill" id="pBpm" title="tempo · drag up / down · tap for steps"><span class="dim">bpm</span> <b></b></span><span class="pill" id="pGenre" title="genre"><b></b> ▾</span>';
+  LV('lv').appendChild(pills); const pb = pills.querySelector('#pBpm'), pg = pills.querySelector('#pGenre');
+  let d0 = null; pb.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); d0 = { y: ev.clientY, b: bpm, moved: false, pid: ev.pointerId }; try { pb.setPointerCapture(ev.pointerId); } catch (x) {} });
+  pb.addEventListener('pointermove', ev => { if (!d0) return; const dy = d0.y - ev.clientY; if (Math.abs(dy) > 4) d0.moved = true; if (d0.moved) { setBpm(d0.b + Math.round(dy / 4)); pillsSync(); kpopShowTxt(pb, 'tempo', bpm + ' bpm'); } });
+  pb.addEventListener('pointerup', ev => { if (!d0) return; const m = d0.moved; d0 = null; if (kpop) kpop.classList.remove('on'); if (!m) bpmStepsToggle(); });
+  pb.addEventListener('wheel', ev => { ev.preventDefault(); setBpm(bpm + (ev.deltaY < 0 ? 1 : -1)); pillsSync(); }, { passive: false });
+  pg.addEventListener('click', ev => { ev.stopPropagation(); if (gmenu.classList.contains('open')) { gmenu.classList.remove('open'); return; } renderGenre(); const r = pg.getBoundingClientRect(); gmenu.style.left = Math.max(4, Math.min(innerWidth - 180, r.left)) + 'px'; gmenu.style.top = (r.bottom + 6) + 'px'; gmenu.classList.add('open'); });
+  pillsSync(); }
+function kpopShowTxt(el, lab, txt) { if (!kpop) { kpop = document.createElement('div'); kpop.id = 'kpop'; LV('lv').appendChild(kpop); } kpop.innerHTML = '<span class="kpl">' + lvEsc(lab) + '</span><span class="kpv">' + lvEsc(txt) + '</span>'; const r = el.getBoundingClientRect(); kpop.style.left = (r.left + r.width / 2) + 'px'; kpop.style.top = (r.bottom + 54) + 'px'; kpop.classList.add('on', 'below'); }
+function bpmStepsToggle() { let s = document.getElementById('pSteps'); if (s) { s.remove(); return; } s = document.createElement('div'); s.id = 'pSteps'; s.innerHTML = [-5, -1, 1, 5].map(d => '<span class="pill" data-bd="' + d + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</span>').join('') + '<span class="pill" data-bd="tap">tap</span>';
+  LV('lv').appendChild(s); const r = document.getElementById('pBpm').getBoundingClientRect(); s.style.left = r.left + 'px'; s.style.top = (r.bottom + 6) + 'px';
+  s.addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('[data-bd]'); if (!b) return; if (b.dataset.bd === 'tap') { const t = document.getElementById('lTap'); if (t) t.click(); } else setBpm(bpm + (+b.dataset.bd)); pillsSync(); }); }
+function pillsSync() { if (!pills) return; pills.querySelector('#pBpm b').textContent = Math.round(bpm); pills.querySelector('#pGenre b').textContent = GENRE || 'genre'; }
+const setBpm_o = setBpm; setBpm = function (v) { setBpm_o(v); pillsSync(); };
+const applyGenre_o = applyGenre; applyGenre = function (...a) { const r = applyGenre_o(...a); pillsSync(); return r; };
+document.addEventListener('click', ev => { const s = document.getElementById('pSteps'); if (s && !ev.target.closest('#pSteps,#pBpm')) s.remove(); });
+/* ---- edge tabs: horizontal, with an icon · pills sit beside the transport tab ---- */
+const TAB_ICO = { T: '<svg width="10" height="10"><path d="M2 1.5v7l6-3.5z" fill="none" stroke="currentColor"/></svg>', B: '<svg width="11" height="10"><path d="M1 2h9M1 5h9M1 8h6" stroke="currentColor"/></svg>', M: '<svg width="11" height="10"><path d="M2 1v8M5.5 1v8M9 1v8" stroke="currentColor" stroke-opacity=".5"/><path d="M1 6h2M4.5 3h2M8 7h2" stroke="currentColor"/></svg>', D: '<svg width="10" height="10"><rect x="1" y="1" width="3.4" height="3.4" fill="none" stroke="currentColor"/><rect x="5.6" y="1" width="3.4" height="3.4" fill="none" stroke="currentColor"/><rect x="1" y="5.6" width="3.4" height="3.4" fill="none" stroke="currentColor"/><rect x="5.6" y="5.6" width="3.4" height="3.4" fill="none" stroke="currentColor"/></svg>' };
+function tabsMake() { [['bxL', 'B', 'browser'], ['bxR', 'M', 'mixer'], ['bxB', 'D', 'pads']].forEach(([id, k, w]) => { const b = LV(id); if (!b) return; b.classList.remove('v'); const lb = b.querySelector('.lb'); if (lb) lb.textContent = w; b.insertAdjacentHTML('afterbegin', '<span class="ic">' + TAB_ICO[k] + '</span>'); });
+  const bb = LV('bxB'); if (bb) bb.title = 'pads · clip and pad (ctrl-alt-l)'; }
+const lvBoxes_o = lvBoxes; lvBoxes = function () { lvBoxes_o(); if (!pills) return; const t = LV('bxT').getBoundingClientRect(), hide = LVP.T || CLEAN || t.width === 0; pills.classList.toggle('off', hide); if (hide) return;
+  const pb = pills.querySelector('#pBpm'), pg = pills.querySelector('#pGenre'), y = t.top + t.height / 2; pb.style.left = (t.left - 8 - pb.offsetWidth) + 'px'; pg.style.left = (t.right + 8) + 'px'; pb.style.top = pg.style.top = (y - pb.offsetHeight / 2) + 'px'; };
+/* ---- the old detail: only the clip strip and the pads now (the bubble is the one planet editor) ---- */
+const lvDetail_o = lvDetail; lvDetail = function () { lvDetail_o(); const e = E[selId], hd = LV('detHd'), ch = LV('lChain'); if (!ch) return;
+  if (!e) { hd.innerHTML = '<span class="dim">pads</span><span class="sp"></span><span class="x" data-col="D" title="hide pads (ctrl-alt-l)">×</span>'; ch.innerHTML = '<div class="empty dnow"><span class="dim">' + lvTapWord('click a planet to edit it · drop a sound here to add a planet') + '</span></div>'; return; }
+  const o = ORB[e.orbit]; hd.innerHTML = '<span class="nm">' + lvEsc(e.label || e.id) + '</span><span class="dim meta">lap ' + lapTxt(o.lap) + ' · ' + patTxt(e, o.lap) + '</span><span class="sp"></span><span class="pill" data-lbub="' + e.id + '">edit ›</span><span class="x" data-col="D" title="hide pads (ctrl-alt-l)">×</span>';
+  ch.innerHTML = '<div class="dnow"><span class="dim">sound, effects and synth live in the planet bubble</span><span class="pill" data-lbub="' + e.id + '">open ' + lvEsc(e.label || e.id) + ' ›</span></div>'; };
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-lbub]'); if (!b) return; ev.stopPropagation(); const id = b.dataset.lbub; if (lvPhoneNow()) lvCollapse('D', false); setTimeout(() => lvOpenPlanet(id), 0); }, true);
+/* ---- hints: one gesture at a time on the first visit ---- */
+const COACH = { step: 4, shown: -1 };
+try { COACH.step = +(localStorage.getItem('orbs-live-coach') || 0); if (!(COACH.step >= 0 && COACH.step <= 4)) COACH.step = 0; } catch (x) { COACH.step = 0; }
+const COACH_TXT = () => [LV_PHONE ? 'tap the sun to play' : 'tap the sun (or space) to play', 'tap a planet to open it', 'turn a knob: drag up or down · double-tap resets', 'the tabs on the edges open the browser, mixer and pads'];
+function coachNext() { COACH.step = Math.min(4, COACH.step + 1); try { localStorage.setItem('orbs-live-coach', String(COACH.step)); } catch (x) {} coachShow(); }
+function coachShow() { if (COACH.step >= 4 || CLEAN) return; if (BUB.open && COACH.step !== 2) return; const el = LV('lstat'); if (!el) return; LV('lHint').innerHTML = '<span class="cst">' + (COACH.step + 1) + ' / 4</span> ' + lvEsc(COACH_TXT()[COACH.step]); el.classList.add('show', 'coach'); clearTimeout(lvHintT); COACH.shown = COACH.step;
+  if (COACH.step === 3) lvHintT = setTimeout(() => { el.classList.remove('show', 'coach'); coachNext(); }, 6000); }
+const lvHint_o = lvHint; lvHint = function (t, ms) { t = lvTapWord(t); if (/^the boxes on the edges/.test(t)) { if (COACH.step < 4) { coachShow(); return; } t = lvTapWord(LV_PHONE ? 'tap a planet for its bubble · the tabs on the edges open the panels' : 'tap a planet for its bubble · space plays · h hides'); }
+  const el = LV('lstat'); if (el) el.classList.remove('coach'); return lvHint_o(t, ms); };
+setInterval(() => { if (COACH.step >= 4) return; if (COACH.step === 0 && playing) coachNext(); else if (COACH.step === 1 && BUB.open) coachNext(); else if (COACH.step === 3 && lvAnyOpen()) coachNext(); else if (COACH.shown !== COACH.step && !BUB.open && LVD_READY) coachShow(); }, 500);
+/* ---- ring turning: wheel and swipe on a long list ---- */
+function oInit() {
+  lvAccent(); tabsMake(); pillsMake(); resize(); lvBxK = ''; lvBoxes();
+  if (bubRoot) {
+    let wT = 0; bubRoot.addEventListener('wheel', ev => { const b = ev.target.closest('.bub.top'); if (!b || ev.target.closest('.k')) return; const s = BUB.st[+b.dataset.lv]; if (!s || !s.rotN) return; ev.preventDefault(); const now = performance.now(); if (now - wT < 110) return; wT = now; bubTurn(+b.dataset.lv, ev.deltaY > 0 ? 1 : -1); }, { passive: false });
+    let sw = null; bubRoot.addEventListener('pointerdown', ev => { const b = ev.target.closest('.bub.top'); sw = b && !ev.target.closest('.k,select') ? { x: ev.clientX, y: ev.clientY, lv: +b.dataset.lv } : null; });
+    bubRoot.addEventListener('pointerup', ev => { if (!sw) return; const dx = ev.clientX - sw.x, dy = ev.clientY - sw.y, s = BUB.st[sw.lv]; const lv = sw.lv; sw = null; if (s && s.rotN && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { BUB.ate = performance.now(); bubTurn(lv, dx < 0 ? 2 : -2); } });
+    bubRoot.addEventListener('click', ev => { const t = ev.target.closest('[data-btab]'); if (!t || !BUB.open) return; ev.stopPropagation(); const b = t.closest('.bub'); bubTab(+b.dataset.lv, t.dataset.btab); }, true);
+  }
+  LVD = true;
+}
+
+/* ================= batch O+: the user's live-test fixes (selection, transport strip, coach bar, samples count, rec feedback, mixer words, start from genre, phone sheet) ================= */
+/* ---- 1. selection: always shows who is selected, its lap and its effect chain; empty states are instructions ---- */
+let FX_CHAIN_TXT = e => { const o = ORB[e.orbit]; if (!o) return ''; const on = [];
+  for (const [k, n] of [['filter', 'filter'], ['eq', 'eq'], ['sat', 'saturator'], ['delay', 'delay'], ['reverb', 'reverb'], ['duck', 'duck']]) { try { if (lvDevOn(k, e, o) && lvActive(k, e, o)) on.push(n); } catch (x) { lvWarn('w.js:5', x); } }
+  if (typeof fxxOn === 'function' && FXX) for (const d of FXX.list) if (fxxOn(e, d.id)) on.push(d.label);
+  return on.join(' › '); };
+let MOONCHAIN = null;
+function selChain(e) { const m = typeof MOONCHAIN === 'function' ? MOONCHAIN(e) : '', g = FX_CHAIN_TXT(e); return [m, g].filter(Boolean).join(' · ') || 'no effects yet'; }
+let SELT = { id: null, t: 0 };
+const select_w = select; select = function (id, from) { const r = select_w(id, from); if (id && id !== SELT.id) SELT = { id, t: performance.now() }; LVD = true; return r; };
+function emptyTxt() { const n = IDS.filter(x => !E[x].base).length; if (!n) return 'drag a sound here to add a planet'; return (GENRE ? GENRE + ' is loaded · ' + n + ' planets · ' : n + ' planets · ') + 'select a planet or drag a sound here'; }
+const lvDetail_w = lvDetail; lvDetail = function () { lvDetail_w(); const e = E[selId], hd = LV('detHd'), ch = LV('lChain'), cl = LV('lClip'); if (!hd) return;
+  if (!e) { hd.innerHTML = '<span class="dim">pads</span><span class="sp"></span><span class="x" data-col="D" title="hide pads (ctrl-alt-l)">×</span>'; if (ch) ch.innerHTML = '<div class="empty dnow"><span class="dim" id="dEmpty">' + lvEsc(lvTapWord(emptyTxt())) + '</span></div>';
+    if (cl) cl.innerHTML = '<div class="crow"><span class="lb">clip</span><span class="dim">' + lvEsc(lvTapWord(IDS.length ? 'tap a planet: its hits and lap show here' : 'drag a sound onto an orbit to start')) + '</span></div>'; return; }
+  const m = hd.querySelector('.meta'); if (m && !m.querySelector('.fxc')) m.insertAdjacentHTML('beforeend', '<span class="fxc"> · ' + lvEsc(selChain(e)) + '</span>'); };
+const planet_w = BUB_NODES.planet; BUB_NODES.planet = function (e) { const n = planet_w(e); const o = ORB[e.orbit]; n.sub = 'lap ' + lapTxt(o.lap) + ' · ' + selChain(e); return n; };
+const lvAddPlanet_w = lvAddPlanet; lvAddPlanet = function (b, v, p) { const before = new Set(IDS); const r = lvAddPlanet_w(b, v, p); const nu = IDS.find(x => !before.has(x)); if (nu) { select(nu); CB.drop = true; cbSave(); cbRender(); lvHint(lvTapWord((E[nu].label || nu) + ' added · tap it to open its bubble'), 2600); } LVD = true; return r; };
+/* the selection ring: accent, a short pulse when it changes */
+const drawScene_w = drawScene; drawScene = function (...a) { const r = drawScene_w.apply(this, a); try { const e = E[selId]; if (e && !CLEAN && !e.inHole) { const acc = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#fff', u = clamp((performance.now() - SELT.t) / 500, 0, 1);
+  g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.strokeStyle = acc; g.globalAlpha = 0.9 - 0.4 * u; g.lineWidth = 1.2; g.beginPath(); g.arc(e.x, e.y, Math.max(7, e.r || 5) + 9 + 8 * (1 - u), 0, TAU); g.stroke(); g.restore(); } } catch (x) { lvWarn('w.js:21', x); } return r; };
+
+/* ---- 2. transport strip: play · bpm · rec · audio state (retry) · genre · share · ? ---- */
+const ICO = { play: '<svg width="9" height="9"><path d="M1.5 1v7l6-3.5z" fill="currentColor"/></svg>', stop: '<svg width="9" height="9"><rect x="1.5" y="1.5" width="6" height="6" fill="currentColor"/></svg>', rec: '<svg width="9" height="9"><circle cx="4.5" cy="4.5" r="3.2" fill="none" stroke="currentColor"/></svg>', recOn: '<svg width="9" height="9"><circle cx="4.5" cy="4.5" r="3.2" fill="currentColor"/></svg>', share: '<svg width="10" height="10"><path d="M5 7V1.5M2.8 3.6 5 1.4l2.2 2.2M1.5 6v2.5h7V6" fill="none" stroke="currentColor"/></svg>' };
+function stripMake() { if (!pills) return; const L = document.createElement('span'), R = document.createElement('span'); L.className = 'pgrp l'; R.className = 'pgrp r';
+  L.innerHTML = '<span class="pill" id="pPlay" title="play / stop (space)"></span><span class="pill" id="pRec" title="record a bar from the mic"></span>';
+  R.innerHTML = '<span class="pill" id="pShare" title="share link · export midi / wav">' + ICO.share + '<span class="w"> share</span></span><span class="pill" id="pAud" title="sound engine"></span><span class="pill" id="pHelp" title="show the getting-started steps">?</span>';
+  const pb = pills.querySelector('#pBpm'), pg = pills.querySelector('#pGenre'); L.appendChild(pb); R.insertBefore(pg, R.firstChild); pills.appendChild(L); pills.appendChild(R);
+  LV('pPlay').addEventListener('click', ev => { ev.stopPropagation(); audioGo(); if (!playing) play(); else stop(); lvLive(); stripSync(); });
+  LV('pRec').addEventListener('click', ev => { ev.stopPropagation(); audioGo(); LV('lRec').click(); setTimeout(stripSync, 50); });
+  LV('pAud').addEventListener('click', ev => { ev.stopPropagation(); audioGo(true); });
+  LV('pShare').addEventListener('click', ev => { ev.stopPropagation(); shareOpen(); });
+  LV('pHelp').addEventListener('click', ev => { ev.stopPropagation(); cbShow(true); });
+  setInterval(stripSync, 250); stripSync(); }
+function shareOpen() { const was = LVP.T; if (!was) lvCollapse('T', true); setTimeout(() => { lvOpenMenu('export'); }, 60); }
+function audioGo(retry) { try { initAudio(); if (ac && ac.state !== 'running') { const p = ac.resume(); if (p && p.then) p.then(stripSync, x => { lvWarn('audio resume refused', x); if (retry) lvHint('the browser kept sound off · tap again', 2200); }); } } catch (x) { lvWarn('w.js:36', x); } stripSync(); }
+function audState() { return !ac ? 'off' : ac.state === 'running' ? 'on' : 'paused'; }
+function stripSync() { if (!pills) return; const pp = LV('pPlay'), pr = LV('pRec'), pa = LV('pAud'); if (!pp) return; const ph = LV_PHONE;
+  pp.innerHTML = (playing ? ICO.stop : ICO.play) + '<span class="w"> ' + (playing ? 'playing' : 'play') + '</span>'; pp.classList.toggle('on', !!playing);
+  const rs = recState, rtxt = !rs ? 'rec' : rs.phase === 'arming' || rs.phase === 'count' || rs.phase === 'countin' ? 'count-in' : 'recording'; pr.innerHTML = (rs ? ICO.recOn : ICO.rec) + '<span class="w"> ' + rtxt + '</span>'; pr.classList.toggle('on', !!rs); pr.classList.toggle('live', !!rs);
+  const a = audState(); pa.innerHTML = '<i class="adot ' + a + '"></i><span class="w">' + (a === 'on' ? ' sound on' : a === 'paused' ? ' sound paused · retry' : ' sound off · start') + '</span>'; pa.classList.toggle('warn', a !== 'on'); pa.dataset.state = a;
+  pills.classList.toggle('ph', !!ph); }
+/* robust start: any gesture starts / resumes the sound */
+for (const t of ['pointerdown', 'keydown', 'touchend']) addEventListener(t, () => { if (ac && ac.state !== 'running') { try { ac.resume().then(stripSync, x => lvWarn('audio resume refused', x)); } catch (x) { lvWarn('w.js:44', x); } } }, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ac && ac.state !== 'running') { try { ac.resume().then(stripSync, x => lvWarn('audio resume refused', x)); } catch (x) { lvWarn('w.js:45', x); } } });
+/* layout: the left group ends left of the transport tab, the right group starts right of it; phone: one row under the tab */
+const lvBoxes_w = lvBoxes; lvBoxes = function () { lvBoxes_w(); { const lb = LV('bxB') && LV('bxB').querySelector('.lb'); if (lb && LV_PHONE) lb.textContent = 'sounds'; } if (!pills || !pills.querySelector('.pgrp')) return; const t = LV('bxT').getBoundingClientRect(), hide = LVP.T || CLEAN || t.width === 0; pills.classList.toggle('off', hide); if (hide) return;
+  const L = pills.querySelector('.pgrp.l'), R = pills.querySelector('.pgrp.r'); for (const x of pills.querySelectorAll('.pill')) { x.style.left = ''; x.style.top = ''; }
+  { const y = t.top + t.height / 2 - L.offsetHeight / 2; L.style.left = (t.left - 8 - L.offsetWidth) + 'px'; R.style.left = (t.right + 8) + 'px'; L.style.top = R.style.top = y + 'px'; }
+  const lb = LV('bxB') && LV('bxB').querySelector('.lb'); if (lb && LV_PHONE) lb.textContent = 'sounds';
+  if (CBEL) cbPlace(); if (GSEL) gsPlace(); };
+
+/* ---- 3. the coach bar: stays until closed, ? brings it back ---- */
+COACH.step = 4; coachShow = function () {}; coachNext = function () {}; /* the one-line coach (batch O) gives way to the bar */
+const CB = { off: false, drop: false, played: false, panel: false };
+try { Object.assign(CB, JSON.parse(localStorage.getItem('orbs-live-coachbar') || '{}')); } catch (x) { lvWarn('w.js:56', x); }
+const cbSave = () => { try { localStorage.setItem('orbs-live-coachbar', JSON.stringify(CB)); } catch (x) { lvWarn('w.js:57', x); } };
+let CBEL = null;
+function cbSteps() { return [['tap to start sound', audState() === 'on'], ['drag a sound onto an orbit', !!CB.drop], [LV_PHONE ? '▶ plays' : 'space plays', !!CB.played], ['edge boxes open panels', !!CB.panel]]; }
+function cbRender() { if (!CBEL) return; const st = cbSteps(), cur = st.findIndex(s => !s[1]);
+  if (LV_PHONE) { const j = cur < 0 ? 3 : cur; CBEL.innerHTML = '<span class="cs cur" data-cs="' + j + '"><i>' + (cur < 0 ? '✓' : j + 1) + '</i>' + lvEsc(lvTapWord(cur < 0 ? 'all set · have fun' : st[j][0])) + '</span><span class="cn" data-cs="n">' + (cur < 0 ? 4 : j + 1) + ' / 4 ›</span><span class="cx" data-cs="x" title="close (? brings it back)">×</span>'; return; }
+  CBEL.innerHTML = st.map(([t, d], j) => '<span class="cs' + (d ? ' done' : '') + (j === cur ? ' cur' : '') + '" data-cs="' + j + '"><i>' + (d ? '✓' : j + 1) + '</i>' + lvEsc(lvTapWord(t)) + '</span>').join('<span class="ca">→</span>') + '<span class="cx" data-cs="x" title="close (? brings it back)">×</span>'; }
+function cbShow(on) { if (on) { CB.off = false; cbSave(); } if (!CBEL) { CBEL = document.createElement('div'); CBEL.id = 'lcoach'; LV('lv').appendChild(CBEL);
+    CBEL.addEventListener('click', ev => { const s = ev.target.closest('[data-cs]'); if (!s) return; ev.stopPropagation(); const k = s.dataset.cs;
+      if (k === 'x') { CB.off = true; cbSave(); CBEL.classList.remove('on'); return; } if (k === 'n') { CBEL.classList.toggle('all'); return; } if (k === '0') audioGo(true); else if (k === '1') { lvCollapse('B', true); LVP.cat = 'sounds'; LVD = true; } else if (k === '2') { audioGo(); if (!playing) play(); } else if (k === '3') lvCollapse('M', true); cbRender(); }); }
+  CBEL.classList.toggle('on', !CB.off && !CLEAN); cbRender(); cbPlace(); }
+function cbPlace() { if (!CBEL) return; const b = LV('bxB').getBoundingClientRect(), sh = typeof vsSheetH === 'function' ? vsSheetH() : 0; CBEL.style.bottom = Math.max(innerHeight - (b.top || innerHeight) + (LV_PHONE ? 10 : 26), sh + 8) + 'px'; const so = document.getElementById('start'); CBEL.classList.toggle('hid', (LV_PHONE && lvAnyOpen()) || !!(so && so.isConnected && !so.classList.contains('gone'))); }
+setInterval(() => { let ch = false; if (playing && !CB.played) { CB.played = true; ch = true; } if (lvAnyOpen() && !CB.panel) { CB.panel = true; ch = true; } if (ch) cbSave(); if (CBEL && CBEL.classList.contains('on')) { cbRender(); cbPlace(); } }, 400);
+
+/* ---- 4. the browser counts the samples in the mix (and lists them) ---- */
+const lvMix = () => IDS.filter(id => !E[id].base && (E[id].side === 'el' || (E[id].side === 'rec' && E[id].buf)));
+const lvHint_w = lvHint; lvHint = function (t, ms) { if (CBEL && CBEL.classList.contains('on') && /^(the boxes on the edges|tap a planet for its bubble)/.test(String(t))) return; return lvHint_w(t, ms); };
+const lvBrowser_w = lvBrowser; lvBrowser = function () { lvBrowser_w(); const c = LV('lCats') && LV('lCats').querySelector('[data-cat="samples"] .n'); if (c) c.textContent = lvMix().length;
+  if (LVP.cat === 'samples') { const it = LV('lItems'); if (it && !it.querySelector('.inmix')) { const ms = lvMix(); it.insertAdjacentHTML('afterbegin', '<div class="ilab inmix">in this mix' + (GENRE ? ' · ' + lvEsc(GENRE) : '') + ' · drag to copy</div>' + ms.map(id => { const e = E[id], b = baseOf(id), v = E[b].variant === 'file' ? (E[b].fileName || 'file') : (E[b].variant || 'recording'); return '<div class="it" data-snd="' + b + '"' + (E[b].variant ? ' data-v="' + lvEsc(E[b].variant) + '"' : '') + '><span class="nm">' + lvEsc(e.label || id) + '</span><span class="r">' + lvEsc(v) + '</span><i class="gr"></i></div>'; }).join('')); } } };
+const applyGenre_w = applyGenre; applyGenre = function (...a) { if (a[0] && typeof OrbsGenres !== 'undefined' && OrbsGenres.list && !OrbsGenres.list().some(g => (g.id || g) === a[0])) lvWarn('unknown genre ' + a[0]); let r; try { r = applyGenre_w(...a); } catch (x) { lvWarn('genre ' + a[0] + ' failed to apply', x); throw x; } LVD = true; gsHide(); return r; };
+
+/* ---- 5. recording controls answer back: active clip, waveform, undo count, a confirmation ---- */
+let barMsgT = 0; function barSay(t) { barNote.textContent = t; barNote.classList.add('say'); clearTimeout(barMsgT); barMsgT = setTimeout(() => { barNote.classList.remove('say'); renderBarUI(); }, 2400); }
+const renderBarUI_w = renderBarUI; renderBarUI = function () { renderBarUI_w(); const e = E[barId]; if (!e) return; const smp = isSample(e), recHere = recState && recState.target === barId, n = e.takes ? e.takes.length : 0;
+  barEl.classList.toggle('active', !!smp || !!recHere); barEl.classList.toggle('recording', !!recHere);
+  barInfo.textContent = (smp ? '● active clip · ' : recHere ? '● recording · ' : '') + barInfo.textContent + (smp && e.rev ? ' · reversed' : '');
+  B.undo.textContent = n ? 'undo · ' + n : 'undo'; B.undo.title = n ? n + ' step' + (n > 1 ? 's' : '') + ' to undo' : 'nothing to undo yet';
+  if (recHere) B.rec.textContent = recState.phase === 'arming' ? 'stop · count-in' : 'stop · recording';
+  if (barNote.classList.contains('say')) return; };
+function barWire() {
+B.rev.addEventListener('click', () => { const e = E[barId]; if (!isSample(e)) { barSay('record or load a sample first, then reverse it'); return; } barSay(e.rev ? 'reversed · undo goes back' : 'forwards again · undo goes back'); });
+B.loop.addEventListener('click', () => { const e = E[barId]; if (!isSample(e)) { barSay('loop needs a sample'); return; } barSay(e.loop ? 'loops with the orbit' : 'one-shot: plays once per hit'); });
+B.undo.addEventListener('click', () => { const e = E[barId]; if (!e) return; const n = e.takes ? e.takes.length : 0; barSay(n ? 'undone · ' + n + ' more to undo' : 'undone · nothing left to undo'); }, false);
+B.bars.addEventListener('click', () => barSay('records ' + recBarsN + (recBarsN > 1 ? ' bars' : ' bar') + ' after a 1 bar count-in'));
+B.rec.addEventListener('click', () => setTimeout(() => { if (recState && recState.target === barId) barSay('count-in… then ' + recState.bars + (recState.bars > 1 ? ' bars' : ' bar') + ' of recording'); else barSay('stopped'); }, 30));
+B.del.addEventListener('click', () => { lvHint('take removed', 2200); }, true);
+}
+const drawBar_w = drawBar; drawBar = function () { drawBar_w(); const e = E[barId]; if (!e || !isSample(e) || !e.rev) return; const w = barCv.clientWidth, h = barCv.clientHeight; if (!w) return;
+  const tmp = drawBar._c || (drawBar._c = document.createElement('canvas')); tmp.width = barCv.width; tmp.height = barCv.height; tmp.getContext('2d').drawImage(barCv, 0, 0);
+  bg.setTransform(1, 0, 0, 1, 0, 0); bg.clearRect(0, 0, barCv.width, barCv.height); bg.translate(barCv.width, 0); bg.scale(-1, 1); bg.drawImage(tmp, 0, 0); bg.setTransform(DPR, 0, 0, DPR, 0, 0);
+  bg.globalAlpha = 0.7; bg.fillStyle = '#fff'; bg.font = LABEL_FONT; bg.textAlign = 'left'; bg.fillText('◂ reversed', 6, 14); bg.globalAlpha = 1; };
+
+/* ---- 6. the mixer speaks plainly: members, lap, channels; tooltips + long-press ---- */
+const lvMixer_w = lvMixer; lvMixer = function () { lvMixer_w(); const S = LV('lStrips'); if (!S) return;
+  S.querySelectorAll('.st[data-strip]').forEach(st => { const o = ORB[+st.dataset.strip]; if (!o) return; const mem = membersOf(o), n2 = st.querySelector('.n2'), lp = st.querySelector('.lp'), mc = st.querySelector('.mc'), db = st.querySelector('.db');
+    if (n2) { n2.textContent = mem.length > 1 ? '+' + (mem.length - 1) + ' more' : ' '; n2.title = mem.length > 1 ? 'this group also plays ' + mem.slice(1).map(e => e.label || e.id).join(', ') : ''; }
+    if (lp) { lp.textContent = 'lap ' + lapTxt(o.lap).replace(' bars', '').replace(' bar', '').replace(' beats', ' bt'); lp.title = 'the group loops every ' + lapTxt(o.lap); }
+    if (mc) { const chs = mem.map(e => e.ch).filter((c, j, a) => a.indexOf(c) === j); mc.textContent = 'ch ' + chs.join(','); mc.title = 'midi channel' + (chs.length > 1 ? 's ' : ' ') + chs.join(', '); }
+    if (db) db.title = 'group volume in db'; }); };
+{ let t = 0; const S = LV('lStrips'); if (S) { S.addEventListener('pointerdown', ev => { const m = ev.target.closest('.lp,.mc,.db,.n2'); if (!m || ev.pointerType === 'mouse' || !m.title) return; clearTimeout(t); t = setTimeout(() => { lvHint(m.title, 2400); lvSwallow = performance.now(); }, 450); });
+  for (const k of ['pointerup', 'pointercancel', 'pointerleave']) S.addEventListener(k, () => clearTimeout(t)); } }
+
+/* ---- 7. start from a genre: first load and whenever no genre is set ---- */
+let GSEL = null;
+function gsShow() { if (GENRE || CLEAN) { gsHide(); return; } try { if (localStorage.getItem('orbs-live-gstart') === 'off') return; } catch (x) { lvWarn('w.js:110', x); } if (!GSEL) { GSEL = document.createElement('div'); GSEL.id = 'lgstart'; LV('lv').appendChild(GSEL);
+    GSEL.addEventListener('click', ev => { const g0 = ev.target.closest('[data-gs]'); if (!g0) return; ev.stopPropagation(); const v = g0.dataset.gs;
+      if (v === 'x') { try { localStorage.setItem('orbs-live-gstart', 'off'); } catch (x) { lvWarn('w.js:112', x); } gsHide(); return; } if (v === 'pads') { lvCollapse('D', true); return; } if (v === 'more') { LV('pGenre').click(); return; } audioGo(); applyGenre(v); }); }
+  const pick = ['house', 'techno', 'lofi', 'dnb', 'ambient', 'psy-roll'].filter(n => G_NAMES.includes(n));
+  GSEL.innerHTML = '<span class="gt">' + (LV_PHONE ? 'start:' : 'start from a genre') + '</span>' + pick.map(n => '<span class="pill" data-gs="' + n + '">' + n + '</span>').join('') + '<span class="pill" data-gs="more">all ' + G_NAMES.length + ' ▾</span><span class="gd">·</span><span class="pill" data-gs="pads" title="the pads: q w e · a s d · z x c">pads ⌨</span><span class="cx" data-gs="x" title="hide">×</span>';
+  GSEL.classList.add('on'); gsPlace(); }
+function gsHide() { if (GSEL) GSEL.classList.remove('on'); }
+function gsPlace() { if (!GSEL) return; GSEL.style.bottom = ((CBEL && CBEL.classList.contains('on') ? CBEL.offsetHeight + 8 : 0) + parseFloat(CBEL && CBEL.style.bottom || (innerHeight - LV('bxB').getBoundingClientRect().top + 8))) + 'px'; const so = document.getElementById('start'); GSEL.classList.toggle('hid', (LV_PHONE && lvAnyOpen()) || !!(so && so.isConnected && !so.classList.contains('gone'))); }
+const pillsSync_w = pillsSync; pillsSync = function () { pillsSync_w(); const b = pills && pills.querySelector('#pGenre b'); if (b && !GENRE) b.textContent = LV_PHONE ? 'genre' : 'start from genre'; };
+
+/* ---- 8. phone: the bottom tab opens the sounds (the most useful sheet), a switch row on every sheet, bigger targets ---- */
+const lvCollapse_w = lvCollapse; lvCollapse = function (k, on) { if (k === 'D' && LV_PHONE && on == null && !LVP.D && !LVP.B && !lvCollapse._direct) { LVP.cat = 'sounds'; return lvCollapse_w('B', true); } return lvCollapse_w(k, on); };
+function sheetSwitch() { if (!LV_PHONE) return; for (const [pid, k] of [['brw', 'B'], ['mix', 'M'], ['det', 'D']]) { const p = LV(pid); if (!p) continue; let s = p.querySelector('.sw3'); if (!s) { s = document.createElement('div'); s.className = 'sw3'; p.insertBefore(s, p.firstChild);
+      s.addEventListener('click', ev => { const b = ev.target.closest('[data-sw]'); if (!b) return; ev.stopPropagation(); lvCollapse_w(b.dataset.sw, true); LVD = true; }); }
+    s.innerHTML = [['B', 'sounds'], ['M', 'mixer'], ['D', 'pads']].map(([kk, l]) => '<span class="pill' + (kk === k ? ' on' : '') + '" data-sw="' + kk + '">' + l + '</span>').join(''); } }
+function wInit() { barWire(); stripMake(); cbShow(false); if (CB.off && CBEL) CBEL.classList.remove('on'); sheetSwitch(); gsShow(); const bb = LV('bxB'); if (bb && LV_PHONE) { const lb = bb.querySelector('.lb'); if (lb) lb.textContent = 'sounds'; bb.title = 'sounds · mixer · pads'; }
+  addEventListener('resize', () => { sheetSwitch(); const bb2 = LV('bxB'), lb = bb2 && bb2.querySelector('.lb'); if (lb) { if (LV_PHONE) lb.textContent = 'sounds'; else if (lb.textContent === 'sounds') lb.textContent = 'pads'; } }); lvBxK = ''; lvBoxes(); LVD = true; }
+// the tap that dismisses "tap to start" only starts the sound: it never also opens an edge panel or a strip pill underneath it
+addEventListener('click', ev => { if (!START_SW) return; const hit = performance.now() - START_SW < 900 && ev.target.closest && ev.target.closest('.lbx,#lpills,#lcoach,#lgstart'); START_SW = 0; if (hit) { ev.stopPropagation(); ev.preventDefault(); } }, true); // only the start tap's own click
+// the page itself never scrolls (a focused field or a menu at the edge could nudge it and shift every tap off its planet)
+addEventListener('scroll', () => { const se = document.scrollingElement || document.documentElement; if (se.scrollTop || se.scrollLeft) se.scrollTo(0, 0); if (document.body.scrollTop) document.body.scrollTop = 0; }, { passive: true });
+
+// a drop that lands nowhere says so (hint + console) instead of doing nothing
+const lvDrop_w = lvDrop; lvDrop = function (d, x, y) { const tg = lvDropTarget(x, y); if (tg.slot == null && !tg.sys && !tg.det) { lvWarn('drop ignored: not over an orbit, the pads or the detail box', d && d.b); lvHint(lvTapWord('drop it on an orbit to add a planet'), 1800); } return lvDrop_w(d, x, y); };
+// esc always closes: the double-tap guard (a bubble just opened ignores a close for 450 ms) is for taps, not for the esc key
+lvEscHook = function () { if (BUB.open) BUB.openedAt = 0; return bubClose(false); };
+// rim pills never stick out of their circle: a wide pill at 3 or 9 o'clock is pulled in along its ray until its far corner sits inside the rim
+function bubFit() { for (const s of BUB.st) { const el = s.el; if (!el) continue; const D = el.offsetWidth, R = D / 2; if (!D) continue;
+  for (const it of el.querySelectorAll(':scope > .bi')) { const x = parseFloat(it.style.left), y = parseFloat(it.style.top); if (!isFinite(x) || !isFinite(y)) continue; const w = it.offsetWidth / 2, h = it.offsetHeight / 2, dx = x - R, dy = y - R, d = Math.hypot(dx, dy); if (d < 1) continue;
+    const far = Math.max(...[[-w, -h], [w, -h], [-w, h], [w, h]].map(([a, b]) => Math.hypot(dx + a, dy + b))); if (far <= R + 2) continue; const k = Math.max(0.5, (d - (far - R) - 4) / d); it.style.left = (R + dx * k).toFixed(1) + 'px'; it.style.top = (R + dy * k).toFixed(1) + 'px'; } } }
+const bubRender_w = bubRender; bubRender = function (...a) { const r = bubRender_w(...a); try { bubFit(); } catch (x) { lvWarn('bubble fit', x); } return r; };
+
+/* ================= batch O+: moons are the planet's active effects (vmorphs' fx/extras-moonfx.js) ================= */
+const MF = (window.OrbsExtras || {}).moonfx || null;
+const MOONS = MF ? MF.create({ bpm: () => bpm, touch: touchMode }) : null;
+if (!MOONS) lvWarn('moonfx module missing: effect moons are off'); GHOST_MOONS = false; /* the old rhythmic moons live on as pattern › ratchets (same engine, e.moons) */
+let MOONLOG = [];
+const MOON_KEY = 'orbs-live-moonfx';
+function moonSave() { if (!MOONS) return; try { localStorage.setItem(MOON_KEY, JSON.stringify(MOONS.serialize())); } catch (x) { lvWarn('x.js:8', x); } }
+function moonBind(id) { const e = E[id]; if (!MOONS || !e || !e.flt || !e.vg || !ac) return; try { MOONS.bind(id, ac, e.flt, e.vg); } catch (x) { MOONLOG.push(String(x && x.message || x)); lvWarn('moon effects could not be wired to ' + id, x); } }
+let moonPrepped = null; function moonPrep() { if (!MF || !ac || moonPrepped === ac) return; moonPrepped = ac; try { Promise.resolve(MF.prepare(ac)).catch(x => lvWarn('moon prepare', x)); } catch (x) { lvWarn('x.js:10', x); } }
+if (MOONS) MOONS.on((ev, pid) => { if (pid != null) moonBind(pid); else IDS.forEach(moonBind); moonSave(); LVD = true; sheetDirty = true; });
+const ensureNodes_x = ensureNodes; ensureNodes = function (e) { const had = !!e.in; ensureNodes_x(e); if (!had && MOONS && MOONS.count(e.id)) { moonPrep(); moonBind(e.id); } };
+const removeEl_x = removeEl; removeEl = function (id, ...a) { if (MOONS && MOONS.count(id)) { try { MOONS.unbind(id); MOONS.clear(id); } catch (x) { lvWarn('x.js:13', x); } } return removeEl_x(id, ...a); };
+MOONCHAIN = e => MOONS ? MOONS.list(e.id).filter(m => m.on).map(m => m.label).join(' › ') : '';
+/* hit: the band around a planet with moons counts as the planet */
+const hitR_x = hitR; hitR = e => { const base = Math.max(e.r + 4, touchMode ? 22 : 12); if (!MOONS || !MOONS.count(e.id)) return base; return base; };
+/* draw: after the scene, each visible planet's moons (wire spheres; distance = amount, angle = chain order) */
+let MOONHOV = null;
+const drawScene_x = drawScene; drawScene = function (...a) { const r = drawScene_x.apply(this, a); if (!MOONS || CLEAN && !CLEAN_LABELS) return r;
+  try { const t = performance.now() / 1000, hair = Math.max(0.5, 1 / DPR) * 0.9, top = BUB.open && BUB.st.length ? BUB.st[BUB.st.length - 1] : null;
+    g.save(); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    for (const id of IDS) { const e = E[id]; if (!MOONS.count(id) || e.inHole) continue; const sel = top && top.key === 'moon' && BUB.id === id ? +top.arg : (MD && MD.pid === id ? MD.idx : -1);
+      g.globalAlpha = e.muted ? 0.35 : 1; MOONS.draw(g, { x: e.x, y: e.y }, Math.max(4, e.r || 5), id, t, { sel, hover: MOONHOV && MOONHOV.pid === id ? MOONHOV.idx : -1, hair, font: LABEL_FONT, chain: true }); }
+    g.restore(); } catch (x) { MOONLOG.push(String(x && x.message || x)); } return r; };
+/* pointer: a moon is grabbed before the planet; dragging it never moves the planet, pans or charges the supernova */
+let MD = null, mTap = { k: '', t: 0 };
+const mXY = ev => { const r = cv.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
+addEventListener('pointerdown', ev => { if (!MOONS || ev.button || CLEAN || ev.target !== cv) return; const q = mXY(ev), h = MOONS.hitTest(q.x, q.y, { touch: ev.pointerType !== 'mouse' }); if (!h || h.part !== 'moon' || !E[h.planet]) return;
+  ev.stopImmediatePropagation(); ev.preventDefault(); initAudio(); MD = { pid: h.planet, idx: h.moon, x0: ev.clientX, y0: ev.clientY, moved: false, pid0: ev.pointerId, out: false }; try { cv.setPointerCapture(ev.pointerId); } catch (x) { lvWarn('x.js:29', x); } }, true);
+addEventListener('pointermove', ev => { if (MOONS && !MD && ev.pointerType === 'mouse' && ev.target === cv) { const q = mXY(ev), h = MOONS.hitTest(q.x, q.y, { touch: false }); const nh = h && h.part === 'moon' ? { pid: h.planet, idx: h.moon } : null; if (JSON.stringify(nh) !== JSON.stringify(MOONHOV)) { MOONHOV = nh; cv.style.cursor = nh ? 'grab' : ''; } }
+  if (!MD || ev.pointerId !== MD.pid0) return; ev.stopImmediatePropagation(); const e = E[MD.pid]; if (!e) { MD = null; return; }
+  if (!MD.moved && Math.hypot(ev.clientX - MD.x0, ev.clientY - MD.y0) < 5) return; MD.moved = true; const q = mXY(ev), R = Math.max(4, e.r || 5), b = MF.band(R), d = Math.hypot(q.x - e.x, q.y - e.y);
+  MD.out = d > b.r1 + 28; const res = MOONS.moveTo(MD.pid, MD.idx, { x: e.x, y: e.y }, R, q.x, q.y); if (res) MD.idx = res.idx;
+  const m = MOONS.list(MD.pid)[MD.idx]; if (m) kpopShowAt(ev.clientX, ev.clientY - 56, m.glyph + ' ' + m.label, MD.out ? 'let go to remove' : Math.round(m.amount * 100) + '%' + (res && res.reordered ? ' → ' + (['1st', '2nd', '3rd'][MD.idx] || (MD.idx + 1) + 'th') : '')); }, true);
+addEventListener('pointerup', ev => { if (!MD || ev.pointerId !== MD.pid0) return; ev.stopImmediatePropagation(); const d = MD; MD = null; if (kpop) kpop.classList.remove('on', 'below');
+  if (d.moved) { if (d.out) { const m = MOONS.list(d.pid)[d.idx], snap = MOONS.serialize(); MOONS.remove(d.pid, d.idx); moonUndoSet(snap, (m ? m.label : 'moon') + ' removed'); } bubRefresh(); return; }
+  const k = d.pid + ':' + d.idx, now = performance.now(); if (mTap.k === k && now - mTap.t < 360) { clearTimeout(mTap.to); mTap = { k: '', t: 0 }; const on = MOONS.toggle(d.pid, d.idx); lvHint((MOONS.list(d.pid)[d.idx] || {}).label + (on ? ' on' : ' off'), 1400); bubRefresh(); return; }
+  clearTimeout(mTap.to); mTap = { k, t: now, to: setTimeout(() => { if (mTap.k === k) moonOpen(d.pid, d.idx); }, 300) }; }, true);
+addEventListener('pointercancel', () => { MD = null; }, true);
+function kpopShowAt(x, y, lab, txt) { if (!kpop) { kpop = document.createElement('div'); kpop.id = 'kpop'; LV('lv').appendChild(kpop); } kpop.innerHTML = '<span class="kpl">' + lvEsc(lab) + '</span><span class="kpv">' + lvEsc(txt) + '</span>'; kpop.style.left = clamp(x, 60, innerWidth - 60) + 'px'; kpop.style.top = Math.max(40, y) + 'px'; kpop.classList.add('on'); }
+let MUNDO = null; function moonUndoSet(snap, msg) { MUNDO = snap; lvHint(msg + ' · ctrl-z or tap undo in effects', 3000); }
+function moonUndo() { if (!MUNDO) return false; MOONS.restore(MUNDO); MUNDO = null; IDS.forEach(moonBind); moonSave(); bubRefresh(); return true; }
+addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.code === 'KeyZ' && MUNDO && !typingIn(ev.target)) { ev.preventDefault(); moonUndo(); } });
+function bubRefresh() { if (BUB.open) bubRender(); LVD = true; }
+/* a tap on a moon: planet › effects › that moon */
+function moonOpen(pid, idx) { if (!E[pid]) return false; if (!(BUB.open && BUB.id === pid)) bubOpen(pid); else while (BUB.st.length > 1) bubBack(BUB.st.length - 2, true);
+  if (!bubPushKey('fx')) return false; return bubPushKey('moon', String(idx)); }
+/* bubbles: the effects ring lists the active moons first, then + moon; each moon has its own bubble */
+const MCAT = ['filter', 'tone', 'dynamics', 'modulation', 'space', 'character', 'distortion', 'pitch', 'utility'];
+const MSHORT = { 'tape / drive': 'tape', 'stereo width': 'width', 'pitch shifter': 'pitch', 'auto-filter': 'autofilt', 'bitcrusher': 'crush', 'compressor': 'comp', 'saturator': 'satur' }; const mShort = l => MSHORT[l] || l; // short rim words, the full name is the title
+FX_FRONT = e => { if (!MOONS) return []; const ms = MOONS.list(e.id); const out = ms.map(m => Object.assign(bO(mShort(m.label) + ' ' + Math.round(m.amount * 100) + '%', 'moon', m.idx), { on: m.on }));
+  if (ms.length < 8) out.push(bO('+ moon', 'moonadd')); if (MUNDO) out.push(bB('undo', 'data-bmoon="undo"')); return out; };
+BUB_NODES.moonadd = function (e, arg) { const L = MF.typeList.slice().sort((a, b) => (MCAT.indexOf(a.category) + 99) % 99 - (MCAT.indexOf(b.category) + 99) % 99);
+  return { t: 'add a moon', sub: MOONS.count(e.id) + ' of 8 · it joins the end of the chain', items: L.map(t => bB(mShort(t.label), 'data-bmoon="add" data-fx="' + t.id + '" title="' + t.label + '"')) }; };
+BUB_NODES.moon = function (e, arg) { const idx = +arg, ms = MOONS.list(e.id), m = ms[idx]; if (!m) return { t: 'moon', items: [], center: '<div class="bnote">this moon is gone</div>' };
+  const ty = MF.types[m.fx], ps = (ty.params || []).slice(0, 6);
+  const items = ps.map(p => p.options ? bB((p.id === 'sync' ? 'sync ' : '') + p.options[Math.round(MOONS.getParam(e.id, idx, p.id))], 'data-bmoon="opt" data-p="' + p.id + '"', p.id === 'sync' && !!Math.round(MOONS.getParam(e.id, idx, p.id)))
+    : bK(p.label + (ty.main && ty.main.id === p.id ? ' ●' : ''), { moon: e.id, mi: idx, p: p.id }, p.min < 0 && p.max > 0));
+  return { t: m.label, sub: 'moon ' + (idx + 1) + ' of ' + ms.length + ' · ' + Math.round(m.amount * 100) + '%' + (m.on ? '' : ' · off'),
+    items, center: '<div class="bpads"><span class="bpd' + (m.on ? ' on' : '') + '" data-bmoon="tog">' + (m.on ? 'on' : 'off') + '</span><span class="bpd" data-bmoon="del">remove</span></div><div class="bnote">● = the moon\'s distance</div>' }; };
+/* knobs on a moon (one value path) */
+const mPar = d => { const ms = MOONS && MOONS.list(d.moon), m = ms && ms[+d.mi]; if (!m) return null; const p = (MF.types[m.fx].params || []).find(q => q.id === d.p); return p ? { m, p } : null; };
+const lvGet_x = lvGet; lvGet = function (d) { if (d && d.moon) { const q = mPar(d); if (!q) return null; const v = MOONS.getParam(d.moon, +d.mi, q.p.id); return { t: FXX.toKnob(q.p, v), txt: FXX.format(q.p, v) }; } return lvGet_x(d); };
+const slApply_x = slApply; slApply = function (d, u) { if (d && d.moon) { const q = mPar(d); if (!q) return; MOONS.setParam(d.moon, +d.mi, q.p.id, FXX.fromKnob(q.p, clamp(u, 0, 1))); const v = MOONS.getParam(d.moon, +d.mi, q.p.id); return { t: FXX.toKnob(q.p, v), txt: FXX.format(q.p, v) }; } return slApply_x(d, u); };
+document.addEventListener('dblclick', ev => { const k = ev.target.closest('#lv .k[data-moon]'); if (!k) return; const q = mPar(k.dataset); if (!q) return; MOONS.setParam(k.dataset.moon, +k.dataset.mi, q.p.id, q.p.def); lvKnobPaint(k); });
+function nMoon(id, act, a, b) { /* test hook + the bubble's actions */ if (!MOONS || !E[id]) return null; initAudio(); moonPrep();
+  if (act === 'add') { const m = MOONS.add(id, a, b || {}); return m ? m.idx : null; }
+  if (act === 'tog') return MOONS.toggle(id, a, b);
+  if (act === 'del') { const snap = MOONS.serialize(), m = MOONS.list(id)[a]; MOONS.remove(id, a); moonUndoSet(snap, (m ? m.label : 'moon') + ' removed'); return true; }
+  if (act === 'opt') { const m = MOONS.list(id)[a], p = m && (MF.types[m.fx].params || []).find(q => q.id === b); if (!p) return null; const v = (Math.round(MOONS.getParam(id, a, b)) + 1) % p.options.length; MOONS.setParam(id, a, b, v); return v; }
+  if (act === 'undo') return moonUndo();
+  if (act === 'list') return MOONS.list(id).map(m => ({ fx: m.fx, on: m.on, amount: m.amount, ang: m.ang, label: m.label }));
+  if (act === 'devs') return MOONS.devices(id).map(d => !!d);
+  return null; }
+/* ratchets: the old moons' place and name */
+BUB_NODES.ratchets = function (e) { return { t: 'ratchets', sub: 'extra hits around each hit', items: [0, 1, 2, 3].map(n => bB(n + '', 'data-act="moons" data-id="' + e.id + '" data-n="' + n + '"', (e.moons | 0) === n)) }; };
+const pattern_x = BUB_NODES.pattern; BUB_NODES.pattern = function (e) { const n = pattern_x(e); const j = n.items.findIndex(it => it.key === 'trail'); if (j >= 0) n.items.splice(j, 1, bO('ratchets', 'ratchets')); else n.items.splice(2, 0, bO('ratchets', 'ratchets')); return n; };
+const pmore_x = BUB_NODES.pmore; if (pmore_x) BUB_NODES.pmore = function (e, a) { const n = pmore_x(e, a); if (!n.items.some(it => it.key === 'trail')) n.items.unshift(bO('trail', 'trail')); return n; };
+const hits_x = BUB_NODES.hits; BUB_NODES.hits = function (e, a) { const n = hits_x(e, a); n.items = n.items.map(it => it.key === 'moons' ? bO('ratchets', 'ratchets') : it); return n; };
+Object.assign(LV_WORDS, { moons: 'ratchets' });
+const lvDetail_x = lvDetail; lvDetail = function () { lvDetail_x(); const cl = LV('lClip'); if (cl) cl.querySelectorAll('.crow .dim').forEach(s => { if (s.textContent === 'moons') s.textContent = 'ratchets'; }); };
+/* offline renders: the moons in the offline context too */
+moonOff = function (ctx, e, fl, vg) { if (!MOONS || !MOONS.count(e.id)) { fl.connect(vg); return; } try { const S = ctx._moons || (ctx._moons = MF.create({ bpm })); if (!ctx._moonsR) { S.restore(MOONS.serialize()); ctx._moonsR = 1; } S.bind(e.id, ctx, fl, vg); } catch (x) { MOONLOG.push(String(x && x.message || x)); fl.connect(vg); } };
+const renderInto_x = renderInto; renderInto = async function (ctx, ...a) { if (MOONS && IDS.some(id => MOONS.list(id).some(m => m.fx === 'bitcrusher' && m.on))) { try { await MF.prepare(ctx); } catch (x) { lvWarn('x.js:83', x); } } return renderInto_x(ctx, ...a); };
+function xInit() { if (!MOONS) return; try { const j = JSON.parse(localStorage.getItem(MOON_KEY) || 'null'); if (j) MOONS.restore(j); } catch (x) { lvWarn('x.js:84', x); }
+  for (const id of MOONS.planets()) if (!E[id]) MOONS.clear(id);
+  if (bubRoot) bubRoot.addEventListener('click', ev => { const m = ev.target.closest('[data-bmoon]'); if (!m || !BUB.open || ev.target.closest('.bub.anc')) return; ev.stopPropagation(); const top = BUB.st[BUB.st.length - 1], id = BUB.id, a = m.dataset.bmoon;
+    if (a === 'add') { const idx = nMoon(id, 'add', m.dataset.fx); bubBack(BUB.st.length - 2, true); bubRender(); if (idx != null) bubPushKey('moon', String(idx)); return; }
+    if (a === 'undo') { moonUndo(); bubRender(); return; }
+    if (!top || top.key !== 'moon') return; const idx = +top.arg;
+    if (a === 'tog') nMoon(id, 'tog', idx); else if (a === 'del') { nMoon(id, 'del', idx); bubBack(BUB.st.length - 2); } else if (a === 'opt') nMoon(id, 'opt', idx, m.dataset.p); bubRender(); }, true);
+  IDS.forEach(id => { if (MOONS.count(id)) moonBind(id); }); }
 
 
 /* ---------------- sample picker ---------------- */
@@ -13576,7 +14587,7 @@ window.SS = { E, get ORB() { return ORB; }, IDS, links, get TETH() { return TETH
   get VIEW() { return VIEW; }, zoomAt, setView, zoomFit, zoom11, get COMET() { return COMET; }, setComet, comets, shareLink, shareState, chanceOk, MOON_OFF, POLY, renderMore, get spaceDown() { return spaceDown; },
   sysSnap, applyDiscrete, storeScene, gotoScene, get SCENES() { return SCENES; }, get MORPH() { return MORPH; }, set SCENE_BARS(v) { SCENE_BARS = v; }, mutate, undoMutate, MUT_UNDO, setJam, get JAM() { return JAM; }, jamHit, jamNudge, driftOff, swallow, get HOLE() { return HOLE; }, sunTap, get CHORD() { return CHORD; }, chordIdx, chordName, hitEvent,
   get XS() { return XS; }, setXS, hitsIn, midiFor, exportMidi, exportWav, renderInto, get bin() { return bin; }, binauralOn, get ECL() { return ECL; }, GRAV, startGravity, sizeSemis, sizeWheel, get MOODCSS() { return MOODCSS; }, setTrailKind, trailOf, trailMix, chopPlanet, playSlice, startPractice, endPractice, pracTap, get prac() { return prac; }, get lastPractice() { return lastPractice; }, gravGesture, X, save, setWinTab, get WTAB() { return WTAB; }, setSec, secOpen, set SEC_ALL(v) { SEC_ALL = !!v; sheetDirty = true; }, set UI_ALL(v) { UI_ALL = !!v; sheetDirty = true; if (winId) renderWin(); }, get SHEET() { return SHEET; }, sheetCollapse, applySheet, moreOpen, get SECS() { return SECS; }, get SKIN() { return SKIN; }, setSkin, SKIN_IDS, SKINS, drawScene, SKC, SKSTAT, get fieldBuilds() { return fieldBuilds; }, get CLEAN() { return CLEAN; }, setClean, get CLEAN_LABELS() { return CLEAN_LABELS; }, get XFADE() { return XFADE; }, get GRAV_DONE() { return GRAV_DONE; }, releaseGravity, linked, get lastShare() { return lastShare; }, get PAD9() { return PAD9; }, pad9Init, pad9Toggle, pad9Open, pad9Commit, playPlanetSound, P9V, posAt, timeAtPos, get recCount() { return recCount; } };
-liveInit(); spInit(); modInit(); w3Init(); bubInit(); nInit(); fxInit(); Object.defineProperties(window.SS, Object.getOwnPropertyDescriptors({ LIVE: true, get space() { return SP; }, get mods() { return MOD; }, get bub() { return BUB; }, get vsx() { return vsx; }, get ACIDLOG() { return ACIDLOG; }, acidKind, acidVoiceOf: id => E[id] && E[id]._av, get G_NAMES() { return G_NAMES; }, nSynth, nFx, fxxSync, get FXD() { return FXD; }, get FXXLOG() { return FXXLOG; }, get FXX() { return FXX; }, get fx2n() { return fx2; }, renderFx: (beats) => X.renderWav({ duration: beats * 60 / bpm + 0.5, render: (c, d) => renderInto(c, d, { solo: null }, beats) }), VAR_NAMES, lkey, bubOpen, bubClose, bubPush: bubPushKey, bubBack, bubSwap, bubUseRec, bubRender, get V3D() { return V3D; }, set3D, get K() { return K; }, get RMAX() { return RMAX; }, get CX() { return CX; }, get CY() { return CY; }, hitDot, wireSphere, decorate, hitEvent, modHum, modHumApply, modTilt, modAuto, modSongPlay, modSongExport, modSongTemplate, modDuoHost, modDuoTick, get LVP() { return LVP; }, lvCollapse, lvAddPlanet, lvDevToggle, lvDevOn: (dev, id) => { const e = E[id]; return !!e && lvDevOn(dev, e, ORB[e.orbit]); }, lvGet, lvSet, get LVOFF() { return LVOFF; }, lvPadSlot, get lvTemp() { return lvTemp; }, lvOverdub, get lvOd() { return lvOd; }, get master() { return master; }, get LVMASTER() { return LVMASTER; }, get LABELS_ON() { return LABELS_ON; }, get lvMenu() { return lvMenu; }, lvOpenMenu, get recBarsN() { return recBarsN; }, hitDotAt: (x, y) => !!(hitDot(x, y, 4) || hitLabel(x, y) || linkAt(x, y) || Math.hypot(x - CX, y - CY) < SUNR + 12), lvBoxes, lvCloseAll, recMsg: s => recMsg(s), lvSnd: () => lvSndDrag }));
+liveInit(); spInit(); modInit(); w3Init(); bubInit(); nInit(); fxInit(); oInit(); wInit(); xInit(); Object.defineProperties(window.SS, Object.getOwnPropertyDescriptors({ LIVE: true, get space() { return SP; }, get mods() { return MOD; }, get bub() { return BUB; }, get vsx() { return vsx; }, get ACIDLOG() { return ACIDLOG; }, acidKind, acidVoiceOf: id => E[id] && E[id]._av, get G_NAMES() { return G_NAMES; }, nSynth, lvDrop, get barIdW() { return barId; }, nMoon, moonOpen, get MOONS() { return MOONS; }, get MOONLOG() { return MOONLOG; }, get OWARN() { return OWARN; }, lvWarn, get CB() { return CB; }, cbShow, stripSync, audState, selChain, lvMix, get GSEL() { return GSEL; }, emptyTxt, get SP() { return SP; }, nFx, bubTurn, bubTab, lvWord, get COACH() { return COACH; }, get TAP() { return TAP; }, get LV_KDRAG() { return LV_KDRAG; }, lvDetail: () => lvDetail(), get V3D() { return V3D; }, get K() { return K; }, get RMAX() { return RMAX; }, get CY() { return CY; }, get CX() { return CX; }, setSkinO: s => setSkin(s, false), fxxSync, get FXD() { return FXD; }, get FXXLOG() { return FXXLOG; }, get FXX() { return FXX; }, get fx2n() { return fx2; }, renderFx: (beats) => X.renderWav({ duration: beats * 60 / bpm + 0.5, render: (c, d) => renderInto(c, d, { solo: null }, beats) }), VAR_NAMES, lkey, bubOpen, bubClose, bubPush: bubPushKey, bubBack, bubSwap, bubUseRec, bubRender, get V3D() { return V3D; }, set3D, get K() { return K; }, get RMAX() { return RMAX; }, get CX() { return CX; }, get CY() { return CY; }, hitDot, wireSphere, decorate, hitEvent, modHum, modHumApply, modTilt, modAuto, modSongPlay, modSongExport, modSongTemplate, modDuoHost, modDuoTick, get LVP() { return LVP; }, lvCollapse, lvAddPlanet, lvDevToggle, lvDevOn: (dev, id) => { const e = E[id]; return !!e && lvDevOn(dev, e, ORB[e.orbit]); }, lvGet, lvSet, get LVOFF() { return LVOFF; }, lvPadSlot, get lvTemp() { return lvTemp; }, lvOverdub, get lvOd() { return lvOd; }, get master() { return master; }, get LVMASTER() { return LVMASTER; }, get LABELS_ON() { return LABELS_ON; }, get lvMenu() { return lvMenu; }, lvOpenMenu, get recBarsN() { return recBarsN; }, hitDotAt: (x, y) => !!(hitDot(x, y, 4) || hitLabel(x, y) || linkAt(x, y) || Math.hypot(x - CX, y - CY) < SUNR + 12), lvBoxes, lvCloseAll, recMsg: s => recMsg(s), lvSnd: () => lvSndDrag }));
 })();
 </script>
 </body>
