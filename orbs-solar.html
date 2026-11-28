@@ -4857,7 +4857,8 @@
       selected: 0,
       pads: pads,
       pos: { left: left, top: top },
-      lastHit: null
+      lastHit: null,
+      undo: 0
     };
 
     function syncState() {
@@ -4869,6 +4870,7 @@
       state.pos.left = left;
       state.pos.top = top;
       state.lastHit = lastHit;
+      state.undo = undoStack.length;
     }
 
     function beatAt(time) {
@@ -4952,6 +4954,7 @@
       }
       undoStack.push({ kind: 'hit', padId: pad.id, prev: copyPat(pat) });
       if (undoStack.length > 64) undoStack.shift();
+      state.undo = undoStack.length;
       if (near) near.v = Math.max(near.v, +vel.toFixed(3));
       else {
         pat.push({ o: o, v: +vel.toFixed(3) });
@@ -5098,7 +5101,7 @@
       armed = true;
       syncState();
       renderRec();
-      setStatus('recording · ' + bars + (bars === 1 ? ' bar' : ' bars') + ' · snap 1/16');
+      setStatus('recording… bar 1/' + bars + ' · play the pads · snap 1/16');
       return api;
     }
 
@@ -5112,6 +5115,7 @@
 
     function recUndo() {
       var u = undoStack.pop();
+      state.undo = undoStack.length;
       if (!u) return api;
       if (u.kind === 'clear') {
         for (var i = 0; i < 9; i++) patterns[i] = copyPat(u.prev[i]);

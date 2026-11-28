@@ -713,6 +713,21 @@ body.lvPhone #lcoach{border-radius:999px;padding:6px 6px 6px 12px} body.lvPhone 
 /* batch O fit: the clip strip rows wrap instead of overflowing (ratchets is a longer word), the right top zone fits at 1280 */
 #lClip .crow{flex-wrap:wrap;row-gap:4px}
 body:not(.lvPhone) #ltop .zone.r{gap:4px}
+/* round 2: selection line, rec line, help card */
+#lsel{position:absolute;left:50%;top:40px;transform:translateX(-50%);max-width:82vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:var(--f1) var(--font,inherit);color:rgba(255,255,255,.42);pointer-events:none;z-index:6;letter-spacing:.02em}
+#lsel.has{color:var(--acc,#fff)}
+body.lvPhone #lsel{top:50px;font-size:11px}
+#lrec{position:absolute;left:50%;top:60px;transform:translateX(-50%);display:none;min-width:200px;max-width:86vw;text-align:center;font-size:12px;color:#fff;pointer-events:none;z-index:6;padding:5px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.6)}
+#lrec.on{display:block} #lrec .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #lrec i{position:absolute;left:12px;bottom:2px;height:1px;background:var(--acc,#fff);max-width:calc(100% - 24px)} #lrec.done{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8)} #lrec.done i{display:none}
+body.lvPhone #lrec{top:70px}
+#lhelp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:80vh;overflow:auto;display:none;z-index:40;background:rgba(0,0,0,.92);border:1px solid rgba(255,255,255,.35);border-radius:14px;color:#fff;font-size:12px;line-height:1.5}
+#lhelp.on{display:block} #lhelp .hh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.18);letter-spacing:.08em} #lhelp .hx{cursor:pointer;font-size:18px;padding:0 6px}
+#lhelp .hb{padding:6px 16px 14px} #lhelp h4{margin:12px 0 4px;font-weight:400;color:var(--acc,#fff);letter-spacing:.08em} #lhelp ol,#lhelp ul{margin:0;padding-left:18px;color:rgba(255,255,255,.8)} #lhelp li{margin:1px 0} #lhelp ol li{cursor:pointer} #lhelp li i{font-style:normal;color:var(--acc,#fff)}
+#lhelp .hg{display:grid;grid-template-columns:22px 78px 1fr;gap:4px 8px;align-items:center} #lhelp .hg span:not(.hi){color:rgba(255,255,255,.7)} #lhelp .hi svg{stroke:#fff}
+#lhelp .hl{cursor:pointer;text-decoration:underline;color:rgba(255,255,255,.85)} #lhelp kbd{font:inherit;border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:0 5px;margin-right:2px}
+#lhelp .hk{list-style:none;padding-left:0}
+body.lvPhone #lhelp{font-size:13px;max-height:84vh}
+#pHelp.on{background:rgba(255,255,255,.18)}
 
 </style>
 </head>
@@ -5408,7 +5423,8 @@ body:not(.lvPhone) #ltop .zone.r{gap:4px}
       selected: 0,
       pads: pads,
       pos: { left: left, top: top },
-      lastHit: null
+      lastHit: null,
+      undo: 0
     };
 
     function syncState() {
@@ -5420,6 +5436,7 @@ body:not(.lvPhone) #ltop .zone.r{gap:4px}
       state.pos.left = left;
       state.pos.top = top;
       state.lastHit = lastHit;
+      state.undo = undoStack.length;
     }
 
     function beatAt(time) {
@@ -5503,6 +5520,7 @@ body:not(.lvPhone) #ltop .zone.r{gap:4px}
       }
       undoStack.push({ kind: 'hit', padId: pad.id, prev: copyPat(pat) });
       if (undoStack.length > 64) undoStack.shift();
+      state.undo = undoStack.length;
       if (near) near.v = Math.max(near.v, +vel.toFixed(3));
       else {
         pat.push({ o: o, v: +vel.toFixed(3) });
@@ -5649,7 +5667,7 @@ body:not(.lvPhone) #ltop .zone.r{gap:4px}
       armed = true;
       syncState();
       renderRec();
-      setStatus('recording · ' + bars + (bars === 1 ? ' bar' : ' bars') + ' · snap 1/16');
+      setStatus('recording… bar 1/' + bars + ' · play the pads · snap 1/16');
       return api;
     }
 
@@ -5663,6 +5681,7 @@ body:not(.lvPhone) #ltop .zone.r{gap:4px}
 
     function recUndo() {
       var u = undoStack.pop();
+      state.undo = undoStack.length;
       if (!u) return api;
       if (u.kind === 'clear') {
         for (var i = 0; i < 9; i++) patterns[i] = copyPat(u.prev[i]);
@@ -13894,12 +13913,13 @@ document.addEventListener('pointerdown', ev => { if (ev.pointerType === 'mouse')
   kTap = { el: k, t: now }; }, true);
 /* ---- single tap opens the bubble (drag still moves; a double tap stays harmless) ---- */
 const TAP = { id: null, x: 0, y: 0, t: 0, pid: null, moved: false };
-function lvTapDown(ev) { TAP.id = null; if (ev.button !== 0 || CLEAN || spaceDown || SP.drawArm) return; const h = hitDot(ev.clientX, ev.clientY, ev.pointerType === 'mouse' ? 4 : 7); if (!h) return;
+function lvTapDown(ev) { TAP.id = null; if (ev.button !== 0 || CLEAN || spaceDown || SP.drawArm) return; const h = lvPick(ev.clientX, ev.clientY, ev.pointerType !== 'mouse'); if (!h) return; /* generous radius + where the planet was a moment ago (w.js) */
   Object.assign(TAP, { id: h.e.id, x: ev.clientX, y: ev.clientY, t: performance.now(), pid: ev.pointerId, moved: false }); }
 cv.addEventListener('pointerdown', lvTapDown, true);
-addEventListener('pointermove', ev => { if (TAP.id && ev.pointerId === TAP.pid && Math.hypot(ev.clientX - TAP.x, ev.clientY - TAP.y) > 6) TAP.moved = true; }, true);
+addEventListener('pointermove', ev => { if (TAP.id && ev.pointerId === TAP.pid && Math.hypot(ev.clientX - TAP.x, ev.clientY - TAP.y) > (ev.pointerType === 'mouse' ? 6 : 10)) TAP.moved = true; }, true);
 addEventListener('pointerup', ev => { if (!TAP.id || ev.pointerId !== TAP.pid) return; const id = TAP.id, dt = performance.now() - TAP.t, mv = TAP.moved; TAP.id = null;
-  if (mv || dt > 450 || CLEAN || (typeof drag !== 'undefined' && drag && drag.moved)) return;
+  if (mv || dt > 800 || CLEAN || (typeof drag !== 'undefined' && drag && drag.moved)) return;
+  if (E[id] && !(BUB.open && BUB.id === id && selId === id)) selectNow(id); /* a tap always selects (header, chain, data-selected), the bubble follows */
   setTimeout(() => { if (E[id] && !(BUB.open && BUB.id === id)) lvOpenPlanet(id); }, 0); }, true);
 addEventListener('pointercancel', () => { TAP.id = null; }, true);
 lvOpenPlanet = function (id) { if (!E[id] || CLEAN) return; if (BUB.open && BUB.id === id) return; bubOpen(id); BUB.openedAt = performance.now(); if (COACH.step === 1) coachNext(); };
@@ -14035,7 +14055,7 @@ function stripMake() { if (!pills) return; const L = document.createElement('spa
   LV('pRec').addEventListener('click', ev => { ev.stopPropagation(); audioGo(); LV('lRec').click(); setTimeout(stripSync, 50); });
   LV('pAud').addEventListener('click', ev => { ev.stopPropagation(); audioGo(true); });
   LV('pShare').addEventListener('click', ev => { ev.stopPropagation(); shareOpen(); });
-  LV('pHelp').addEventListener('click', ev => { ev.stopPropagation(); cbShow(true); });
+  LV('pHelp').title = 'help: steps, panels, gestures, keys (?)'; LV('pHelp').addEventListener('click', ev => { ev.stopPropagation(); helpShow(); });
   setInterval(stripSync, 250); stripSync(); }
 function shareOpen() { const was = LVP.T; if (!was) lvCollapse('T', true); setTimeout(() => { lvOpenMenu('export'); }, 60); }
 function audioGo(retry) { try { initAudio(); if (ac && ac.state !== 'running') { const p = ac.resume(); if (p && p.then) p.then(stripSync, x => { lvWarn('audio resume refused', x); if (retry) lvHint('the browser kept sound off · tap again', 2200); }); } } catch (x) { lvWarn('w.js:36', x); } stripSync(); }
@@ -14103,9 +14123,10 @@ const drawBar_w = drawBar; drawBar = function () { drawBar_w(); const e = E[barI
 /* ---- 6. the mixer speaks plainly: members, lap, channels; tooltips + long-press ---- */
 const lvMixer_w = lvMixer; lvMixer = function () { lvMixer_w(); const S = LV('lStrips'); if (!S) return;
   S.querySelectorAll('.st[data-strip]').forEach(st => { const o = ORB[+st.dataset.strip]; if (!o) return; const mem = membersOf(o), n2 = st.querySelector('.n2'), lp = st.querySelector('.lp'), mc = st.querySelector('.mc'), db = st.querySelector('.db');
-    if (n2) { n2.textContent = mem.length > 1 ? '+' + (mem.length - 1) + ' more' : ' '; n2.title = mem.length > 1 ? 'this group also plays ' + mem.slice(1).map(e => e.label || e.id).join(', ') : ''; }
-    if (lp) { lp.textContent = 'lap ' + lapTxt(o.lap).replace(' bars', '').replace(' bar', '').replace(' beats', ' bt'); lp.title = 'the group loops every ' + lapTxt(o.lap); }
-    if (mc) { const chs = mem.map(e => e.ch).filter((c, j, a) => a.indexOf(c) === j); mc.textContent = 'ch ' + chs.join(','); mc.title = 'midi channel' + (chs.length > 1 ? 's ' : ' ') + chs.join(', '); }
+    const FR = t => t.replace('1/4', '¼').replace('1/2', '½').replace('3/4', '¾').replace('1/8', '⅛').replace('1/16', '1⁄16'), lt = lapTxt(o.lap);
+    if (n2) { n2.textContent = mem.length > 1 ? (mem.length - 1) + ' more sound' + (mem.length > 2 ? 's' : '') : ' '; n2.title = mem.length > 1 ? 'this group also plays ' + mem.slice(1).map(e => e.label || e.id).join(', ') : ''; }
+    if (lp) { lp.textContent = 'lap ' + FR(lt); lp.title = 'a lap is how long the group takes to loop: every ' + lt; }
+    if (mc) { const chs = mem.map(e => e.ch).filter((c, j, a) => a.indexOf(c) === j); mc.textContent = (chs.length > 1 ? 'channels ' : 'channel ') + chs.join(' & '); mc.title = 'midi output ' + (chs.length > 1 ? 'channels ' : 'channel ') + chs.join(' and '); }
     if (db) db.title = 'group volume in db'; }); };
 { let t = 0; const S = LV('lStrips'); if (S) { S.addEventListener('pointerdown', ev => { const m = ev.target.closest('.lp,.mc,.db,.n2'); if (!m || ev.pointerType === 'mouse' || !m.title) return; clearTimeout(t); t = setTimeout(() => { lvHint(m.title, 2400); lvSwallow = performance.now(); }, 450); });
   for (const k of ['pointerup', 'pointercancel', 'pointerleave']) S.addEventListener(k, () => clearTimeout(t)); } }
@@ -14127,7 +14148,7 @@ const lvCollapse_w = lvCollapse; lvCollapse = function (k, on) { if (k === 'D' &
 function sheetSwitch() { if (!LV_PHONE) return; for (const [pid, k] of [['brw', 'B'], ['mix', 'M'], ['det', 'D']]) { const p = LV(pid); if (!p) continue; let s = p.querySelector('.sw3'); if (!s) { s = document.createElement('div'); s.className = 'sw3'; p.insertBefore(s, p.firstChild);
       s.addEventListener('click', ev => { const b = ev.target.closest('[data-sw]'); if (!b) return; ev.stopPropagation(); lvCollapse_w(b.dataset.sw, true); LVD = true; }); }
     s.innerHTML = [['B', 'sounds'], ['M', 'mixer'], ['D', 'pads']].map(([kk, l]) => '<span class="pill' + (kk === k ? ' on' : '') + '" data-sw="' + kk + '">' + l + '</span>').join(''); } }
-function wInit() { barWire(); stripMake(); cbShow(false); if (CB.off && CBEL) CBEL.classList.remove('on'); sheetSwitch(); gsShow(); const bb = LV('bxB'); if (bb && LV_PHONE) { const lb = bb.querySelector('.lb'); if (lb) lb.textContent = 'sounds'; bb.title = 'sounds · mixer · pads'; }
+function wInit() { selMake(); setInterval(recSync, 120); dimWire(); barWire(); stripMake(); cbShow(false); if (CB.off && CBEL) CBEL.classList.remove('on'); sheetSwitch(); gsShow(); const bb = LV('bxB'); if (bb && LV_PHONE) { const lb = bb.querySelector('.lb'); if (lb) lb.textContent = 'sounds'; bb.title = 'sounds · mixer · pads'; }
   addEventListener('resize', () => { sheetSwitch(); const bb2 = LV('bxB'), lb = bb2 && bb2.querySelector('.lb'); if (lb) { if (LV_PHONE) lb.textContent = 'sounds'; else if (lb.textContent === 'sounds') lb.textContent = 'pads'; } }); lvBxK = ''; lvBoxes(); LVD = true; }
 // the tap that dismisses "tap to start" only starts the sound: it never also opens an edge panel or a strip pill underneath it
 addEventListener('click', ev => { if (!START_SW) return; const hit = performance.now() - START_SW < 900 && ev.target.closest && ev.target.closest('.lbx,#lpills,#lcoach,#lgstart'); START_SW = 0; if (hit) { ev.stopPropagation(); ev.preventDefault(); } }, true); // only the start tap's own click
@@ -14137,12 +14158,82 @@ addEventListener('scroll', () => { const se = document.scrollingElement || docum
 // a drop that lands nowhere says so (hint + console) instead of doing nothing
 const lvDrop_w = lvDrop; lvDrop = function (d, x, y) { const tg = lvDropTarget(x, y); if (tg.slot == null && !tg.sys && !tg.det) { lvWarn('drop ignored: not over an orbit, the pads or the detail box', d && d.b); lvHint(lvTapWord('drop it on an orbit to add a planet'), 1800); } return lvDrop_w(d, x, y); };
 // esc always closes: the double-tap guard (a bubble just opened ignores a close for 450 ms) is for taps, not for the esc key
-lvEscHook = function () { if (BUB.open) BUB.openedAt = 0; return bubClose(false); };
+lvEscHook = function () { if (HELP.el && HELP.el.classList.contains('on')) { helpShow(false); return true; } if (BUB.open) BUB.openedAt = 0; return bubClose(false); };
 // rim pills never stick out of their circle: a wide pill at 3 or 9 o'clock is pulled in along its ray until its far corner sits inside the rim
 function bubFit() { for (const s of BUB.st) { const el = s.el; if (!el) continue; const D = el.offsetWidth, R = D / 2; if (!D) continue;
   for (const it of el.querySelectorAll(':scope > .bi')) { const x = parseFloat(it.style.left), y = parseFloat(it.style.top); if (!isFinite(x) || !isFinite(y)) continue; const w = it.offsetWidth / 2, h = it.offsetHeight / 2, dx = x - R, dy = y - R, d = Math.hypot(dx, dy); if (d < 1) continue;
     const far = Math.max(...[[-w, -h], [w, -h], [-w, h], [w, h]].map(([a, b]) => Math.hypot(dx + a, dy + b))); if (far <= R + 2) continue; const k = Math.max(0.5, (d - (far - R) - 4) / d); it.style.left = (R + dx * k).toFixed(1) + 'px'; it.style.top = (R + dy * k).toFixed(1) + 'px'; } } }
 const bubRender_w = bubRender; bubRender = function (...a) { const r = bubRender_w(...a); try { bubFit(); } catch (x) { lvWarn('bubble fit', x); } return r; };
+
+/* ================= round 2 ================= */
+/* ---- A. planet selection that always lands ----
+   root causes found: (1) planets orbit fast (≈ 100 px per 120 ms on a 1-bar lap), so a click aimed at where a planet was a moment ago missed a 12 px disc;
+   (2) after the first tap the bubble's dim layer covers the canvas, so the next tap on another planet only closed the bubble (two taps per planet);
+   (3) the line between linked planets won over a planet's rim; (4) the tap needed < 450 ms and < 6 px; (5) the bubble could open without the header text refreshing */
+const PH = {};
+function phRecord() { const now = performance.now(); for (const id of IDS) { const e = E[id]; if (!e) continue; const a = PH[id] || (PH[id] = []), l = a[a.length - 1]; if (!l || now - l.t >= 24) a.push({ x: e.x, y: e.y, t: now }); while (a.length && now - a[0].t > 560) a.shift(); } for (const k in PH) if (!E[k]) delete PH[k]; }
+const drawScene_ph = drawScene; drawScene = function (...a) { const r = drawScene_ph.apply(this, a); try { phRecord(); } catch (x) { lvWarn('position history', x); } return r; };
+function lvPick(x, y, touch) { const now = performance.now(); let best = null, bs = 1e9;
+  for (const id of IDS) { const e = E[id]; if (!e || e.inHole) continue; const a = PH[id] || [], o = a.length > 2 ? a[a.length - 3] : null, sp = o ? Math.hypot(e.x - o.x, e.y - o.y) / Math.max(16, now - o.t) : 0, R = Math.max(e.r + 10 + (e.moons ? 3 : 0), touch ? 30 : 20) + Math.min(28, sp * 20); /* fast planets get a wider disc: they move up to ~3 px per ms */
+    const pts = [{ x: e.x, y: e.y, t: now }].concat(a); /* where it is now and where it was a moment ago: a press lands ~20 ms after the eye saw the planet, so the sample about that old wins a tie between planets that share an orbit */
+    for (const q of pts) { const age = now - q.t; if (age > 520) continue; const d = Math.hypot(x - q.x, y - q.y); const sc = d + Math.abs(age - 20) * 0.5; if (d < R && sc < bs) { bs = sc; best = { e, d: Math.hypot(x - e.x, y - e.y), now: age === 0 }; } } }
+  return best; }
+function lapName(e) { const o = ORB[e.orbit]; return o ? lapTxt(o.lap) : ''; }
+function selSync() { const e = E[selId], b = document.body, el = document.getElementById('lsel'); 
+  if (e) { b.dataset.selected = e.id; b.dataset.selectedName = e.label || e.id; } else { delete b.dataset.selected; delete b.dataset.selectedName; }
+  if (el) { el.textContent = e ? (e.label || e.id) + ' · lap ' + lapName(e) + ' · ' + selChain(e) : lvTapWord(emptyTxt()); el.classList.toggle('has', !!e); el.title = e ? 'selected planet: name · lap · effects' : ''; } }
+let SELIN = false;
+function selectNow(id) { if (!E[id]) return; select(id); LVD = true; selSync(); if (!SELIN) { SELIN = true; try { lvDetail(); } catch (x) { lvWarn('detail refresh', x); } SELIN = false; } }
+const select_ph = select; select = function (id, from) { const r = select_ph(id, from); try { selSync(); } catch (x) { lvWarn('selection text', x); } return r; };
+function selMake() { const el = document.createElement('div'); el.id = 'lsel'; el.setAttribute('aria-live', 'polite'); LV('lv').appendChild(el); setInterval(selSync, 300); selSync(); }
+/* a tap outside the bubble on another planet switches to it in one tap */
+let SWT = -1e9;
+function dimWire() { bubDimEl.addEventListener('pointerdown', ev => { const h = lvPick(ev.clientX, ev.clientY, ev.pointerType !== 'mouse'); if (h && h.e.id !== BUB.id && !CLEAN) { ev.preventDefault(); ev.stopImmediatePropagation(); bubClose(true); selectNow(h.e.id); lvOpenPlanet(h.e.id); SWT = performance.now(); } }, true);
+  for (const t of ['pointerdown', 'pointerup', 'click']) addEventListener(t, ev => { if (performance.now() - SWT < 300 && ev.target.closest && ev.target.closest('#bub')) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, true); /* the 2nd tap of a double tap lands on the bubble that just switched in: not a press on its centre */ }
+const applyGenre_ph = applyGenre; applyGenre = function (...a) { const r = applyGenre_ph(...a); for (const k in PH) delete PH[k]; setTimeout(selSync, 0); return r; };
+
+/* ---- B. recording says what it is doing, in the page text ---- */
+let LASTREC = null, RECWHERE = '', PADREC = null;
+const recEl = document.createElement('div'); recEl.id = 'lrec'; recEl.setAttribute('aria-live', 'polite'); recEl.innerHTML = '<span class="t"></span><i></i>'; LV('lv').appendChild(recEl);
+function recSay(t, ms) { LASTREC = { t, until: performance.now() + (ms || 12000) }; recSync(); }
+const startRecording_w = startRecording; startRecording = function (target, bars) {
+  if (!recState) { if (target == null && selId && isSample(E[selId])) target = selId; const tg = target && E[target]; RECWHERE = tg ? 'into ' + (tg.label || tg.id) : (selId ? 'into a new planet' : 'no planet selected · into a new planet'); LASTREC = null; }
+  const r = startRecording_w(target, bars); recSync(); return r; };
+const commitRecording_w = commitRecording; commitRecording = function (rs, buf) { const r = commitRecording_w(rs, buf); const e = rs.target && E[rs.target] || E['rec' + recCount]; recSay('clip · ' + rs.bars + (rs.bars > 1 ? ' bars' : ' bar') + ' · ' + (buf.length / buf.sampleRate).toFixed(1) + 's · ' + (e ? (e.label || e.id) : 'new planet') + ' · undo · ' + (e && e.takes ? e.takes.length : 0)); return r; };
+const recMsg_w = recMsg; recMsg = function (s) { if (/microphone|mic |recording needs|not supported|decode|cancelled/.test(s)) { const m = s.replace(/^recording /, ''); recSay('recording stopped · ' + m, 9000); } return recMsg_w(s); };
+function recText() { const rs = recState; if (rs) { const now = ac ? ac.currentTime : 0, w = RECWHERE ? ' · ' + RECWHERE : '';
+    if (rs.phase === 'arming') return { t: 'recording… waiting for the microphone' + w, f: 0 };
+    if (now < rs.tb) return { t: 'recording… starting on the next bar' + w, f: 0 };
+    if (now < rs.t0) { const beat = Math.min(4, Math.floor((now - rs.tb) / (rs.bd / 4)) + 1); return { t: 'recording… count-in ' + beat + '/4' + w, f: 0 }; }
+    const f = Math.max(0, Math.min(1, (now - rs.t0) / (rs.t1 - rs.t0))), bar = Math.min(rs.bars, Math.floor(f * rs.bars) + 1); return { t: 'recording… bar ' + bar + '/' + rs.bars + ' · ' + Math.round(f * 100) + '%' + w, f }; }
+  if (PADREC) { const sec = ac ? ac.currentTime - PADREC.t0 : 0, bd = 240 / bpm, bar = Math.floor(sec / bd) % PADREC.bars + 1; return { t: 'recording pads… bar ' + bar + '/' + PADREC.bars + ' · play q w e a s d z x c', f: (sec % (bd * PADREC.bars)) / (bd * PADREC.bars) }; }
+  if (LASTREC && performance.now() < LASTREC.until) return { t: LASTREC.t, f: 0, done: true };
+  return null; }
+function recSync() { const r = recText(), t = recEl.querySelector('.t'); if (r) { t.textContent = r.t; recEl.querySelector('i').style.width = (r.f * 100).toFixed(1) + '%'; recEl.classList.add('on'); recEl.classList.toggle('done', !!r.done); } else recEl.classList.remove('on', 'done');
+  recEl.dataset.state = recState ? 'recording' : PADREC ? 'pads' : r ? 'done' : 'idle'; document.body.dataset.rec = recEl.dataset.state; }
+/* the strip's rec pill carries the progress too */
+const stripSync_w = stripSync; stripSync = function () { stripSync_w(); const pr = LV('pRec'); if (!pr) return; const r = recText(); if (recState && r) { const m = /bar (\d+\/\d+)/.exec(r.t), c = /count-in (\d)\/4/.exec(r.t); pr.querySelector('.w').textContent = ' ' + (m ? 'recording ' + m[1] : c ? 'count-in ' + c[1] + '/4' : 'recording…'); } else if (PADREC) pr.querySelector('.w').textContent = ' recording pads'; };
+/* the pads box rec (hits into the pad pattern) */
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('#padc [data-act="rec"]'); if (!b) return; setTimeout(() => { const P = typeof PAD9 !== 'undefined' && PAD9; if (!P) return; if (P.state.armed) { PADREC = { t0: ac ? ac.currentTime : 0, bars: P.state.bars || 1 }; LASTREC = null; } else if (PADREC) { PADREC = null; recSay('pads · stopped · undo · ' + (P.state.undo || 0), 9000); } recSync(); stripSync(); }, 60); }, true);
+document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('#padc [data-act="undo"],#padc [data-act="clear"],#padc [data-act="commit"]'); if (!b) return; setTimeout(() => { const P = typeof PAD9 !== 'undefined' && PAD9; if (P) recSay('pads · ' + b.dataset.act + ' · undo · ' + (P.state.undo || 0), 6000); }, 60); }, true);
+/* the pads box clip bar: the rec button says what happens (and nothing selected explains itself) */
+
+/* ---- D. the ? card: a real help page ---- */
+const HELP = { el: null };
+function helpHTML() { const ic = k => '<span class="hi">' + (TAB_ICO[k] || '') + '</span>';
+  return '<div class="hh"><span>help</span><span class="hx" data-h="x" title="close (esc)">×</span></div><div class="hb">' +
+  '<section><h4>get started</h4><ol><li data-h="s0">tap to start sound <i>' + (audState() === 'on' ? '✓' : '') + '</i></li><li data-h="s1">drag a sound onto an orbit <i>' + (CB.drop ? '✓' : '') + '</i></li><li data-h="s2">press space to play <i>' + (CB.played ? '✓' : '') + '</i></li><li data-h="s3">open an edge panel <i>' + (CB.panel ? '✓' : '') + '</i></li></ol><span class="hl" data-h="coach">' + (CB.off ? 'show the coach bar again' : 'coach bar is on · × closes it') + '</span> · <span class="hl" data-h="genre">start from a genre</span></section>' +
+  '<section><h4>edge panels</h4><div class="hg">' + ic('T') + '<b>transport</b><span>top: play, bpm, genre, share, sound status</span>' + ic('B') + '<b>browser</b><span>left: sounds, samples, genres, scenes, pad mappings</span>' + ic('M') + '<b>mixer</b><span>right: group faders, lap, channels, room</span>' + ic('D') + '<b>pads</b><span>bottom: the selected planet\'s clip, hits and 9 pads</span></div></section>' +
+  '<section><h4>gestures</h4><ul><li>tap a planet: select it and open its bubble</li><li>drag a planet: move it · hold: supernova</li><li>drag a sound from the browser onto an orbit: add a planet</li><li>drag a knob up or down · double-tap resets it</li><li>effects › + moon: add an effect moon · drag it out to remove</li><li>tap outside a bubble: close it (or tap another planet)</li><li>long-press a mixer label: what it means</li></ul></section>' +
+  '<section><h4>keys</h4><ul class="hk"><li><kbd>space</kbd> play / stop</li><li><kbd>q w e a s d z x c</kbd> the 9 pads</li><li><kbd>h</kbd> or <kbd>esc</kbd> hide / show the interface</li><li><kbd>[</kbd> <kbd>]</kbd> change look</li><li><kbd>l</kbd> labels · <kbd>f</kbd> full screen</li><li><kbd>ctrl</kbd>+<kbd>alt</kbd>+<kbd>b l m t</kbd> panels</li><li><kbd>ctrl</kbd>+<kbd>z</kbd> undo a moon</li><li><kbd>?</kbd> this card</li></ul></section></div>'; }
+function helpShow(on) { if (on == null) on = !(HELP.el && HELP.el.classList.contains('on')); if (!HELP.el) { HELP.el = document.createElement('div'); HELP.el.id = 'lhelp'; LV('lv').appendChild(HELP.el);
+    HELP.el.addEventListener('pointerdown', ev => ev.stopPropagation()); HELP.el.addEventListener('click', ev => { ev.stopPropagation(); const h = ev.target.closest('[data-h]'); if (!h) return; const k = h.dataset.h;
+      if (k === 'x') helpShow(false); else if (k === 'coach') { cbShow(true); helpHTMLSet(); } else if (k === 'genre') { helpShow(false); gsShow(); const g = LV('pGenre'); if (g) g.click(); } else if (k === 's0') audioGo(true); else if (k === 's1') { helpShow(false); lvCollapse('B', true); LVP.cat = 'sounds'; LVD = true; } else if (k === 's2') { audioGo(); if (!playing) play(); helpHTMLSet(); } else if (k === 's3') { helpShow(false); lvCollapse('M', true); } }); }
+  if (on) helpHTMLSet(); HELP.el.classList.toggle('on', !!on); const hp = LV('pHelp'); if (hp) hp.classList.toggle('on', !!on); document.body.dataset.help = on ? 'open' : ''; }
+function helpHTMLSet() { HELP.el.innerHTML = helpHTML(); }
+
+addEventListener('keydown', ev => { if (typingIn(ev.target)) return; if (ev.key === '?' ) { ev.preventDefault(); helpShow(); } else if (ev.code === 'Escape' && HELP.el && HELP.el.classList.contains('on')) { ev.preventDefault(); ev.stopImmediatePropagation(); helpShow(false); } }, true);
+addEventListener('pointerdown', ev => { if (HELP.el && HELP.el.classList.contains('on') && !ev.target.closest('#lhelp,#pHelp')) helpShow(false); }, true);
 
 /* ================= batch O+: moons are the planet's active effects (vmorphs' fx/extras-moonfx.js) ================= */
 const MF = (window.OrbsExtras || {}).moonfx || null;
@@ -14170,7 +14261,7 @@ const drawScene_x = drawScene; drawScene = function (...a) { const r = drawScene
 /* pointer: a moon is grabbed before the planet; dragging it never moves the planet, pans or charges the supernova */
 let MD = null, mTap = { k: '', t: 0 };
 const mXY = ev => { const r = cv.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
-addEventListener('pointerdown', ev => { if (!MOONS || ev.button || CLEAN || ev.target !== cv) return; const q = mXY(ev), h = MOONS.hitTest(q.x, q.y, { touch: ev.pointerType !== 'mouse' }); if (!h || h.part !== 'moon' || !E[h.planet]) return;
+addEventListener('pointerdown', ev => { if (!MOONS || ev.button || CLEAN || ev.target !== cv) return; const q = mXY(ev), h = MOONS.hitTest(q.x, q.y, { touch: ev.pointerType !== 'mouse' }); if (!h || h.part !== 'moon' || !E[h.planet]) return; { const ph = hitDot(ev.clientX, ev.clientY, 0); if (ph && Math.hypot(ev.clientX - ph.e.x, ev.clientY - ph.e.y) <= ph.e.r + 3) return; } /* a press on a planet disc is the planet's, never a moon's */
   ev.stopImmediatePropagation(); ev.preventDefault(); initAudio(); MD = { pid: h.planet, idx: h.moon, x0: ev.clientX, y0: ev.clientY, moved: false, pid0: ev.pointerId, out: false }; try { cv.setPointerCapture(ev.pointerId); } catch (x) { lvWarn('x.js:29', x); } }, true);
 addEventListener('pointermove', ev => { if (MOONS && !MD && ev.pointerType === 'mouse' && ev.target === cv) { const q = mXY(ev), h = MOONS.hitTest(q.x, q.y, { touch: false }); const nh = h && h.part === 'moon' ? { pid: h.planet, idx: h.moon } : null; if (JSON.stringify(nh) !== JSON.stringify(MOONHOV)) { MOONHOV = nh; cv.style.cursor = nh ? 'grab' : ''; } }
   if (!MD || ev.pointerId !== MD.pid0) return; ev.stopImmediatePropagation(); const e = E[MD.pid]; if (!e) { MD = null; return; }
