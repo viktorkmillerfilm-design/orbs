@@ -266,10 +266,10 @@ body.live.clean #lv{display:none}
 #brw{width:var(--brw);border-right:1px solid var(--l2);display:flex;flex-direction:column;flex-shrink:0;background:#000}
 #lv .hd{height:var(--row);display:flex;align-items:center;gap:8px;padding:0 8px;border-bottom:1px solid var(--l);flex-shrink:0;white-space:nowrap;overflow:hidden}
 #lv .hd .t{opacity:.6;letter-spacing:.08em} #lv .hd .sp{flex:1} #lv .hd .x{opacity:.6;cursor:pointer;width:16px;text-align:center} #lv .hd .x:hover{opacity:1}
-#lv .cats{border-bottom:1px solid var(--l);padding:4px 0}
+#lv .cats{border-bottom:1px solid var(--l);padding:4px 0;flex-shrink:0}
 #lv .cat{height:22px;display:flex;align-items:center;padding:0 8px;gap:8px;cursor:pointer;opacity:.62} #lv .cat:hover{opacity:.9} #lv .cat.on{opacity:1;background:rgba(255,255,255,.07)}
 #lv .cat .n{margin-left:auto;opacity:.55}
-#lv .items{flex:1;overflow-y:auto;padding:4px 0;scrollbar-width:thin}
+#lv .items{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:4px 0 calc(16px + var(--lv-sab));scrollbar-width:thin}
 #lv .it{height:22px;display:flex;align-items:center;padding:0 8px;gap:8px;opacity:.75;cursor:grab;white-space:nowrap}
 #lv .it:hover{opacity:1;background:rgba(255,255,255,.04)}
 #lv .it.sub{padding-left:24px;opacity:.62}
@@ -317,7 +317,7 @@ body.live.clean #lv{display:none}
 #det .hd .nm{font-weight:600} #det .hd .act{opacity:.62;cursor:pointer} #det .hd .act:hover{opacity:1}
 #lv .dbody{flex:1;display:flex;min-height:0}
 #lv .dleft{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
-#lv .chain{height:114px;flex:none;overflow-x:auto;overflow-y:hidden;display:flex;align-items:stretch;gap:4px;padding:6px 8px;border-bottom:1px solid var(--l);position:relative;scrollbar-width:thin}
+#lv .chain{height:114px;flex:none;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;display:flex;align-items:stretch;gap:4px;padding:6px 8px;border-bottom:1px solid var(--l);position:relative;scrollbar-width:thin}
 #lv .chain .empty{flex:1;border:1px dashed rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
 #lv .chain.drop .empty{border-color:#fff}
 #lv .dev{border:1px solid var(--l2);display:flex;flex-direction:column;flex-shrink:0}
@@ -336,7 +336,7 @@ body.live.clean #lv{display:none}
 #lv .grid{height:40px;flex:none;display:flex;align-items:stretch}
 #lv .grid .lb{opacity:.55;width:56px;flex-shrink:0;display:flex;align-items:center}
 #lv .grid canvas{flex:1;height:100%;min-width:0;display:block;cursor:pointer}
-#lv .dright{width:216px;flex-shrink:0;border-left:1px solid var(--l2);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+#lv .dright{width:216px;flex-shrink:0;border-left:1px solid var(--l2);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
 #lv .rail{width:12px;flex-shrink:0;display:none;align-items:flex-start;justify-content:center;padding-top:6px;opacity:.6;cursor:pointer;border-color:var(--l2);border-style:solid;border-width:0;background:#000}
 #lv .rail:hover{opacity:1}
 #railL{border-right-width:1px!important} #railR{border-left-width:1px!important}
@@ -397,7 +397,7 @@ body.live.noT #picker{top:0!important}
 #lv>.lbx .sd{display:none;width:5px;height:5px;border-radius:50%;background:#fff} #lv>.lbx.sel .sd{display:inline-block}
 #lv>#lstat{position:fixed;z-index:6;left:50%;transform:translateX(-50%);border:0;background:transparent!important;height:auto;padding:0;pointer-events:none;opacity:0;transition:opacity .3s;max-width:min(720px,90vw);text-align:center;display:block;white-space:normal}
 #lv>#lstat.show{opacity:1} #lstat .r{display:none!important} #lstat .h{opacity:.55;font-size:var(--f1);line-height:1.4;display:block}
-#lv .strips{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin} #lv .st{min-width:42px;flex-shrink:0;flex-basis:0;flex-grow:1}
+#lv .strips{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-width:thin} #lv .st{min-width:42px;flex-shrink:0;flex-basis:0;flex-grow:1}
 #lv .st.master{position:sticky;right:0;z-index:1;background:#000;border-left:1px solid var(--l)}
 /* ===== batch H: phones (portrait + landscape) · safe areas · 100dvh · sheets · 40px touch targets ===== */
 :root{--lv-sat:env(safe-area-inset-top,0px);--lv-sar:env(safe-area-inset-right,0px);--lv-sab:env(safe-area-inset-bottom,0px);--lv-sal:env(safe-area-inset-left,0px)}
@@ -414,9 +414,11 @@ body.lvPhone #ltop,body.lvPhone #brw,body.lvPhone #mix,body.lvPhone #det{positio
 body.lvPhone #ltop{left:0;right:0;top:0;height:auto;display:flex;flex-wrap:wrap;gap:0 4px;padding:var(--lv-sat) calc(8px + var(--lv-sar)) 4px calc(8px + var(--lv-sal));border-bottom:1px solid var(--l2)}
 body.lvPhone #ltop .zone{flex-wrap:wrap;height:auto;gap:2px 10px;width:100%;justify-content:flex-start} body.lvPhone #ltop .zone.c{border:0;padding:0;order:-1;justify-content:center}
 body.lvPhone #ltop .sepv{display:none}
-body.lvPhone #brw{left:0;top:0;bottom:0;width:min(86vw,360px);padding:var(--lv-sat) 0 var(--lv-sab) var(--lv-sal)}
-body.lvPhone #mix{right:0;top:0;bottom:0;width:min(86vw,440px);padding:var(--lv-sat) var(--lv-sar) var(--lv-sab) 0}
-body.lvPhone #det{left:0;right:0;bottom:0;height:auto!important;max-height:74dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:0 var(--lv-sar) var(--lv-sab) var(--lv-sal)}
+body.lvPhone #brw{left:0;top:0;bottom:0;height:100vh;height:100dvh;max-height:100dvh;width:min(86vw,360px);padding:var(--lv-sat) 0 var(--lv-sab) var(--lv-sal);overflow:hidden}
+body.lvPhone #mix{right:0;top:0;bottom:0;height:100vh;height:100dvh;max-height:100dvh;width:min(86vw,440px);padding:var(--lv-sat) var(--lv-sar) var(--lv-sab) 0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+body.lvPhone #mix .strips{min-height:240px}
+body.lvPhone #det{left:0;right:0;bottom:0;height:auto!important;max-height:78vh;max-height:78dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:0 var(--lv-sar) calc(16px + var(--lv-sab)) var(--lv-sal)}
+body.lvPhone #lv .sw3{flex-shrink:0}
 body.lvPhone #det .handle{display:none}
 body.lvPhone #lv .dbody{flex-direction:column;flex:none} body.lvPhone #lv .dleft{overflow:visible} body.lvPhone #lv .dright{width:auto;border-left:0;border-top:1px solid var(--l2);overflow:visible}
 body.lvPhone #lv .chain{height:auto;min-height:132px} body.lvPhone #lv .clip{flex:none;overflow:visible;padding-bottom:6px} body.lvPhone #lv .clip > *{flex-wrap:wrap}
@@ -720,7 +722,7 @@ body.lvPhone #lsel{top:50px;font-size:11px}
 #lrec{position:absolute;left:50%;top:60px;transform:translateX(-50%);display:none;min-width:200px;max-width:86vw;text-align:center;font-size:12px;color:#fff;pointer-events:none;z-index:6;padding:5px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.6)}
 #lrec.on{display:block} #lrec .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #lrec i{position:absolute;left:12px;bottom:2px;height:1px;background:var(--acc,#fff);max-width:calc(100% - 24px)} #lrec.done{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8)} #lrec.done i{display:none}
 body.lvPhone #lrec{top:70px}
-#lhelp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:80vh;overflow:auto;display:none;z-index:40;background:rgba(0,0,0,.92);border:1px solid rgba(255,255,255,.35);border-radius:14px;color:#fff;font-size:12px;line-height:1.5}
+#lhelp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:80vh;max-height:80dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;display:none;z-index:40;background:rgba(0,0,0,.92);border:1px solid rgba(255,255,255,.35);border-radius:14px;color:#fff;font-size:12px;line-height:1.5}
 #lhelp.on{display:block} #lhelp .hh{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.18);letter-spacing:.08em} #lhelp .hx{cursor:pointer;font-size:18px;padding:0 6px}
 #lhelp .hb{padding:6px 16px 14px} #lhelp h4{margin:12px 0 4px;font-weight:400;color:var(--acc,#fff);letter-spacing:.08em} #lhelp ol,#lhelp ul{margin:0;padding-left:18px;color:rgba(255,255,255,.8)} #lhelp li{margin:1px 0} #lhelp ol li{cursor:pointer} #lhelp li i{font-style:normal;color:var(--acc,#fff)}
 #lhelp .hg{display:grid;grid-template-columns:22px 78px 1fr;gap:4px 8px;align-items:center} #lhelp .hg span:not(.hi){color:rgba(255,255,255,.7)} #lhelp .hi svg{stroke:#fff}
@@ -12720,12 +12722,48 @@ LV('lItems').addEventListener('click', ev => {
 });
 /* drag a sound from the browser onto an orbit (new planet there), onto the detail view (new planet), or onto a pad slot */
 let lvSndDrag = null; const lvGhost = LV('lghost');
-LV('lItems').addEventListener('pointerdown', ev => { const t = ev.target.closest('[data-snd]'); if (!t || ev.button) return; lvSndDrag = { b: t.dataset.snd, v: t.dataset.v, x0: ev.clientX, y0: ev.clientY, moved: false }; });
-document.addEventListener('pointermove', ev => { const d = lvSndDrag; if (!d) return; if (!d.moved && Math.hypot(ev.clientX - d.x0, ev.clientY - d.y0) < 5) return; d.moved = true;
-  const tg = lvDropTarget(ev.clientX, ev.clientY); lvGhost.style.display = 'block'; lvGhost.style.left = ev.clientX + 'px'; lvGhost.style.top = (ev.clientY - 6) + 'px';
+function lvSndShowGhost(d, x, y, isTouch) {
+  const tg = lvDropTarget(x, y); lvGhost.style.display = 'block'; lvGhost.style.left = x + 'px'; lvGhost.style.top = (isTouch ? y - 64 : y - 6) + 'px';
   lvGhost.innerHTML = '+ ' + lvEsc(d.b) + (d.v ? ' · ' + lvEsc(d.v) : '') + '<small>' + (tg.sys ? 'lap ' + lapTxt(tg.lap) + ' · drop to add' : tg.slot != null ? 'pad ' + 'qweasdzxc'[tg.slot] + ' · drop to assign' : tg.det ? 'drop to add a planet' : 'drag onto an orbit') + '</small>';
-  LV('lChain').classList.toggle('drop', !!tg.det); });
-document.addEventListener('pointerup', ev => { const d = lvSndDrag; if (!d) return; setTimeout(() => { lvSndDrag = null; }, 0); lvGhost.style.display = 'none'; LV('lChain').classList.remove('drop'); if (!d.moved) return; lvDrop(d, ev.clientX, ev.clientY); });
+  LV('lChain').classList.toggle('drop', !!tg.det);
+}
+LV('lItems').addEventListener('pointerdown', ev => {
+  const t = ev.target.closest('[data-snd]'); if (!t || ev.button) return;
+  const isTouch = ev.pointerType === 'touch';
+  const d = { b: t.dataset.snd, v: t.dataset.v, x0: ev.clientX, y0: ev.clientY, lx: ev.clientX, ly: ev.clientY, moved: false, touch: isTouch, pid: ev.pointerId, lp: null };
+  if (isTouch) {
+    d.lp = setTimeout(() => {
+      if (lvSndDrag !== d || d.moved) return;
+      d.moved = true; R3P = { x: d.lx, y: d.ly }; document.body.classList.add('sndDrag');
+      lvSndShowGhost(d, d.lx, d.ly, true);
+    }, 320);
+  }
+  lvSndDrag = d;
+});
+document.addEventListener('pointermove', ev => {
+  const d = lvSndDrag; if (!d) return;
+  if (d.touch && ev.pointerId !== d.pid) return;
+  d.lx = ev.clientX; d.ly = ev.clientY;
+  const dx = ev.clientX - d.x0, dy = ev.clientY - d.y0;
+  if (!d.moved) {
+    if (d.touch) {
+      if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) { if (d.lp) clearTimeout(d.lp); lvSndDrag = null; return; }
+      if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.3) { if (d.lp) { clearTimeout(d.lp); d.lp = null; } d.moved = true; R3P = { x: ev.clientX, y: ev.clientY }; document.body.classList.add('sndDrag'); } else return;
+    } else {
+      if (Math.hypot(dx, dy) < 5) return;
+      d.moved = true;
+    }
+  }
+  lvSndShowGhost(d, ev.clientX, ev.clientY, d.touch);
+});
+document.addEventListener('pointerup', ev => {
+  const d = lvSndDrag; if (!d) return;
+  if (d.touch && ev.pointerId !== d.pid) return;
+  if (d.lp) { clearTimeout(d.lp); d.lp = null; }
+  setTimeout(() => { if (lvSndDrag === d) lvSndDrag = null; }, 0);
+  lvGhost.style.display = 'none'; LV('lChain').classList.remove('drop');
+  if (!d.moved) return; lvDrop(d, ev.clientX, ev.clientY);
+});
 function lvDropTarget(x, y) {
   const el = document.elementFromPoint(x, y), cell = el && el.closest('#padc .p9-cell,[data-slot]');
   if (cell) return { slot: +(cell.dataset.pad != null ? cell.dataset.pad : cell.dataset.slot) };
@@ -14444,7 +14482,8 @@ addEventListener('keydown', () => { if (startEl.isConnected && !startEl.classLis
 document.addEventListener('visibilitychange', () => { if (!document.hidden && ac && ac.state !== 'running' && unlocked) ac.resume(); });
 // block pinch-zoom / bounce scroll (except inside the picker sheet)
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
-document.addEventListener('touchmove', e => { if (!e.target.closest || !e.target.closest('#picker, #sheet')) e.preventDefault(); }, { passive: false });
+const SCROLLABLE_UI = '#picker, #sheet, #lv #brw, #lv #mix, #lv #det, #lhelp, #win, #mmenu, #gmenu, .ovs, #lgstart';
+document.addEventListener('touchmove', e => { if (lvSndDrag && lvSndDrag.moved) { if (e.cancelable) e.preventDefault(); return; } if (!e.target.closest || !e.target.closest(SCROLLABLE_UI)) { if (e.cancelable) e.preventDefault(); } }, { passive: false });
 document.addEventListener('contextmenu', e => e.preventDefault());
 
 /* ---------------- recording (mic → tempo-synced bars) ---------------- */
@@ -14756,7 +14795,7 @@ const drawScene_r3 = drawScene; drawScene = function (...a) { const r = drawScen
 document.addEventListener('pointermove', ev => { const d = lvSndDrag; if (!d || !d.moved) return; R3P = { x: ev.clientX, y: ev.clientY }; if (ev.pointerType !== 'mouse') lvGhost.style.top = (ev.clientY - 64) + 'px'; /* the ghost sits above the finger */ });
 const r3DragEnd = ok => { const d = lvSndDrag; R3P = null; document.body.classList.remove('sndDrag'); return d; };
 document.addEventListener('pointerup', ev => { R3P = null; const d = lvSndDrag; if (d && d.moved && LV_PHONE && lvDropTarget(ev.clientX, ev.clientY).sys) setTimeout(() => { try { lvCollapse('B', false); } catch (x) { lvWarn('close sounds', x); } }, 60); /* the panel steps aside so the new planet shows */ });
-document.addEventListener('pointercancel', () => { if (lvSndDrag) { lvSndDrag = null; lvGhost.style.display = 'none'; LV('lChain').classList.remove('drop'); } R3P = null; document.body.classList.remove('sndDrag'); });
+document.addEventListener('pointercancel', () => { if (lvSndDrag) { if (lvSndDrag.lp) clearTimeout(lvSndDrag.lp); lvSndDrag = null; lvGhost.style.display = 'none'; LV('lChain').classList.remove('drop'); } R3P = null; document.body.classList.remove('sndDrag'); });
 { let CBN = 0; try { CBN = +localStorage.getItem('orbs-live-nudge') || 0; localStorage.setItem('orbs-live-nudge', String(CBN + 1)); } catch (x) {} if (CBN > 2) document.body.dataset.nudge = '0'; } /* the browser tab nudges on the first three visits only */
 /* ---- B. recording: ARMED / REC / STOPPED on the pill, the transport, the clip bar and the screen edge ---- */
 const r3Edge = document.createElement('div'); r3Edge.id = 'lrecEdge'; document.body.appendChild(r3Edge);
@@ -15039,7 +15078,9 @@ r3Overlay = function () {
   g.restore();
 };
 
+const CAM3_UI_SEL = '#lv, #picker, #sheet, #bar, #win, #bub, #mmenu, #gmenu, #lhelp, .ovs';
 panDown = function (ev) {
+  if (ev.target && ev.target.closest && ev.target.closest(CAM3_UI_SEL)) return false;
   if (ev.pointerType === 'touch') {
     TOUCH.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
     if (TOUCH.size === 3) {
@@ -15125,6 +15166,7 @@ panUp = function (ev) {
 };
 
 cv.addEventListener('pointerdown', ev => {
+  if (ev.target && ev.target.closest && ev.target.closest(CAM3_UI_SEL)) return;
   if (ev.button !== 0 || pan || cam3Pinch || drag || spaceDown || SP.drawArm || barId || pickId) return;
   if (ev.pointerType === 'touch' && TOUCH.size >= 2) return;
   const x = ev.clientX, y = ev.clientY;
