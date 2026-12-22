@@ -11701,7 +11701,13 @@ zoomEl.addEventListener('click', ev => { const t = ev.target.closest('[data-z]')
 cv.addEventListener('wheel', ev => {
   ev.preventDefault(); if (ev.shiftKey && sizeWheel(ev)) return; // shift + wheel over a planet = size = pitch
   const dy = ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? 400 : 1);
-  zoomAt(Math.exp(-dy * (ev.ctrlKey ? 0.01 : 0.0015)), ev.clientX, ev.clientY); // ctrl+wheel = trackpad pinch
+  if (ev.ctrlKey || ev.altKey || ev.shiftKey) {
+    zoomAt(Math.exp(-dy * (ev.ctrlKey ? 0.01 : 0.0015)), ev.clientX, ev.clientY); // trackpad pinch (ctrl+wheel) or Alt/Shift+scroll = zoom
+  } else if (Math.abs(dy) > 0) {
+    const step = -dy * 0.0022 * clamp(CAM3.dist / CAM3_DEF.dist, 0.35, 3.0);
+    CAM3.ty = clamp(CAM3.ty + step, -12, 12);
+    cam3HideHint();
+  }
 }, { passive: false });
 cv.addEventListener('mousedown', ev => { if (ev.button === 1) ev.preventDefault(); }); // no autoscroll on middle-drag
 let pan = null, pinch = null; const TOUCH = new Map();
@@ -14763,7 +14769,7 @@ function r3RecEdge(st) { if (st === R3ST) return; const was = R3ST; R3ST = st; t
 const CAM3_DEF = { tx: 0, ty: 0, tz: 0, yaw: 0, pitch: 0.68, dist: 3.65 };
 const CAM3 = Object.assign({}, CAM3_DEF);
 const CAM3_KEYS = new Set();
-let cam3Drag = null, cam3Pinch = null, cam3LastEmptyTap = { t: 0, x: 0, y: 0 }, cam3HintEl = null, cam3HintDone = false;
+let cam3Drag = null, cam3Pinch = null, cam3Vert = null, cam3LastEmptyTap = { t: 0, x: 0, y: 0 }, cam3HintEl = null, cam3HintDone = false;
 let SUN_P3 = { x: 0, y: 0, z: 3.2, s: 1, behind: false };
 
 function cam3Basis() {
@@ -15036,9 +15042,17 @@ r3Overlay = function () {
 panDown = function (ev) {
   if (ev.pointerType === 'touch') {
     TOUCH.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (TOUCH.size === 3) {
+      if (drag) { clearTimeout(drag.lp); drag = null; }
+      cam3Drag = null; cam3Pinch = null;
+      const pts = [...TOUCH.values()];
+      cam3Vert = { my: (pts[0].y + pts[1].y + pts[2].y) / 3, ty0: CAM3.ty };
+      cam3HideHint();
+      return true;
+    }
     if (TOUCH.size === 2) {
       if (drag) { clearTimeout(drag.lp); drag = null; }
-      cam3Drag = null;
+      cam3Drag = null; cam3Vert = null;
       const [a, b] = [...TOUCH.values()];
       cam3Pinch = {
         d0: Math.hypot(a.x - b.x, a.y - b.y) || 1,
@@ -15065,6 +15079,15 @@ panDown = function (ev) {
 
 panMove = function (ev) {
   if (ev.pointerType === 'touch' && TOUCH.has(ev.pointerId)) TOUCH.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+  if (cam3Vert && TOUCH.size >= 3) {
+    const pts = [...TOUCH.values()];
+    const my = pts.reduce((acc, q) => acc + q.y, 0) / pts.length;
+    const dy = my - cam3Vert.my;
+    const B = cam3Basis();
+    const panScale = CAM3.dist / Math.max(120, B.fl);
+    CAM3.ty = clamp(cam3Vert.ty0 + dy * panScale * 1.15, -12, 12);
+    return true;
+  }
   if (cam3Pinch && TOUCH.size >= 2) {
     const [a, b] = [...TOUCH.values()];
     const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
@@ -15073,9 +15096,9 @@ panMove = function (ev) {
     const dx = mx - cam3Pinch.mx, dy = my - cam3Pinch.my;
     const B = cam3Basis();
     const panScale = CAM3.dist / Math.max(120, B.fl);
-    CAM3.tx = cam3Pinch.tx0 - B.rx * dx * panScale + B.ux * dy * panScale;
-    CAM3.ty = cam3Pinch.ty0 - B.ry * dx * panScale + B.uy * dy * panScale;
-    CAM3.tz = cam3Pinch.tz0 - B.rz * dx * panScale + B.uz * dy * panScale;
+    CAM3.tx = cam3Pinch.tx0 - B.rx * dx * panScale;
+    CAM3.ty = clamp(cam3Pinch.ty0 + dy * panScale * 1.15, -12, 12);
+    CAM3.tz = cam3Pinch.tz0 - B.rz * dx * panScale;
     return true;
   }
   if (pan) {
@@ -15083,7 +15106,7 @@ panMove = function (ev) {
     const B = cam3Basis();
     const panScale = CAM3.dist / Math.max(120, B.fl);
     CAM3.tx = pan.tx - B.rx * dx * panScale + B.ux * dy * panScale;
-    CAM3.ty = pan.ty - B.ry * dx * panScale + B.uy * dy * panScale;
+    CAM3.ty = clamp(pan.ty - B.ry * dx * panScale + B.uy * dy * panScale, -12, 12);
     CAM3.tz = pan.tz - B.rz * dx * panScale + B.uz * dy * panScale;
     return true;
   }
@@ -15094,6 +15117,7 @@ panMove = function (ev) {
 panUp = function (ev) {
   if (ev && ev.pointerType === 'touch') {
     TOUCH.delete(ev.pointerId);
+    if (cam3Vert) { if (TOUCH.size < 3) cam3Vert = null; return true; }
     if (cam3Pinch) { if (TOUCH.size < 2) cam3Pinch = null; return true; }
   }
   if (pan) { pan = null; cv.style.cursor = spaceDown ? 'grab' : 'default'; return true; }
@@ -15145,34 +15169,66 @@ function cam3DragEnd(ev) {
 cv.addEventListener('pointerup', cam3DragEnd);
 cv.addEventListener('pointercancel', cam3DragEnd);
 
+const cam3TypingIn = t => t && (/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.isContentEditable);
+let cam3SpaceAt = 0, cam3ShiftAt = 0, cam3ShiftPadUsed = false;
+
 addEventListener('keydown', ev => {
-  if (typingIn(ev.target) || ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey || winId) return;
-  if (/^Key[WASDQE]$/.test(ev.code)) {
+  if (ev.shiftKey && ev.code !== 'ShiftLeft' && ev.code !== 'ShiftRight') {
+    cam3ShiftPadUsed = true;
+  }
+  if (winId) return;
+  if (ev.code === 'Space') {
+    if (typingIn(ev.target) || ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey) return;
+    if (!ev.repeat) cam3SpaceAt = performance.now();
+    CAM3_KEYS.add('Space');
+    return;
+  }
+  if (ev.code === 'ShiftLeft' || ev.code === 'ShiftRight') {
+    if (cam3TypingIn(ev.target) || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (!ev.repeat) { cam3ShiftAt = performance.now(); cam3ShiftPadUsed = false; }
+    CAM3_KEYS.add(ev.code);
+    return;
+  }
+  if (cam3TypingIn(ev.target) || ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey) return;
+  if (/^Key[WASDQEC]$/.test(ev.code)) {
     ev.preventDefault();
     CAM3_KEYS.add(ev.code);
     cam3HideHint();
   }
 });
-addEventListener('keyup', ev => { CAM3_KEYS.delete(ev.code); });
-addEventListener('blur', () => { CAM3_KEYS.clear(); cam3Drag = null; cam3Pinch = null; });
+addEventListener('keyup', ev => {
+  CAM3_KEYS.delete(ev.code);
+  if (ev.code === 'ShiftLeft' || ev.code === 'ShiftRight') cam3ShiftPadUsed = false;
+});
+addEventListener('blur', () => { CAM3_KEYS.clear(); cam3Drag = null; cam3Pinch = null; cam3Vert = null; cam3ShiftPadUsed = false; });
 
 const cam3ExtrasTick0 = extrasTick;
 extrasTick = function (dt) {
   cam3ExtrasTick0(dt);
-  if (CAM3_KEYS.size && !typingIn(document.activeElement)) {
+  if (CAM3_KEYS.size && !cam3TypingIn(document.activeElement)) {
     const B = cam3Basis();
     const spd = 1.6 * clamp(CAM3.dist / CAM3_DEF.dist, 0.35, 3.0) * dt;
+    const now = performance.now();
     let mx = 0, my = 0, mz = 0;
     if (CAM3_KEYS.has('KeyW')) { mx += B.fx; my += B.fy; mz += B.fz; }
     if (CAM3_KEYS.has('KeyS')) { mx -= B.fx; my -= B.fy; mz -= B.fz; }
     if (CAM3_KEYS.has('KeyD')) { mx += B.rx; my += B.ry; mz += B.rz; }
     if (CAM3_KEYS.has('KeyA')) { mx -= B.rx; my -= B.ry; mz -= B.rz; }
     if (CAM3_KEYS.has('KeyE')) { my += 1; }
-    if (CAM3_KEYS.has('KeyQ')) { my -= 1; }
+    if (CAM3_KEYS.has('KeyQ') || CAM3_KEYS.has('KeyC')) { my -= 1; }
+    if (CAM3_KEYS.has('Space') && !pan && now - cam3SpaceAt > 120) {
+      my += 1;
+      spacePanned = true;
+      cam3HideHint();
+    }
+    if ((CAM3_KEYS.has('ShiftLeft') || CAM3_KEYS.has('ShiftRight')) && !cam3ShiftPadUsed && now - cam3ShiftAt > 120) {
+      my -= 1;
+      cam3HideHint();
+    }
     const len = Math.hypot(mx, my, mz);
     if (len > 1e-4) {
       CAM3.tx += (mx / len) * spd;
-      CAM3.ty += (my / len) * spd;
+      CAM3.ty = clamp(CAM3.ty + (my / len) * spd, -12, 12);
       CAM3.tz += (mz / len) * spd;
     }
   }
@@ -15183,8 +15239,8 @@ extrasTick = function (dt) {
   el.id = 'cam3Hint';
   const isTouch = matchMedia('(pointer:coarse)').matches || ('ontouchstart' in window && innerWidth < 900);
   el.textContent = isTouch
-    ? 'drag to look · pinch to zoom · two-finger drag to move'
-    : 'drag to look · WASD to move · scroll to zoom';
+    ? 'drag look · 2-finger up/down · pinch zoom'
+    : 'drag to look · WASD move · scroll / Q·E / Space·C up & down · pinch or Alt+scroll zoom';
   document.body.appendChild(el);
   cam3HintEl = el;
   setTimeout(cam3HideHint, 6500);
